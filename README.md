@@ -125,7 +125,7 @@ ai-news-agent/
 ### Local development
 
 ```bash
-git clone https://github.com/Ayush-Pathakk/ai-news-agent.git
+git clone https://github.com/Ayush-Pathakk/signal-digest.git
 cd ai-news-agent
 python -m venv info
 info\Scripts\activate  # Windows
