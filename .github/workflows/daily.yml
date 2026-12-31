@@ -92,6 +92,12 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - uses: actions/configure-pages@v5
       - run: npm ci && npm test && npm run build
+        env:
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_ENABLE_SYNC: 'false'
         working-directory: web
       - uses: actions/upload-pages-artifact@v3
         with:

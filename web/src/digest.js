@@ -1,13 +1,19 @@
 export const ROUTES = [
-  { key:'home', label:'Home', kicker:'The daily edition', subtitle:'The stories worth your time today.' },
-  { key:'global-tech', label:'Global AI Tech', kicker:'01 / Technology', subtitle:'Models, research, agents and major innovations across the world.', category:'global_tech' },
-  { key:'global-business', label:'Global AI Business', kicker:'02 / Business', subtitle:'Capital, companies, commercial strategy and major launches.', category:'global_business' },
-  { key:'india', label:'Indian AI & Tech', kicker:'03 / India', subtitle:'The people, companies and decisions shaping India’s technology ecosystem.', category:'india' },
-  { key:'impact', label:'AI Impact', kicker:'04 / Implications', subtitle:'What the stories mean for people, work, industry and society.' },
-  { key:'watches', label:'Watches', kicker:'05 / Horology', subtitle:'The independent, luxury and everyday world of wristwatches.', category:'watches' },
-  { key:'story-memory', label:'Story Memory', kicker:'06 / Archive', subtitle:'Search earlier reports and follow related developments over time.', intelligence:true },
+  { key:'landing', label:'Welcome', page:true, hidden:true },
+  { key:'login', label:'Log in', page:true, hidden:true },
+  { key:'signup', label:'Sign up', page:true, hidden:true },
+  { key:'onboarding', label:'Your interests', page:true, hidden:true },
+  { key:'privacy', label:'Privacy', page:true, hidden:true },
+  { key:'home', label:'Daily Edition', kicker:'The daily edition', subtitle:'The stories worth your time today.' },
+  { key:'reader', label:'My Briefing', page:true },
+  { key:'global-tech', label:'Global AI Tech', kicker:'I / Technology', subtitle:'Models, research, agents and major innovations across the world.', category:'global_tech' },
+  { key:'global-business', label:'Global AI Business', kicker:'II / Business', subtitle:'Capital, companies, commercial strategy and major launches.', category:'global_business' },
+  { key:'india', label:'Indian AI & Tech', kicker:'III / India', subtitle:'The people, companies and decisions shaping India’s technology ecosystem.', category:'india' },
+  { key:'impact', label:'AI Impact', kicker:'IV / Implications', subtitle:'What the stories mean for people, work, industry and society.' },
+  { key:'watches', label:'Watches', kicker:'V / Horology', subtitle:'The independent, luxury and everyday world of wristwatches.', category:'watches' },
+  { key:'story-memory', label:'Story Memory', kicker:'VI / Archive', subtitle:'Search earlier reports and follow related developments over time.', intelligence:true },
   { key:'status', label:'Newsroom Status', kicker:'Operations / Transparency', subtitle:'Latest measured source, model, publication and delivery health.', intelligence:true, hidden:true },
-  { key:'startup-radar', label:'Startup Radar', kicker:'07 / Capital', subtitle:'A source-linked directory of AI funding announcements.', intelligence:true },
+  { key:'startup-radar', label:'Startup Radar', kicker:'VII / Capital', subtitle:'A source-linked directory of AI funding announcements.', intelligence:true },
 ];
 export const CATEGORIES = { global_tech:'Global AI Tech',global_business:'Global AI Business',india:'Indian AI & Tech',watches:'Watches' };
 export function dayInIndia(date = new Date()) {
@@ -17,7 +23,7 @@ export function dayInIndia(date = new Date()) {
 }
 export function routeFromHash(hash) {
   const key = String(hash || '').replace(/^#\/?/, '').split(/[?#]/)[0];
-  return ROUTES.find((route) => route.key === key) || ROUTES[0];
+  return ROUTES.find((route) => route.key === (key || 'landing')) || ROUTES.find(route=>route.key==='home');
 }
 export function safeHref(raw) {
   try {
@@ -54,7 +60,7 @@ export function normalizeDigest(raw) {
     status:stories.length===0?'empty':raw.status==='complete'&&stories.length===Math.min(raw.stories.length,45)?'complete':'partial',stories};
 }
 export function storiesForRoute(stories, route) {
-  if (route.intelligence) return [];
+  if (route.intelligence||route.page) return [];
   if (route.key==='home') return stories.slice(0,15);
   if (route.key==='impact') {
     const ai=stories.filter(story=>story.category!=='watches');

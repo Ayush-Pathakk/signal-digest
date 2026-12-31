@@ -40,7 +40,7 @@ The first command fetches today's edition (no email by default). Use --refresh t
     npm ci
     npm run dev
 
-The read-only React site uses web/public/digest.json, story-memory.json and startup-radar.json. Eight pages: Home, Global AI Tech, Global AI Business, India, AI Impact, Watches, Story Memory and Startup Radar. No API key or writing endpoint is in the browser. It refreshes the daily snapshot, keeps the latest edition visible with its actual date until the next run, and labels additional coverage and evergreen facts.
+The public React site uses web/public/digest.json, story-memory.json and startup-radar.json. Landing, Daily Edition, Global AI Tech, Global AI Business, India, AI Impact, Watches, Story Memory, Startup Radar, My Briefing, optional Google login/signup, interests, and privacy. No API key or writing endpoint is in the browser. It refreshes the daily snapshot, keeps the latest edition visible with its actual date until the next run, and labels additional coverage and evergreen facts.
 
 ## Deployment
 
@@ -83,3 +83,12 @@ Only actual source-linked daily editions are published. Tests use clearly synthe
 ### Release limitations
 
 A successful dry run does not prove the next GitHub schedule, external RSS availability, real inbox delivery or editorial accuracy. Public hosting and free APIs provide no guaranteed SLA. Review a human-labelled random sample of stories weekly; report factual and coverage errors separately. This project is hardened for free-tier operation, not a guaranteed 10/10 production SLA.
+
+
+## Reader product and accounts
+
+The landing page introduces the public newsroom. Guests can choose interests and roles, set a reading budget, save stories, mark reading progress, follow terms, and catch up using the public story archive. These controls are deterministic and do not call any language model. Preferences remain in the reader's browser; guest and signed-in account storage are separated. Dark mode is also stored locally.
+
+Google-only login uses Firebase Authentication on the Spark (no-cost) plan. Configure an owner's Firebase web app, enable Google as a sign-in provider and authorize the public website's hostname in Authentication settings. Set the four public web SDK configuration values from web/.env.example as GitHub Actions repository variables (also available to local Vite via web/.env.local). Never use a service account, OAuth client secret, or admin key in frontend config. Both Pages deployment workflows receive these public variables. If any value is missing, the login and signup pages explicitly provide guest access without collecting credentials. Firebase cloud synchronization is intentionally disabled; local reader data never uploads automatically. Optional owner-only Firestore rules are included for a future opt-in sync feature.
+
+Once the owner configures the project, verify Google sign-in and logout with a real consenting test user, correct account-scoped preferences, and public guest access. No billing account is required for Spark; do not switch to a paid plan without separate approval.

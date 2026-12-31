@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Every reader document is private; even authenticated strangers cannot
+    // list/read/write another reader's interests or saved stories.
+    match /readerPreferences/{userId} {
+      function owner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      function validPreferences() {
+        return request.resource.data.keys().hasOnly(['preferencesJson','updatedAt'])
+            && request.resource.data.preferencesJson is string
+            && request.resource.data.preferencesJson.size() <= 32768
+            && request.resource.data.updatedAt == request.time;
+      }
+      allow get, delete: if owner();
+      allow list: if false;
+      allow create, update: if owner() && validPreferences();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
