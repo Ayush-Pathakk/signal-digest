@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "edition": "2026-12-31",
+  "mode": "baseline",
+  "started_at": "2026-12-31T15:59:24.219403+00:00",
+  "feeds": {},
+  "models": [],
+  "scouts": {},
+  "stages": {},
+  "delivery": "not_attempted",
+  "status": "baseline",
+  "finished_at": "2026-12-31T15:59:24.219403+00:00",
+  "duration_seconds": 0.0,
+  "issues": [],
+  "published_edition": "2026-12-31",
+  "stories": 40,
+  "editorial": 4,
+  "developing": 3,
+  "evergreen": 9,
+  "desks": {
+    "global_tech": 10,
+    "global_business": 10,
+    "india": 10,
+    "watches": 10
+  },
+  "source_count": 0,
+  "available_sources": 0,
+  "model_calls": 0,
+  "model_failures": 0,
+  "qa": {
+    "type": "isolated_no_email_dry_run",
+    "available_sources": 31,
+    "source_count": 37,
+    "source_records": 687,
+    "stories": 40,
+    "editorial": 2,
+    "model_calls": 6,
+    "model_failures": 1,
+    "duration_seconds": 149.52,
+    "publication_gate": "passed",
+    "email_sent": false,
+    "published": false,
+    "subsequently_fixed_feeds": [
+      "Microsoft Blog",
+      "GitHub Blog",
+      "Entrackr"
+    ]
+  }
+}

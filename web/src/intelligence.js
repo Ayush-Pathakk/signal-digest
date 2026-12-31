@@ -45,3 +45,17 @@ export function filterRadar(companies,query,region) {
   const q=query.trim().toLowerCase();
   return companies.filter(c=>(region==='all'||c.region===region)&&(!q||[c.name,...c.events.flatMap(e=>[e.headline,e.amount,e.round])].join(' ').toLowerCase().includes(q)));
 }
+
+export function normalizeIndex(raw) {
+  if(raw?.schema_version!==1||!isoDay(raw.edition)||!Number.isSafeInteger(raw.story_count)||!Number.isSafeInteger(raw.company_count)||raw.story_count<0||raw.company_count<0)throw new Error('Index unavailable');
+  const current_stories=Object.create(null);
+  for(const [id,row] of Object.entries(raw.current_stories||{})){
+    if(words(id)&&words(row?.memory_id)&&Number.isSafeInteger(row.related_count)&&row.related_count>=0)current_stories[id]={memory_id:row.memory_id,related_count:row.related_count};
+  }
+  return {edition:raw.edition,story_count:raw.story_count,company_count:raw.company_count,current_stories};
+}
+
+export function normalizeHealth(raw) {
+  if(raw?.schema_version!==1||!isoDay(raw.edition)||!['healthy','degraded','failed','baseline'].includes(raw.status))throw new Error('Health unavailable');
+  return {...raw,mode:words(raw.mode),edition:isoDay(raw.edition),published_edition:isoDay(raw.published_edition),finished_at:words(raw.finished_at),delivery:words(raw.delivery)||'not_attempted',issues:strings(raw.issues),feeds:Object.entries(raw.feeds||{}),models:Array.isArray(raw.models)?raw.models:[]};
+}

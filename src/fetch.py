@@ -5,7 +5,9 @@ from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
 import re
-from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode, urljoin
+from time import monotonic, sleep
+from src.health import record
 
 import feedparser
 import httpx
@@ -120,7 +122,7 @@ def parse_feed(feed, raw, now):
         if not url or not title or not date or not allowed_host(url, feed.hosts):
             continue
         age = (now - date).total_seconds() / 3600
-        if age < -1 or age > MAX_AGE_HOURS:
+        if age < -5/60 or age > MAX_AGE_HOURS:
             continue
         if len(title) < 12 or len(title) > 250:
             continue
@@ -132,23 +134,58 @@ def parse_feed(feed, raw, now):
         ))
     return results, len(parsed.entries)
 
-def fetch_one(feed, now):
-    try:
-        with httpx.Client(timeout=httpx.Timeout(18, connect=8), follow_redirects=True,
-                          headers={"User-Agent": "SignalDigest/2.0 RSS reader"}) as client:
-            with client.stream("GET", feed.url) as response:
-                response.raise_for_status()
-                raw = bytearray()
-                for chunk in response.iter_bytes():
-                    raw.extend(chunk)
-                    if len(raw) > 3_000_000:
-                        raise ValueError("RSS feed too large")
-        rows, count = parse_feed(feed, bytes(raw), now)
-        print(f"[feed] {feed.name}: {len(rows)} recent / {count} entries")
-        return rows, count > 0
-    except Exception as error:
-        print(f"[feed unavailable] {feed.name}: {type(error).__name__}")
-        return [], False
+def _read_feed(client, feed):
+    # A feed may redirect, but not to an arbitrary domain or private URL.
+    url = feed.url
+    allowed = tuple(set(feed.hosts) | {urlsplit(feed.url).hostname})
+    for _ in range(4):
+        if not canonical_url(url) or not allowed_host(url, allowed):
+            raise ValueError("Feed redirect outside approved publisher")
+        with client.stream("GET", url) as response:
+            if response.status_code in {301,302,303,307,308}:
+                target = response.headers.get("location")
+                if not target:
+                    raise ValueError("Feed redirect missing location")
+                url = urljoin(url,target)
+                continue
+            response.raise_for_status()
+            raw = bytearray()
+            for chunk in response.iter_bytes():
+                raw.extend(chunk)
+                if len(raw)>3_000_000:
+                    raise ValueError("RSS feed too large")
+            return bytes(raw)
+    raise ValueError("Too many publisher redirects")
+
+
+def fetch_one(feed, now, client_factory=httpx.Client, wait=sleep):
+    started = monotonic()
+    error_name = None
+    for attempt in range(1,3):
+        try:
+            with client_factory(timeout=httpx.Timeout(12, connect=6), follow_redirects=False,
+                              headers={"User-Agent":"SignalDigest/2.0 RSS reader"}) as client:
+                raw = _read_feed(client,feed)
+            rows,count = parse_feed(feed, raw, now)
+            ok = count > 0
+            record("feeds",feed.name,ok=ok,records=len(rows),entries=count,attempts=attempt,
+                   seconds=round(monotonic()-started,2),error=None if ok else "empty_or_invalid_feed")
+            print(f"[feed] {feed.name}: {len(rows)} recent / {count} entries")
+            return rows,ok
+        except Exception as exc:
+            error_name = type(exc).__name__
+            transient = isinstance(exc,(httpx.TimeoutException,httpx.NetworkError))
+            if isinstance(exc,httpx.HTTPStatusError):
+                transient = exc.response.status_code in {408,425,429,500,502,503,504}
+                error_name = f"HTTP_{exc.response.status_code}"
+            if transient and attempt==1:
+                wait(2)
+                continue
+            break
+    record("feeds",feed.name,ok=False,records=0,entries=0,attempts=attempt,
+           seconds=round(monotonic()-started,2),error=error_name)
+    print(f"[feed unavailable] {feed.name}: {error_name}")
+    return [],False
 
 def fetch_all(now=None, feeds=FEEDS):
     now = now or datetime.now(timezone.utc)
@@ -170,6 +207,10 @@ def fetch_all(now=None, feeds=FEEDS):
                     articles[article.id] = article
     if feeds is FEEDS:
         from src.social import discover_x
-        for article in discover_x(now):
-            articles.setdefault(article.id, article)
+        try:
+            for article in discover_x(now):
+                articles.setdefault(article.id, article)
+        except Exception as error:
+            print(f"[social unavailable] {type(error).__name__}")
+            record("stages","social",ok=False,error=type(error).__name__)
     return list(articles.values()), available, len(feeds)

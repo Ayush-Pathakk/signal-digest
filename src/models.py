@@ -56,6 +56,7 @@ class Story(BaseModel):
     published_at: datetime
     sources: list[Source] = Field(min_length=1)
     impact_tags: list[str] = Field(default_factory=list)
+    evidence_anchor: str | None = Field(default=None, max_length=180)
     coverage: Literal["editorial", "additional", "evergreen"] = "editorial"
     feature: Literal["news", "research_paper", "architecture", "funding_watch", "case_study", "industry_insight", "developing"] = "news"
 

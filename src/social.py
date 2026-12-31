@@ -55,6 +55,9 @@ def public_statement(url, now, request_get=None):
         return None
 
 def discover_x(now):
+    from src.health import record
+    from time import monotonic
+    started=monotonic()
     if not GROQ_API_KEY:
         return []
     handles = " ".join("@" + handle for handle in sorted(TRUSTED_X_HANDLES))
@@ -65,12 +68,17 @@ def discover_x(now):
         response = Groq(api_key=GROQ_API_KEY, timeout=45, max_retries=0).chat.completions.create(
             model=GROQ_SCOUT_MODEL, messages=[{"role":"user","content":prompt}],
             tools=[{"type":"browser_search"}], reasoning_effort="low", max_completion_tokens=800)
+        record("stages","social_usage",tokens=getattr(response.usage,"total_tokens",None))
         raw = response.choices[0].message.content or ""
         urls = re.findall(r"https?://(?:www\.)?(?:x|twitter)\.com/[A-Za-z0-9_]+/status/[0-9]+", raw)
         sources = trusted_x_links(urls)
         results = [statement for source in sources if (statement := public_statement(source.url, now))]
+        record("models","X discovery",model=GROQ_SCOUT_MODEL,ok=True,seconds=round(monotonic()-started,2))
+        record("stages","social",ok=True,verified_posts=len(results))
         print(f"[social] {len(results)} current, authenticated public statements from {len(sources)} discovered links")
         return results
     except Exception as error:
+        record("models","X discovery",model=GROQ_SCOUT_MODEL,ok=False,seconds=round(monotonic()-started,2))
+        record("stages","social",ok=False,error=type(error).__name__)
         print(f"[social unavailable] {type(error).__name__}; curated RSS sources continue")
         return []

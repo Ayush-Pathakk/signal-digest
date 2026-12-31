@@ -16,6 +16,9 @@ def init_db(path=DB_PATH):
         edition TEXT, id TEXT, headline TEXT, status TEXT, url TEXT,
         PRIMARY KEY (edition, id)
     )""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS delivery_attempts (
+        edition TEXT PRIMARY KEY, token TEXT NOT NULL, state TEXT NOT NULL
+    )""")
     conn.commit()
     return conn
 
@@ -43,6 +46,7 @@ def save_edition(conn, digest):
         ])
         conn.execute("DELETE FROM stories WHERE edition < ?", (cutoff,))
         conn.execute("DELETE FROM editions WHERE edition < ?", (cutoff,))
+        conn.execute("DELETE FROM delivery_attempts WHERE edition < ?", (cutoff,))
 
 def mail_sent(conn, edition):
     row = conn.execute("SELECT mail_sent FROM editions WHERE edition = ?", (edition,)).fetchone()

@@ -2,8 +2,8 @@ crewai==1.15.56
 groq==1.7.0
 feedparser==6.0.14
 httpx==0.28.1
-pydantic>=2.11,<3
+pydantic==2.14.4
 python-dotenv==1.2.3
-rapidfuzz>=3.14,<4
+rapidfuzz==3.14.7
 streamlit==1.63.0
-tzdata>=2026.2
+tzdata==2026.6

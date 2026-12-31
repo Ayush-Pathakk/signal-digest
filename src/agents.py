@@ -5,6 +5,7 @@ import re
 
 from src.config import GROQ_API_KEY, GROQ_SCOUT_MODEL, GROQ_EDITOR_MODEL
 from src.models import ScoutResult, ScoutItem, EditorResult
+from src.health import record
 from src.filter import shortlist, story_from_item, verified_fallback
 
 SCOUT_ROLES = {
@@ -41,6 +42,24 @@ def throttle(model, estimate):
         sleep(wait)
 
 def crew_task(role, goal, instructions, schema, model, max_tokens, llm=None):
+    for attempt in (1,2):
+        started = monotonic()
+        ok = False
+        try:
+            output = _crew_task(role, goal, instructions, schema, model, max_tokens, llm)
+            ok = True
+            return output
+        except Exception as error:
+            # The provider can wrap a brief quota error into an empty response.
+            # Give it one bounded retry; then use existing grounded fallback.
+            retryable = type(error).__name__ in {"RateLimitError","EmptyLLMResponseError","APITimeoutError"}
+            if llm is not None or attempt==2 or not retryable:
+                raise
+            sleep(4)
+        finally:
+            record("models", role, model=model, ok=ok, attempt=attempt, seconds=round(monotonic()-started,2))
+
+def _crew_task(role, goal, instructions, schema, model, max_tokens, llm=None):
     from crewai import Agent, Crew, Task, LLM
 
     if llm is None:
@@ -64,6 +83,8 @@ def crew_task(role, goal, instructions, schema, model, max_tokens, llm=None):
                 agent=agent)
     result = Crew(agents=[agent], tasks=[task], verbose=False, memory=False,
                   share_crew=False, tracing=False).kickoff()
+    usage=result.token_usage
+    record("stages", "usage:"+role, tokens=usage.total_tokens or None, requests=usage.successful_requests or None)
     raw = result.raw.strip()
     first, last = raw.find("{"), raw.rfind("}")
     if first < 0 or last <= first:
@@ -89,6 +110,7 @@ def crew_task(role, goal, instructions, schema, model, max_tokens, llm=None):
 def scout(articles, category, now, runner=crew_task):
     candidates = shortlist(articles, category, now, limit=14)
     if not candidates:
+        record("scouts", category, candidates=0, accepted=0, rejected=0, fallback=False)
         print(f"[scout] {category}: no relevant candidates")
         return [], True
     role, goal = SCOUT_ROLES[category]
@@ -111,11 +133,14 @@ def scout(articles, category, now, runner=crew_task):
                 if story:
                     stories.append(story)
                     seen.add(item.id)
+        record("scouts", category, candidates=len(candidates), accepted=len(stories), rejected=len(result.stories)-len(stories), fallback=False)
         print(f"[scout] {category}: {len(stories)} accepted of {len(result.stories)} from {len(candidates)}")
         return stories[:10], True
     except Exception as error:
         print(f"[scout unavailable] {category}: {type(error).__name__}")
-        return verified_fallback(candidates, category, now), False
+        fallback = verified_fallback(candidates, category, now)
+        record("scouts", category, candidates=len(candidates), accepted=len(fallback), rejected=None, fallback=True)
+        return fallback, False
 
 def editor(stories, articles, runner=crew_task):
     ranked = sorted(stories, key=lambda s: (s.score, s.published_at), reverse=True)[:24]

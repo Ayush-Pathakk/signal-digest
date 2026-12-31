@@ -4,6 +4,7 @@ from rapidfuzz.fuzz import token_set_ratio
 
 from src.config import MIN_SCORE
 from src.models import Article, ScoutItem, Story
+from src.quality import claim_issues, quantities
 
 AI = re.compile(r"\b(?:ai|artificial intelligence|llms?|large language models?|generative ai|agentic|ai agents?|machine learning|deep learning|neural networks?|computer vision|foundation models?|reasoning models?|language models?|inference|gpu[s]?|openai|anthropic|chatgpt|claude|gemini|deepmind|nvidia|hugging face|deepseek|mistral ai|qwen|grok|sarvam|krutrim)\b", re.I)
 BUSINESS = re.compile(r"\b(?:funding|fundraise|raises?|raised|acqui\w*|merger|ipo|invest\w*|valuation|revenue|earnings|profits?|losses?|layoffs?|hire[sd]?|appoint\w*|resign\w*|lawsuit|antitrust|partnership|deal|contracts?|launch\w*|unveil\w*|strategy|strategic|pricing|chip|datacent[er]+|data cent[er]+|export controls?|ban|regulation)\b", re.I)
@@ -53,7 +54,7 @@ def time_score(article, now):
     return 10 if age <= 24 else 6 if age <= 48 else 3
 
 def credibility(article):
-    return {"primary": 20, "reporting": 18, "social": 14}[article.source.kind]
+    return {"primary": 20, "reporting": 18, "social": 14}.get(article.source.kind, 0)
 
 def shortlist(articles, category, now, limit=18):
     candidates = [a for a in articles if relevant(a, category) and age_hours(a, now) <= 72 and not a.source.name.startswith("arXiv")]
@@ -77,6 +78,9 @@ def normalized(text):
 
 def same_event(a, b):
     left, right = normalized(a), normalized(b)
+    amounts_a, amounts_b = quantities(a), quantities(b)
+    if amounts_a and amounts_b and amounts_a != amounts_b:
+        return False
     if left == right:
         return True
     words_a, words_b = set(left.split()) - STOP, set(right.split()) - STOP
@@ -91,9 +95,11 @@ def story_from_item(item, article, category, now):
     if item.id != article.id or not relevant(article, category) or age_hours(article, now) > 72:
         return None
     evidence = article_text(article)
-    if normalized(item.anchor) not in normalized(evidence):
+    if not normalized(item.anchor) or normalized(item.anchor) not in normalized(evidence):
         return None
     if numeric_tokens(item.summary + " " + item.why_it_matters) - numeric_tokens(evidence):
+        return None
+    if claim_issues(item.summary, item.why_it_matters, article.title, article.evidence):
         return None
     if re.search(r"https?://|<\s*(?:script|iframe)|\[.*?\]\(", item.summary + " " + item.why_it_matters, re.I):
         return None
@@ -102,7 +108,7 @@ def story_from_item(item, article, category, now):
     uncertainty = re.compile(r"\b(?:could reach|could hit|may reach|might|expected|projected|forecast|in talks|reportedly|may have|could have|may be)\b", re.I)
     if uncertainty.search(article.title) and not (uncertainty.search(item.summary) or re.search(r"\b(?:reports?|according to|would|could|may)\b", item.summary, re.I)):
         return None
-    developing = item.developing or bool(RUMOR.search(article.title)) or bool(RUMOR.search(article.evidence)) or bool(RUMOR.search(item.summary)) or bool(uncertainty.search(article.title))
+    developing = item.developing or bool(RUMOR.search(article.title)) or bool(RUMOR.search(article.evidence)) or bool(RUMOR.search(item.summary)) or bool(uncertainty.search(article.title)) or bool(uncertainty.search(item.summary))
     # A developing story needs a named, editorially accountable publisher or primary statement.
     if article.source.kind == "social":
         # The existence of a public statement does not independently confirm its claims.
@@ -127,6 +133,7 @@ def story_from_item(item, article, category, now):
         status="developing" if developing else "confirmed", score=score,
         published_at=article.published_at, sources=[article.source, *article.related_sources],
         impact_tags=tags[:4],
+        evidence_anchor=" ".join(item.anchor.split()[:15]),
     )
 
 def merge_stories(stories):

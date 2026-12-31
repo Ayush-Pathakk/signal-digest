@@ -6,6 +6,7 @@ export const ROUTES = [
   { key:'impact', label:'AI Impact', kicker:'04 / Implications', subtitle:'What the stories mean for people, work, industry and society.' },
   { key:'watches', label:'Watches', kicker:'05 / Horology', subtitle:'The independent, luxury and everyday world of wristwatches.', category:'watches' },
   { key:'story-memory', label:'Story Memory', kicker:'06 / Archive', subtitle:'Search earlier reports and follow related developments over time.', intelligence:true },
+  { key:'status', label:'Newsroom Status', kicker:'Operations / Transparency', subtitle:'Latest measured source, model, publication and delivery health.', intelligence:true, hidden:true },
   { key:'startup-radar', label:'Startup Radar', kicker:'07 / Capital', subtitle:'A source-linked directory of AI funding announcements.', intelligence:true },
 ];
 export const CATEGORIES = { global_tech:'Global AI Tech',global_business:'Global AI Business',india:'Indian AI & Tech',watches:'Watches' };
@@ -45,7 +46,7 @@ export function normalizeDigest(raw) {
       id:story.id, headline:story.headline, summary:story.summary, why_it_matters:story.why_it_matters,
       category:story.category, status:story.status,
       score:Number.isFinite(story.score) ? Math.max(0, Math.min(100,story.score)) : 0,
-      published_at:story.published_at,sources,coverage:['editorial','additional','evergreen'].includes(story.coverage)?story.coverage:'editorial',feature:['research_paper','architecture','funding_watch','case_study','industry_insight','developing'].includes(story.feature)?story.feature:'news',
+      published_at:story.published_at,sources,evidence_anchor:typeof story.evidence_anchor==='string'?story.evidence_anchor:'',coverage:['editorial','additional','evergreen'].includes(story.coverage)?story.coverage:'editorial',feature:['research_paper','architecture','funding_watch','case_study','industry_insight','developing'].includes(story.feature)?story.feature:'news',
       impact_tags:Array.isArray(story.impact_tags) ? story.impact_tags.filter(tag=>typeof tag==='string' && tag.trim()) : [],
     }];
   }).sort((a,b)=>b.score-a.score).slice(0,45);

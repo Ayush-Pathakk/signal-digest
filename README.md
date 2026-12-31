@@ -48,7 +48,7 @@ GitHub Pages is configured for a free static prototype. The Pages workflow build
 
 ## Daily run
 
-GitHub Actions runs at 03:30 UTC (09:00 IST). GitHub may start scheduled jobs late. The existing repository secrets GROQ_API_KEY, GMAIL_USER, GMAIL_APP_PASSWORD and RECIPIENT_EMAIL are used. The job commits the public digest, intelligence archives and minimal SQLite history. It never publishes social posts.
+GitHub Actions runs at 03:30 UTC (09:00 IST). GitHub may start scheduled jobs late. The existing repository secrets GROQ_API_KEY, GMAIL_USER, GMAIL_APP_PASSWORD and RECIPIENT_EMAIL are used. The job validates and stages the public digest, intelligence archives, compact homepage index, run health and SQLite history before reserving and sending the daily email. It never publishes social posts.
 
 ## Coverage and limitations
 
@@ -65,3 +65,21 @@ Frontend:
     npm run build
 
 Only actual source-linked daily editions are published. Tests use clearly synthetic fixtures and never send mail or post externally.
+## Production operations
+
+- The daily job runs offline regression checks before fetching sources. The Dec 31 isolated no-email QA run processed 687 source records, produced 40 dated/reference cards (2 editorial selections), handled 1 failed model call out of 6, and passed the publication gate in 149.52 seconds. Three unavailable publisher endpoints (Microsoft, GitHub and Entrackr) were then corrected and individually tested with real dated articles. This is a dry run, not the scheduled production run. Each publisher gets bounded timeouts, at most one retry on transient HTTP/network errors, and publisher-domain redirect validation. Groq quota failures use the established source-attributed fallback; models are not retried indefinitely.
+- The factuality gate checks exact evidence anchors, quantities with currency/scale/units, strong named-entity signals, denials and uncertainty. The fixed contrast-pair tests are synthetic guardrail regressions, **not** a measured accuracy score on live news. The publication gate also checks source identity, unique IDs, dates and email eligibility. No dated reporting or invalid output preserves the last known good edition and records failure rather than publishing evergreen filler as news.
+- Archives are staged and validated before publication. Git persists the bundle in one commit. The daily news pages fetch a compact index instead of full history; Story Memory and Startup Radar fetch their full archive only on navigation. This is suitable for early usage, not unlimited history; move to indexed storage or date-partitioned assets when archive downloads become material.
+- [Newsroom status](https://ayush-pathakk.github.io/signal-digest/#status) displays the latest measured run, feed failures, model calls, publication status and delivery outcome. The initial baseline is explicitly unmeasured. The raw health.json includes stage timings, accepted/rejected scout counts and provider-reported token usage where available; no credentials, prompts or personal email addresses.
+- GitHub Actions commits a delivery reservation before SMTP. A subsequent attempt for the same edition cannot reserve again. If a run crashes or SMTP outcome is ambiguous, the state is reserved/attempting/uncertain: do not rerun the email or clear the claim until the recipient and SMTP logs are checked. A `sent` state means SMTP accepted the request, not guaranteed inbox delivery. The local `--email` option is guarded by its local DB only; do not use it against a stale checkout in parallel with the scheduled job.
+
+### Runbook
+
+1. Open Actions and the status page. A partial edition with some unavailable feeds is expected; a failed run leaves the prior edition and displays its date. If source failure persists, identify the feed from health.json and verify its publisher URL rather than allowing untrusted redirects.
+2. Check the Quality Checks workflow on every code push. On regression failure, fix or revert the code and rerun offline tests before permitting another daily edition.
+3. A Git push failure before reservation persistence means no SMTP send is attempted. Never force-push; reconcile the changed main branch and inspect the delivery table and run logs first. Recover the previous edition via the known-good Git revision if necessary.
+4. If a paid API is needed later, first measure model failure rates, tokens, source coverage and publishing delays. No paid service is required or enabled for this MVP.
+
+### Release limitations
+
+A successful dry run does not prove the next GitHub schedule, external RSS availability, real inbox delivery or editorial accuracy. Public hosting and free APIs provide no guaranteed SLA. Review a human-labelled random sample of stories weekly; report factual and coverage errors separately. This project is hardened for free-tier operation, not a guaranteed 10/10 production SLA.

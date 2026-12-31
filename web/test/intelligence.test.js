@@ -25,3 +25,10 @@ test('radar only shows source-linked dated reports and filters by geography/comp
  assert.equal(filterRadar(data.companies,'$8m','india').length,1);
  assert.equal(filterRadar(data.companies,'example','global').length,0);
 });
+
+import {normalizeIndex} from '../src/intelligence.js';
+test('compact index rejects invalid counts and maps only safe link metadata',()=>{
+ const value=normalizeIndex({schema_version:1,edition:'2026-12-31',story_count:30,company_count:8,current_stories:{fixture:{memory_id:'one',related_count:3}}});
+ assert.equal(value.story_count,30);assert.equal(value.current_stories.fixture.related_count,3);
+ assert.throws(()=>normalizeIndex({schema_version:1,edition:'2026-12-31',story_count:-1,company_count:8}));
+});
