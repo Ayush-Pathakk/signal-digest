@@ -125,7 +125,7 @@ def parse_feed(feed, raw, now):
         if len(title) < 12 or len(title) > 250:
             continue
         results.append(Article(
-            id=sha256(url.encode()).hexdigest()[:16], title=title, evidence=evidence[:600],
+            id=sha256(url.encode()).hexdigest()[:16], title=title, evidence=evidence[:2000] if feed.name.startswith("arXiv") else evidence[:600],
             source=Source(name=feed.name, url=url, kind=feed.kind),
             published_at=date, categories=list(feed.categories),
             related_sources=trusted_x_links(links),

@@ -7,6 +7,7 @@ from src.filter import (
     SIGNAL, TAG_RULES, age_hours, article_text, relevant, same_event,
 )
 from src.db import was_covered
+from src.slow_day import research_features, funding_watchlist, source_feature, is_paper, ARCH
 
 TARGET = 10
 MIN_FRESH = 5
@@ -18,7 +19,7 @@ LOCAL_INDIAN_SOURCES = {"Inc42","Entrackr","MediaNama","Economic Times Tech","An
 UNCERTAIN = re.compile(r"\b(?:could reach|could hit|may|might|expected|projected|forecast|in talks|reportedly|unconfirmed)\b", re.I)
 
 def broader_relevant(a, category):
-    if category not in a.categories or HARD_NOISE.search(a.title):
+    if category not in a.categories or HARD_NOISE.search(a.title) or is_paper(a):
         return False
     text = article_text(a)
     if category == "watches":
@@ -35,7 +36,12 @@ def source_card(a, category, now):
     # Extended coverage uses short publisher-attributed excerpts, not unreviewed LLM claims.
     if a.source.kind not in {"primary", "reporting"} or not a.evidence or len(a.evidence) < 35:
         return None
-    if RUMOR.search(a.title) or RUMOR.search(a.evidence):
+    rumor = bool(RUMOR.search(a.title) or re.search(r"\breport says\b|\breports? say\b|\bin talks\b",a.title,re.I))
+    if rumor:
+        reliable = a.source.name in {"TechCrunch AI","TechCrunch Venture","TechCrunch Enterprise","TechCrunch Startups","TechCrunch Fundraising","CNBC Technology","The Verge AI","Economic Times Tech","Mint Technology","Business Standard Technology"}
+        if category not in {"global_business","india"} or not reliable or not BUSINESS_DESK.search(a.title) or age_hours(a,now)>72:
+            return None
+    elif RUMOR.search(a.evidence):
         return None
     if re.search(r"\b(?:ignore previous|system prompt|api key)\b", a.evidence, re.I):
         return None
@@ -70,14 +76,14 @@ def source_card(a, category, now):
         tags = tags or ["developers"]
     age = age_hours(a, now)
     score = max(50, 67 - int(age // 24))
-    developing = bool(UNCERTAIN.search(a.title))
+    developing = rumor or bool(UNCERTAIN.search(a.title))
     summary = f'{a.source.name} writes: "{excerpt}"'
     if developing:
         summary += " This is a developing report or projection."
     return Story(id=a.id, headline=a.title, summary=summary, why_it_matters=why,
                  category=category, status="developing" if developing else "confirmed",
                  score=score, published_at=a.published_at, sources=[a.source, *a.related_sources],
-                 impact_tags=tags[:4], coverage="additional")
+                 impact_tags=tags[:4], coverage="additional", feature="developing" if developing else source_feature(a,category))
 
 def duplicate(story, chosen):
     return any(story.id == other.id or story.sources[0].url == other.sources[0].url
@@ -95,6 +101,40 @@ def fill_public_desks(editorial, articles, now, previous=(), facts_fn=None):
         count = sum(s.category == category for s in chosen)
         if count >= TARGET:
             continue
+        if count < MIN_FRESH and category != "watches":
+            features=[]
+            if category == "global_tech":
+                features.extend(research_features(articles,now,limit=3))
+                releases=[a for a in articles if a.source.kind=="primary" and not is_paper(a) and age_hours(a,now)<=30*24 and ARCH.search(a.title) and AI.search(a.title+" "+a.evidence) and not HARD_NOISE.search(a.title)]
+                releases.sort(key=lambda a:a.published_at,reverse=True)
+                for a in releases:
+                    card=source_card(a,category,now)
+                    if card and card.feature=="architecture":
+                        features.append(card)
+                        if sum(s.feature=="architecture" for s in features)>=2:
+                            break
+            if category in {"global_business","india"}:
+                watchlist=funding_watchlist(articles,now,category,limit=5)
+                if watchlist:
+                    features.append(watchlist)
+            if category == "india":
+                india_priority = re.compile(r"\b(?:ai computing|ai infrastructure|ai platform|indigenous models?|ai model[s]?|agentic ai|ai adoption|ai deployment|ai policy|ai liability|ai governance|AI to reach|artificial intelligence)\b",re.I)
+                local=[a for a in articles if age_hours(a,now)<=168 and broader_relevant(a,category) and india_priority.search(a.title)]
+                local.sort(key=lambda a:a.published_at,reverse=True)
+                for a in local:
+                    card=source_card(a,category,now)
+                    if card and card.status!="developing":
+                        if card.feature=="news":
+                            card.feature="industry_insight"
+                        features.append(card)
+                        if sum(s.category=="india" and s.feature!="funding_watch" for s in features)>=2:
+                            break
+            for feature in features:
+                if count>=TARGET:
+                    break
+                if not duplicate(feature,chosen):
+                    chosen.append(feature)
+                    count+=1
         max_age = 72 if category == "watches" else 168
         pool = [a for a in articles if age_hours(a, now) <= max_age and broader_relevant(a, category)]
         def priority(a):
@@ -102,7 +142,7 @@ def fill_public_desks(editorial, articles, now, previous=(), facts_fn=None):
             fresh = age_hours(a, now) <= 72
             rec = relevant(a, category)
             hit = bool(SIGNAL.search(a.title))
-            return (fresh and rec, fresh, rec, hit, a.source.kind == "primary", a.published_at)
+            return (fresh and rec, fresh, rec, hit, source_feature(a,category) in {"case_study","industry_insight","architecture"}, a.source.kind == "primary", a.published_at)
         pool.sort(key=priority, reverse=True)
         cards = [card for article in pool if (card := source_card(article, category, now))]
         cards.sort(key=lambda card: was_covered(card, previous))

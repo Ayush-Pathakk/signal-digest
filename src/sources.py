@@ -15,6 +15,7 @@ INDIA = ("india",)
 WATCH = ("watches",)
 
 FEEDS = (
+    Feed("arXiv research papers", "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=35", ("arxiv.org",), ("global_tech",), "primary"),
     Feed("OpenAI News", "https://openai.com/news/rss.xml", ("openai.com",), GLOBAL, "primary"),
     Feed("Google AI", "https://blog.google/technology/ai/rss/", ("blog.google",), GLOBAL, "primary"),
     Feed("Google DeepMind", "https://deepmind.google/blog/rss.xml", ("deepmind.google", "deepmind.com"), TECH, "primary"),
@@ -27,6 +28,9 @@ FEEDS = (
     Feed("TechCrunch Enterprise", "https://techcrunch.com/category/enterprise/feed/", ("techcrunch.com",), GLOBAL),
     Feed("TechCrunch Startups", "https://techcrunch.com/category/startups/feed/", ("techcrunch.com",), GLOBAL),
     Feed("Crunchbase News", "https://news.crunchbase.com/feed/", ("news.crunchbase.com",), BUSINESS),
+    Feed("TechCrunch Fundraising", "https://techcrunch.com/category/fundraising/feed/", ("techcrunch.com",), BUSINESS),
+    Feed("EU-Startups", "https://www.eu-startups.com/feed/", ("eu-startups.com",), BUSINESS),
+    Feed("Tech.eu", "https://tech.eu/feed/", ("tech.eu",), BUSINESS),
     Feed("TechCrunch Venture", "https://techcrunch.com/category/venture/feed/", ("techcrunch.com",), BUSINESS),
     Feed("VentureBeat AI", "https://venturebeat.com/category/ai/feed/", ("venturebeat.com",), GLOBAL),
     Feed("Ars Technica", "https://arstechnica.com/feed/", ("arstechnica.com",), GLOBAL),

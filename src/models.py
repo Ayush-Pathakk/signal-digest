@@ -57,6 +57,7 @@ class Story(BaseModel):
     sources: list[Source] = Field(min_length=1)
     impact_tags: list[str] = Field(default_factory=list)
     coverage: Literal["editorial", "additional", "evergreen"] = "editorial"
+    feature: Literal["news", "research_paper", "architecture", "funding_watch", "case_study", "industry_insight", "developing"] = "news"
 
 class Digest(BaseModel):
     schema_version: Literal[1] = 1

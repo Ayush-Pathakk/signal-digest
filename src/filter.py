@@ -56,7 +56,7 @@ def credibility(article):
     return {"primary": 20, "reporting": 18, "social": 14}[article.source.kind]
 
 def shortlist(articles, category, now, limit=18):
-    candidates = [a for a in articles if relevant(a, category) and age_hours(a, now) <= 72]
+    candidates = [a for a in articles if relevant(a, category) and age_hours(a, now) <= 72 and not a.source.name.startswith("arXiv")]
     def key(a):
         text = article_text(a)
         return credibility(a) + time_score(a, now) + min(20, len(set(m.lower() for m in SIGNAL.findall(text))) * 3) + (4 if a.evidence else 0)

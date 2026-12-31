@@ -43,7 +43,7 @@ export function normalizeDigest(raw) {
       id:story.id, headline:story.headline, summary:story.summary, why_it_matters:story.why_it_matters,
       category:story.category, status:story.status,
       score:Number.isFinite(story.score) ? Math.max(0, Math.min(100,story.score)) : 0,
-      published_at:story.published_at,sources,coverage:['editorial','additional','evergreen'].includes(story.coverage)?story.coverage:'editorial',
+      published_at:story.published_at,sources,coverage:['editorial','additional','evergreen'].includes(story.coverage)?story.coverage:'editorial',feature:['research_paper','architecture','funding_watch','case_study','industry_insight','developing'].includes(story.feature)?story.feature:'news',
       impact_tags:Array.isArray(story.impact_tags) ? story.impact_tags.filter(tag=>typeof tag==='string' && tag.trim()) : [],
     }];
   }).sort((a,b)=>b.score-a.score).slice(0,45);
@@ -54,7 +54,7 @@ export function storiesForRoute(stories, route) {
   if (route.key==='home') return stories.slice(0,15);
   if (route.key==='impact') {
     const ai=stories.filter(story=>story.category!=='watches');
-    return [...ai.filter(story=>story.impact_tags.length),...ai.filter(story=>!story.impact_tags.length)].slice(0,10);
+    return [...ai.filter(story=>story.coverage==='editorial'&&story.impact_tags.length),...ai.filter(story=>story.coverage!=='editorial'&&['case_study','industry_insight','funding_watch'].includes(story.feature)),...ai.filter(story=>!(story.coverage==='editorial'&&story.impact_tags.length)&&!(story.coverage!=='editorial'&&['case_study','industry_insight','funding_watch'].includes(story.feature)))].slice(0,10);
   }
   return stories.filter(story=>story.category===route.category).slice(0,10);
 }

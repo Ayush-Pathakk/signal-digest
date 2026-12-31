@@ -38,3 +38,8 @@ test('retain coverage, rank order, preserve developing status, no filler in empt
   assert.equal(digest.stories[0].status,'developing');
   assert.equal(normalizeDigest({schema_version:1,edition:'2026-12-31',stories:[]}).status,'empty');
 });
+test('preserve verified discovery types and preprint links',()=>{
+  const digest=normalizeDigest({schema_version:1,edition:'2026-12-31',status:'partial',stories:[{...base,id:'paper',category:'global_tech',coverage:'additional',feature:'research_paper',sources:[{name:'arXiv',url:'https://arxiv.org/abs/2612.12345',kind:'primary'}]},{...base,id:'fund',category:'global_business',coverage:'additional',feature:'funding_watch'}]});
+  assert.equal(digest.stories.find(s=>s.id==='paper').feature,'research_paper');
+  assert.equal(digest.stories.find(s=>s.id==='fund').feature,'funding_watch');
+});

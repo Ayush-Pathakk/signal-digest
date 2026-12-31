@@ -5,18 +5,19 @@ import './style.css';
 
 function Arrow(){return <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" strokeWidth="1.6"/></svg>}
 function BrandMark(){return <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect width="48" height="48" fill="currentColor" rx="3"/><path d="M8 33h9V15h10v18h13" fill="none" stroke="#E9E4DC" strokeWidth="3.8"/><circle cx="37" cy="15" r="3.5" fill="#C7A353"/></svg>}
+const FEATURE_LABELS={research_paper:"Research paper / preprint",architecture:"Architecture & model release",funding_watch:"Funding watchlist",case_study:"Industry case study",industry_insight:"Industry insight",developing:"Developing report"};
 function Story({story,number,lead,impact}){
   return <article className={'story '+(lead?'story-lead':'')}>
     <div className="story-top"><span className="story-number" aria-hidden="true">{String(number).padStart(2,'0')}</span>
       <div className="story-meta"><span className="category-name">{CATEGORIES[story.category]}</span>
-        {story.coverage==='evergreen'?<span className="status confirmed">Evergreen fact</span>:story.status==='developing'?<span className="status developing">Unconfirmed / developing</span>:<span className="status confirmed">{story.coverage==='additional'?'Additional coverage':'Confirmed'}</span>}</div>
+        {story.coverage==='evergreen'?<span className="status confirmed">Evergreen fact</span>:story.status==='developing'?<span className="status developing">Unconfirmed / developing</span>:<span className="status confirmed">{story.coverage==='additional'?(FEATURE_LABELS[story.feature]||'Additional coverage'):'Confirmed'}</span>}</div>
     </div>
     <h2 className="story-title">{story.headline}</h2>
     <p className="story-summary">{story.summary}</p>
     <div className={'reason '+(impact?'reason-feature':'')}><p className="reason-label">Why it matters</p><p>{story.why_it_matters}</p></div>
     {story.impact_tags.length>0&&<div className="tags" aria-label="Impact topics">{story.impact_tags.slice(0,6).map((tag,i)=><span key={tag+i}>{tag}</span>)}</div>}
     <ul className="source-list" aria-label="Sources">{story.sources.map((source,i)=><li key={source.url+i}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}<Arrow/></a><span className="source-kind">{source.kind==='primary'?'Original':source.kind==='social'?'Social':source.kind==='reference'?'Reference':'Reporting'}</span></li>)}</ul>
-    {story.published_at&&<p className="story-time">{story.coverage==='evergreen'?'Reference feature, not breaking news':(story.coverage==='additional'?'Originally published: ':'')+formatTimestamp(story.published_at)}</p>}
+    {story.published_at&&<p className="story-time">{story.coverage==='evergreen'?'Reference feature, not breaking news':(story.coverage==='additional'?(story.feature==='funding_watch'?'Latest funding report: ':story.feature==='research_paper'?'Preprint date: ':'Originally published: '):'')+formatTimestamp(story.published_at)}</p>}
   </article>
 }
 function EmptyState({heading,text,refresh,loading}){return <section className="empty-edition"><span className="empty-index" aria-hidden="true">—</span><div><h2>{heading}</h2><p>{text}</p><button type="button" onClick={refresh} disabled={loading}>Check again <span aria-hidden="true">↻</span></button></div></section>}

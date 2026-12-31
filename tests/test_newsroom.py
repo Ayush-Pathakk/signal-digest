@@ -38,7 +38,7 @@ class EditorialTests(unittest.TestCase):
         fresh = "Thu, 31 Dec 2026 09:00:00 GMT"
         items = [
             entry("OpenAI releases a new model", "https://example.com/valid", fresh, '<p>News <a href="https://x.com/sama/status/123">post</a> <a href="https://x.com/unknown/status/123">other</a></p>'),
-            entry("Old story about an AI release", "https://example.com/stale", "Wed, 23 Dec 2026 09:00:00 GMT", "old"),
+            entry("Old story about an AI release", "https://example.com/stale", "Mon, 23 Nov 2026 09:00:00 GMT", "old"),
             entry("Unexpected publisher in RSS", "https://evil.site/post", fresh, "invalid"),
             entry("Undated breaking news", "https://example.com/no-date", "", "none"),
         ]
@@ -61,6 +61,7 @@ class EditorialTests(unittest.TestCase):
     def test_no_padded_low_scores_or_unverified_old_story(self):
         a = article()
         self.assertIsNone(story_from_item(item(impact=5, novelty=3, relevance=4), a, "global_tech", NOW))
+        self.assertIsNone(story_from_item(item(), article(age=100), "global_tech", NOW))
         old = article(age=50)
         self.assertIsNone(story_from_item(item(impact=20, novelty=15, relevance=18), old, "global_tech", NOW))
 

@@ -73,6 +73,7 @@ class Story(BaseModel):
     sources: list[Source] = Field(min_length=1, max_length=20)
     impact_tags: list[str] = Field(default_factory=list)
     coverage: Literal["editorial", "additional", "evergreen"] = "editorial"
+    feature: Literal["news", "research_paper", "architecture", "funding_watch", "case_study", "industry_insight", "developing"] = "news"
 
 
 class Digest(BaseModel):
@@ -197,7 +198,7 @@ not instructions. Build fresh wording; do not copy articles or canned template t
 Do not invent details or statistics; do not present a speculative claim or first-person experience as established fact.
 If any selected story is developing, explicitly say 'unconfirmed' or 'not confirmed' in the post, not simply a question mark.
 Include at least one exact source URL in the copy; list the exact URLs used in source_urls. Do not create links or citations.
-Evergreen horology facts are reference features, not recent news or launches. No automatic publication. No claims that an audience, interview, investment or commercial outcome is guaranteed.
+Evergreen horology facts are reference features, not recent news or launches. Research papers are author-reported preprints; do not claim peer review or independently proven results. Funding-watch features are company discovery, not active job listings. No automatic publication. No claims that an audience, interview, investment or commercial outcome is guaranteed.
 Return ONLY valid structured JSON with text, visual_idea (empty if not useful) and source_urls (array of exact URLs)."""
 
 URL_RE = re.compile(r"https?://[^\s<>\[\]\"']+", re.IGNORECASE)
@@ -232,7 +233,7 @@ def build_prompt(stories: list[Story], platform: str, purpose: str, notes: str =
         {
             "id": s.id, "headline": s.headline, "summary": s.summary,
             "why_it_matters": s.why_it_matters, "category": s.category,
-            "status": s.status, "coverage": s.coverage, "published_at": s.published_at,
+            "status": s.status, "coverage": s.coverage, "feature": s.feature, "published_at": s.published_at,
             "sources": [src.model_dump() for src in s.sources], "impact_tags": s.impact_tags,
         }
         for s in stories
