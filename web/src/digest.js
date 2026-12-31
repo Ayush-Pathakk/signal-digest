@@ -5,6 +5,8 @@ export const ROUTES = [
   { key:'india', label:'Indian AI & Tech', kicker:'03 / India', subtitle:'The people, companies and decisions shaping India’s technology ecosystem.', category:'india' },
   { key:'impact', label:'AI Impact', kicker:'04 / Implications', subtitle:'What the stories mean for people, work, industry and society.' },
   { key:'watches', label:'Watches', kicker:'05 / Horology', subtitle:'The independent, luxury and everyday world of wristwatches.', category:'watches' },
+  { key:'story-memory', label:'Story Memory', kicker:'06 / Archive', subtitle:'Search earlier reports and follow related developments over time.', intelligence:true },
+  { key:'startup-radar', label:'Startup Radar', kicker:'07 / Capital', subtitle:'A source-linked directory of AI funding announcements.', intelligence:true },
 ];
 export const CATEGORIES = { global_tech:'Global AI Tech',global_business:'Global AI Business',india:'Indian AI & Tech',watches:'Watches' };
 export function dayInIndia(date = new Date()) {
@@ -51,6 +53,7 @@ export function normalizeDigest(raw) {
     status:stories.length===0?'empty':raw.status==='complete'&&stories.length===Math.min(raw.stories.length,45)?'complete':'partial',stories};
 }
 export function storiesForRoute(stories, route) {
+  if (route.intelligence) return [];
   if (route.key==='home') return stories.slice(0,15);
   if (route.key==='impact') {
     const ai=stories.filter(story=>story.category!=='watches');

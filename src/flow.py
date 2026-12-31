@@ -11,7 +11,7 @@ from src.db import recent, was_covered
 
 IST = ZoneInfo("Asia/Kolkata")
 
-def make_flow(conn, now=None, fetcher=fetch_all, scout_fn=scout, editor_fn=editor, facts_fn=None):
+def make_flow(conn, now=None, fetcher=fetch_all, scout_fn=scout, editor_fn=editor, facts_fn=None, on_articles=None):
     from crewai.flow.flow import Flow, start, listen
 
     now = now or datetime.now(timezone.utc)
@@ -22,6 +22,8 @@ def make_flow(conn, now=None, fetcher=fetch_all, scout_fn=scout, editor_fn=edito
         @start()
         def collect(self):
             articles, available, total = fetcher(now)
+            if on_articles is not None:
+                on_articles(articles)
             print(f"[newsroom] {len(articles)} recent source records; {available}/{total} feeds available")
             return articles, available, total
 

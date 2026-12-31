@@ -121,7 +121,9 @@ class EditorialTests(unittest.TestCase):
             return stories, True
         with tempfile.TemporaryDirectory() as d:
             conn = init_db(Path(d)/"newsroom.db")
-            result = make_flow(conn, NOW, fetch, scout_mock, editor_mock, facts_fn=lambda *a, **k: []).kickoff()
+            captured = []
+            result = make_flow(conn, NOW, fetch, scout_mock, editor_mock, facts_fn=lambda *a, **k: [], on_articles=captured.extend).kickoff()
+            self.assertEqual(captured, [a])
             self.assertEqual(result.edition, "2026-12-31")
             self.assertEqual(result.status, "partial")
             self.assertEqual(len(result.stories), 1)

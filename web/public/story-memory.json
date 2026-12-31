@@ -1,0 +1,997 @@
+{
+  "schema_version": 1,
+  "first_edition": "2026-12-31",
+  "last_edition": "2026-12-31",
+  "editions": [
+    "2026-12-31"
+  ],
+  "stories": [
+    {
+      "id": "3ca8a2e1de6c4310",
+      "headline": "AI Didn’t Just Shake Indian IT Stocks in 2026—It Broke Its Business Model",
+      "summary": "Analytics India Magazine writes: \"An IT stocks rout that began with the threat of new AI tools turned into…\"",
+      "why_it_matters": "Adds context about the Indian technology ecosystem and local adoption.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 67,
+      "published_at": "2026-12-31T13:00:00Z",
+      "sources": [
+        {
+          "name": "Analytics India Magazine",
+          "url": "https://analyticsindiamag.com/it-services/ai-didnt-just-shake-indian-it-stocks-in-2026it-broke-its-business-model",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "developers",
+        "india"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "3ca8a2e1de6c4310",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "3ca8a2e1de6c4310"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "f1ae40b8f953705d",
+      "headline": "2026’s biggest power play",
+      "summary": "Meta’s new AI data center in rural Louisiana is projected to consume triple the electricity of New Orleans, prompting Entergy to plan three new gas plants to meet the demand.",
+      "why_it_matters": "The energy footprint of large AI facilities could drive regional infrastructure upgrades and influence policy on sustainable data center operations.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 91,
+      "published_at": "2026-12-31T12:00:00Z",
+      "sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [],
+      "coverage": "editorial",
+      "feature": "news",
+      "memory_id": "f1ae40b8f953705d",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "f1ae40b8f953705d"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "f69afa14c0c8b72e",
+      "headline": "2026 In 10 Charts: The Year AI Took Over Everything",
+      "summary": "Inc42 writes: \"Back in 2021, an Indian startup needed little more than an app, users and a…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 67,
+      "published_at": "2026-12-31T11:12:02Z",
+      "sources": [
+        {
+          "name": "Inc42",
+          "url": "https://inc42.com/features/2026-in-10-charts-the-year-ai-took-over-everything",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital",
+        "india"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "f69afa14c0c8b72e",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "f69afa14c0c8b72e"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "5647219813fdab82",
+      "headline": "Infosys' Cybersecurity Business Could Reach $1.5 Bn as AI Risks Grow",
+      "summary": "Analytics India Magazine writes: \"Infosys is using AI agents and security tools to protect clients as its cybersecurity business…\" This is a developing report or projection.",
+      "why_it_matters": "Adds context about the Indian technology ecosystem and local adoption.",
+      "category": "india",
+      "status": "developing",
+      "score": 67,
+      "published_at": "2026-12-31T10:55:44Z",
+      "sources": [
+        {
+          "name": "Analytics India Magazine",
+          "url": "https://analyticsindiamag.com/ai-news/infosys-cybersecurity-business-could-reach-15-billion-as-ai-risks-grow",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "india"
+      ],
+      "coverage": "additional",
+      "feature": "developing",
+      "memory_id": "5647219813fdab82",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "5647219813fdab82"
+      ],
+      "revisions": [],
+      "entities": [
+        "Infosys"
+      ],
+      "related": []
+    },
+    {
+      "id": "1820fcf1c8e98508",
+      "headline": "India’s Banks are Losing to Hackers in the Race Against Time",
+      "summary": "Analytics India Magazine highlights that Indian banks, while deploying agentic AI for transactions, are increasingly vulnerable to sophisticated hacking attempts.",
+      "why_it_matters": "Regulators and banks will need tighter AI governance and real‑time monitoring to prevent financial loss and maintain consumer trust.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 77,
+      "published_at": "2026-12-31T10:49:30Z",
+      "sources": [
+        {
+          "name": "Analytics India Magazine",
+          "url": "https://analyticsindiamag.com/enterprise-ai/indias-banks-are-losing-to-hackers-in-the-race-against-time",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "india"
+      ],
+      "coverage": "editorial",
+      "feature": "news",
+      "memory_id": "1820fcf1c8e98508",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "1820fcf1c8e98508"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "f4a9fb72b2434912",
+      "headline": "Belgium’s SD Worx acquires Cologne-based AI workforce analytics startup peopleIX",
+      "summary": "EU-Startups writes: \"SD Worx, a European provider of HR, pay, and time solutions, has acquired peopleIX, a…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 67,
+      "published_at": "2026-12-31T09:45:38Z",
+      "sources": [
+        {
+          "name": "EU-Startups",
+          "url": "https://www.eu-startups.com/2026/12/belgiums-sd-worx-acquires-cologne-based-ai-workforce-analytics-startup-peopleix",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "jobs",
+        "capital"
+      ],
+      "coverage": "additional",
+      "feature": "industry_insight",
+      "memory_id": "f4a9fb72b2434912",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "f4a9fb72b2434912"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "7d1b4d440241db58",
+      "headline": "AI to reshape Indias tech, GCC landscape in 2027 as focus shifts from experimentation to business outcomes: Industry leaders",
+      "summary": "Mint Technology writes: \"Artificial intelligence (AI) is expected to reshape India's technology industry and global capability centre (GCC)…\"",
+      "why_it_matters": "Provides context on how AI and technology affect real industries and operations.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 67,
+      "published_at": "2026-12-31T06:46:35Z",
+      "sources": [
+        {
+          "name": "Mint Technology",
+          "url": "https://www.livemint.com/technology/ai-to-reshape-indias-tech-gcc-landscape-in-2027-as-focus-shifts-from-experimentation-to-business-outcomes-industry-leaders-11798699595827.html",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "industry",
+        "india"
+      ],
+      "coverage": "additional",
+      "feature": "industry_insight",
+      "memory_id": "7d1b4d440241db58",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "7d1b4d440241db58"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "7b483bdafd98081d",
+      "headline": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
+      "summary": "Authors’ contribution (abstract excerpt): \"We present AnthroVLA, a humanoid loco-manipulation system aimed at human-like WBI\" Preprint; results are the authors’ claims, not independently verified.",
+      "why_it_matters": "A research lead for vision, multimodal or embodied-AI engineers.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-30T18:59:49Z",
+      "sources": [
+        {
+          "name": "arXiv research paper",
+          "url": "https://arxiv.org/abs/2612.49157v1",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "coverage": "additional",
+      "feature": "research_paper",
+      "memory_id": "7b483bdafd98081d",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "7b483bdafd98081d"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "cabc6be09713edff",
+      "headline": "In-context calibration enables universal motor decoding across individuals, tasks and species",
+      "summary": "Authors’ contribution (abstract excerpt): \"Here we introduce PANEA, a motor decoder that generalizes to novel brains across species without fine-tuning\" Preprint; results are the authors’ claims, not independently verified.",
+      "why_it_matters": "A paper to inspect for evaluation methodology and reliability claims.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-30T18:59:37Z",
+      "sources": [
+        {
+          "name": "arXiv research paper",
+          "url": "https://arxiv.org/abs/2612.49156v1",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "coverage": "additional",
+      "feature": "research_paper",
+      "memory_id": "cabc6be09713edff",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "cabc6be09713edff"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "4adf3315a242b774",
+      "headline": "Weight-Space 3D Object Localization on Real-World NeRFs",
+      "summary": "Authors’ contribution (abstract excerpt): \"We extend weight-space learning to 3D object localization in real-world scenes\" Preprint; results are the authors’ claims, not independently verified.",
+      "why_it_matters": "A paper to read when comparing model architecture and training choices.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-30T18:58:13Z",
+      "sources": [
+        {
+          "name": "arXiv research paper",
+          "url": "https://arxiv.org/abs/2612.49149v1",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "coverage": "additional",
+      "feature": "research_paper",
+      "memory_id": "4adf3315a242b774",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "4adf3315a242b774"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "bbd061724b4e206e",
+      "headline": "Fintech, AI Corner Nearly 40% Of India’s Startup Funding In 2026",
+      "summary": "Inc42 writes: \"India’s fintech sector retained its funding crown in 2026, but AI came close to taking…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 67,
+      "published_at": "2026-12-30T15:30:05Z",
+      "sources": [
+        {
+          "name": "Inc42",
+          "url": "https://inc42.com/buzz/fintech-ai-corner-nearly-40-of-indias-startup-funding-in-2026",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital",
+        "india"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "bbd061724b4e206e",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "bbd061724b4e206e"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "8fc32d8966601f43",
+      "headline": "FBI reportedly investigating theft of Google Gemini model code",
+      "summary": "The Verge, citing a Financial Times report, says the FBI is investigating theft of code from recently released Gemini models. The investigation has not been independently confirmed here.",
+      "why_it_matters": "If code from Gemini is compromised, it could expose vulnerabilities in future frontier models and undermine trust in Google’s AI security practices.",
+      "category": "global_tech",
+      "status": "developing",
+      "score": 91,
+      "published_at": "2026-12-30T14:28:47Z",
+      "sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital",
+        "developers"
+      ],
+      "coverage": "editorial",
+      "feature": "news",
+      "memory_id": "8fc32d8966601f43",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "8fc32d8966601f43"
+      ],
+      "revisions": [],
+      "entities": [
+        "Gemini",
+        "Google"
+      ],
+      "related": [
+        {
+          "id": "883136570bdb24c8",
+          "entities": [
+            "Google"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d59403fd4f355a26",
+      "headline": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "summary": "The Verge AI writes: \"Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and…\" This is a developing report or projection.",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "global_business",
+      "status": "developing",
+      "score": 66,
+      "published_at": "2026-12-30T13:00:00Z",
+      "sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital",
+        "industry",
+        "developers"
+      ],
+      "coverage": "additional",
+      "feature": "developing",
+      "memory_id": "d59403fd4f355a26",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "d59403fd4f355a26"
+      ],
+      "revisions": [],
+      "entities": [
+        "Nvidia"
+      ],
+      "related": [
+        {
+          "id": "1b541ee49c9594c2",
+          "entities": [
+            "Nvidia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f3cebdb580d3a84e",
+      "headline": "Indian AI Raised $1.7 Bn in 2026—And Left Most Startups Out in the Cold",
+      "summary": "Analytics India Magazine writes: \"India's AI startups attracted their highest capital haul in at least four years in 2026…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-30T12:14:18Z",
+      "sources": [
+        {
+          "name": "Analytics India Magazine",
+          "url": "https://analyticsindiamag.com/ai-startups/indian-ai-raised-17-bn-in-2026and-left-most-startups-out-in-the-cold",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital",
+        "india"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "f3cebdb580d3a84e",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "f3cebdb580d3a84e"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "3b9aca9d77142141",
+      "headline": "Billion-Dollar Startup Acquisitions Surge As AI And Biotech Fuel M&A Boom",
+      "summary": "Crunchbase News writes: \"Through mid-December, 73 venture-backed private companies worldwide had agreed to be acquired this year at…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-30T12:00:35Z",
+      "sources": [
+        {
+          "name": "Crunchbase News",
+          "url": "https://news.crunchbase.com/venture/billion-dollar-startup-acquisitions-surge-as-ai-biotech-boom-2026-data",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "3b9aca9d77142141",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "3b9aca9d77142141"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "f957208c20da4f83",
+      "headline": "OPPO Reno17 Series India launch on January 7: 50MP telephoto camera, 4K HDR video and AI features revealed",
+      "summary": "Mint Technology writes: \"OPPO Reno17 and Reno17c will launch in India on January 7, 2027, featuring 50MP telephoto…\"",
+      "why_it_matters": "Adds context about the Indian technology ecosystem and local adoption.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-30T11:17:20Z",
+      "sources": [
+        {
+          "name": "Mint Technology",
+          "url": "https://www.livemint.com/technology/oppo-reno17-series-india-launch-on-january-7-50mp-telephoto-camera-4k-hdr-video-and-ai-features-revealed-11798629116929.html",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "india"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "f957208c20da4f83",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "f957208c20da4f83"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "883136570bdb24c8",
+      "headline": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "summary": "The Verge AI writes: \"After making its debut on the Pixel 10 last year, Google is now scrapping the…\"",
+      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-30T11:00:48Z",
+      "sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "883136570bdb24c8",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "883136570bdb24c8"
+      ],
+      "revisions": [],
+      "entities": [
+        "Google"
+      ],
+      "related": []
+    },
+    {
+      "id": "5e42339741c5b935",
+      "headline": "Govt bars sensitive data uploads to unapproved AI platforms, permits indigenous models on secure networks: MeitY",
+      "summary": "Mint Technology writes: \"Government departments can deploy indigenous artificial intelligence (AI) models developed under the IndiaAI Mission for…\"",
+      "why_it_matters": "Relevant to developers and businesses following technology policy and compliance.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-30T09:44:14Z",
+      "sources": [
+        {
+          "name": "Mint Technology",
+          "url": "https://www.livemint.com/technology/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity-11798623855278.html",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "policy",
+        "developers",
+        "india"
+      ],
+      "coverage": "additional",
+      "feature": "industry_insight",
+      "memory_id": "5e42339741c5b935",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "5e42339741c5b935"
+      ],
+      "revisions": [],
+      "entities": [
+        "MeitY"
+      ],
+      "related": []
+    },
+    {
+      "id": "4bbe4c4ca5048533",
+      "headline": "After Cybersecurity Gaps, RBI Raises Concerns Over Agentic AI Liability in Finance",
+      "summary": "Analytics India Magazine writes: \"In its Report on Trend and Progress of Banking in India 2025-26, the RBI raised…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-30T07:34:05Z",
+      "sources": [
+        {
+          "name": "Analytics India Magazine",
+          "url": "https://analyticsindiamag.com/ai-news/who-is-responsible-when-ai-agents-go-wrong-rbi-raises-concerns-over-agentic-ai-in-finance",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital",
+        "industry",
+        "india"
+      ],
+      "coverage": "additional",
+      "feature": "industry_insight",
+      "memory_id": "4bbe4c4ca5048533",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "4bbe4c4ca5048533"
+      ],
+      "revisions": [],
+      "entities": [
+        "RBI"
+      ],
+      "related": []
+    },
+    {
+      "id": "f2395eec1de057a7",
+      "headline": "Cyber stocks are up on Alphabet's AI breach — plus, our next moves on Anthropic, SpaceX",
+      "summary": "CNBC Technology writes: \"The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-29T16:16:00Z",
+      "sources": [
+        {
+          "name": "CNBC Technology",
+          "url": "https://www.cnbc.com/investingclub/2026/12/29/cyber-stocks-up-on-alphabet-ai-breach-next-moves-on-anthropic-spacex.html",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "f2395eec1de057a7",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "f2395eec1de057a7"
+      ],
+      "revisions": [],
+      "entities": [
+        "Alphabet",
+        "Anthropic",
+        "SpaceX"
+      ],
+      "related": [
+        {
+          "id": "c748fa214ab63262",
+          "entities": [
+            "Anthropic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1b541ee49c9594c2",
+      "headline": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+      "summary": "TechCrunch examines Nvidia's extensive investments across AI labs and robotics, citing over 100 AI startups backed in recent years.",
+      "why_it_matters": "These investments shape the ecosystem of AI research and deployment, potentially steering the direction of future model architectures and hardware integration.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 83,
+      "published_at": "2026-12-29T16:05:00Z",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital"
+      ],
+      "coverage": "editorial",
+      "feature": "news",
+      "memory_id": "1b541ee49c9594c2",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "1b541ee49c9594c2"
+      ],
+      "revisions": [],
+      "entities": [
+        "Nvidia"
+      ],
+      "related": []
+    },
+    {
+      "id": "74533c66aa4ec120",
+      "headline": "AI will get cheaper to use, and pricier to build, in 2027",
+      "summary": "TechCrunch AI writes: \"AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-29T15:45:00Z",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "74533c66aa4ec120",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "74533c66aa4ec120"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "e69ef195ac7c9208",
+      "headline": "The latest AI news we announced in December 2026",
+      "summary": "Google AI writes: \"Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3…\"",
+      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-29T15:00:00Z",
+      "sources": [
+        {
+          "name": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "e69ef195ac7c9208",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "e69ef195ac7c9208"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "cfa353ab78cfbcc4",
+      "headline": "60 of our biggest announcements in 2026",
+      "summary": "Google AI writes: \"Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product…\"",
+      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-29T15:00:00Z",
+      "sources": [
+        {
+          "name": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "cfa353ab78cfbcc4",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "cfa353ab78cfbcc4"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "4ba18e54e15e3f2b",
+      "headline": "A guide to Congress’ big plans for Big Tech",
+      "summary": "The Verge AI writes: \"Democrats talked a big game in the 2026 midterm elections about Big Tech and AI…\"",
+      "why_it_matters": "Relevant to developers and businesses following technology policy and compliance.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-29T13:00:00Z",
+      "sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "policy"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "4ba18e54e15e3f2b",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "4ba18e54e15e3f2b"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "4148d9f2404682b3",
+      "headline": "Introducing: The Ultramarine Beluga",
+      "summary": "Fratello writes: \"A brand called Ultramarine that does not make a dive watch… Maybe stranger things have…\"",
+      "why_it_matters": "A source for enthusiasts following watch design, craftsmanship and industry developments.",
+      "category": "watches",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-29T08:00:19Z",
+      "sources": [
+        {
+          "name": "Fratello",
+          "url": "https://www.fratellowatches.com/introducing-the-ultramarine-beluga",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "4148d9f2404682b3",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "4148d9f2404682b3"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "20ef8f16fc8bf761",
+      "headline": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+      "summary": "TechCrunch AI writes: \"As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives…\"",
+      "why_it_matters": "Adds business context for people following AI companies and their markets.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-28T20:33:01Z",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "industry"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "20ef8f16fc8bf761",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "20ef8f16fc8bf761"
+      ],
+      "revisions": [],
+      "entities": [
+        "OpenAI"
+      ],
+      "related": []
+    },
+    {
+      "id": "c748fa214ab63262",
+      "headline": "Stocks are hit with a double-whammy — plus, our Anthropic investment case",
+      "summary": "CNBC Technology writes: \"Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-28T20:02:19Z",
+      "sources": [
+        {
+          "name": "CNBC Technology",
+          "url": "https://www.cnbc.com/investingclub/2026/12/28/stocks-are-hit-with-a-double-whammy-plus-our-anthropic-investment-case.html",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital"
+      ],
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "c748fa214ab63262",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "c748fa214ab63262"
+      ],
+      "revisions": [],
+      "entities": [
+        "Anthropic"
+      ],
+      "related": []
+    },
+    {
+      "id": "7bcfd617ed679f32",
+      "headline": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "summary": "OpenAI News writes: \"Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with…\"",
+      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 57,
+      "published_at": "2026-12-21T00:00:00Z",
+      "sources": [
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "coverage": "additional",
+      "feature": "architecture",
+      "memory_id": "7bcfd617ed679f32",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "7bcfd617ed679f32"
+      ],
+      "revisions": [],
+      "entities": [
+        "GPT"
+      ],
+      "related": []
+    },
+    {
+      "id": "30bc467cf00aa228",
+      "headline": "From better models to faster inference with Etched",
+      "summary": "OpenAI News writes: \"OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized…\"",
+      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 54,
+      "published_at": "2026-12-18T00:00:00Z",
+      "sources": [
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "coverage": "additional",
+      "feature": "architecture",
+      "memory_id": "30bc467cf00aa228",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "story_ids": [
+        "30bc467cf00aa228"
+      ],
+      "revisions": [],
+      "entities": [
+        "Etched"
+      ],
+      "related": []
+    }
+  ]
+}
