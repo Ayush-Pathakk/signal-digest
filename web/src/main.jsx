@@ -18,7 +18,7 @@ function Story({story,number,lead,impact,archive}){
     </div>
     <h2 className="story-title">{story.headline}</h2>
     <p className="story-summary">{story.summary}</p>
-    {story.evidence_anchor&&<details className="evidence"><summary>Source evidence excerpt</summary><p>{story.evidence_anchor}</p></details>
+    {story.evidence_anchor&&<details className="evidence"><summary>Source evidence excerpt</summary><p>{story.evidence_anchor}</p></details>}
     <div className={'reason '+(impact?'reason-feature':'')}><p className="reason-label">Why it matters</p><p>{story.why_it_matters}</p></div>
     {story.impact_tags.length>0&&<div className="tags" aria-label="Impact topics">{story.impact_tags.slice(0,6).map((tag,i)=><span key={tag+i}>{tag}</span>)}</div>}
     <ul className="source-list" aria-label="Sources">{story.sources.map((source,i)=><li key={source.url+i}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}<Arrow/></a><span className="source-kind">{source.kind==='primary'?'Original':source.kind==='social'?'Social':source.kind==='reference'?'Reference':'Reporting'}</span></li>)}</ul>
