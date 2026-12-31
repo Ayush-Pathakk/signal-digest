@@ -1,202 +1,66 @@
-# AI News Agent
+# Signal Digest
 
-> An autonomous news curation agent that reads 100+ articles daily, ranks them with an LLM, and delivers a curated digest to your inbox — before you wake up.
+An India-first AI and technology newsroom inspired by the editorial judgment of TBPN. It covers meaningful global AI developments, AI business, Indian AI and tech, and the watch industry. There is no automatic social posting or video scripting.
 
-**Built with Python · Groq · SQLite · GitHub Actions · Streamlit**
+**Public edition:** https://ayush-pathakk.github.io/signal-digest/ (free noncommercial prototype; migrate to commercial-friendly hosting before monetization).
 
----
+## How it works
 
-## The Problem
+1. Curated RSS and official sources are fetched concurrently. Every candidate has an original source, a published date and a bounded evidence excerpt. Untrusted article text cannot instruct the agents.
+2. Four specialist CrewAI crews screen their own beats and select **up to 10** stories each. The deterministic gates reject stale, unrelated or promotional stories. The editorial rubric scores impact (30), novelty (20), relevance (20), credibility (20) and timeliness (10).
+3. The editor removes repeat events, selects up to 15 across beats, and rejects unsupported stories. Credibly reported developing stories are explicitly labelled; no rumor is presented as confirmed.
+4. The edition is exported as JSON for the public React site and emailed at the daily run. A small SQLite history retains 30 days of fingerprints (not full articles). A failed source or LLM call yields a partial edition rather than filling the quota.
+5. The local Streamlit editor lets Ayush choose an available headline before requesting English drafts: five X posts/day; four LinkedIn posts/week (Mon, Tue, Thu, Fri); one Medium deep dive/week (Sun). Nothing is posted automatically.
 
-Staying current in AI/tech requires scanning dozens of sources daily. Most of what you find is noise — listicles, tutorials, promotional fluff. The signal — funding rounds, exec drama, policy shifts, model releases — gets buried.
+The system uses a real CrewAI Flow for orchestration, four specialist Crews and an editor Crew, with a separate on-demand writing Crew. Groq supplies inference. Structured Pydantic schemas plus deterministic checks reject invented IDs, citations, unsupported numbers and missing evidence anchors. These checks reduce risk, but they do not guarantee truth; readers should check original sources. Cross-publisher and historical duplicate matching is lexical, not a perfect semantic event matcher.
 
-This agent does that filtering for you. Autonomously. Every morning.
+## Run locally (Windows or Linux)
 
----
+Use Python 3.11. From the project root:
 
-## What It Does
+    python -m venv .venv
+    .venv\Scripts\activate
+    python -m pip install -r requirements.txt
 
-```
-RSS Feeds (12 sources)
-        ↓
-   Fetch & Dedup
-        ↓
-  Keyword Gate (cheap)
-        ↓
-   LLM Scoring (1–10)
-        ↓
-   Top 10 Articles
-        ↓
-  HTML Newsletter
-        ↓
-    Email @ 9 AM IST
-```
+On Linux/macOS activate with:
 
-1. **Fetches** 100+ articles from curated RSS feeds (Techmeme, Stratechery, TechCrunch, Hacker News, Ars Technica, and more)
-2. **Deduplicates** by URL at insert time — no article enters the DB twice
-3. **Gates** with a keyword filter to eliminate ~70% of candidates before touching the LLM
-4. **Scores** each remaining article 1–10 using Groq's `gpt-oss-120b` — ranking insider drama, big-money moves, and policy shifts above generic tech news
-5. **Generates** a styled HTML newsletter with clickable sources
-6. **Emails** it via Gmail SMTP
-7. **Persists** its state by committing the SQLite database back to the repo after each run
-8. **Runs** on GitHub Actions daily at 3:30 UTC (9:00 AM IST)
+    source .venv/bin/activate
 
----
+Copy .env.example to .env and fill your own free Groq key and existing Gmail credentials. Never commit .env. For local drafting alone, only the Groq key is required.
 
-## Architecture Decisions
+    python main.py
+    python -m streamlit run editor.py --server.address 127.0.0.1
 
-### Why RSS, not scraping
-Legally clean, structurally stable, and never breaks when a site redesigns. Feeds are the contract; HTML is a moving target.
+The first command fetches today's edition (no email by default). Use --refresh to rerun it, or --email to explicitly email it once. The editor can read the current local JSON or refresh from GitHub. Generated drafts remain local and appear in the UI.
 
-### Why SQLite, not Postgres
-The dataset is bounded (<10K rows), single-writer, and needs zero infrastructure. SQLite is a file, not a service. The right tool for this scale.
+## Public website
 
-### Why Groq, not OpenAI
-Free tier: 1,000 requests/day. Latency: ~200 tokens/sec. For a project running 26 requests per day, this is more than sufficient. Paying for GPT-4 would add cost without adding quality at this task.
+    cd web
+    npm ci
+    npm run dev
 
-### Why two-stage filtering
-An LLM call costs ~$0.0001 and ~800ms. A keyword match costs nothing and ~1ms. Running 100 articles through the LLM is wasteful when 70% can be eliminated by simple string matching. The gate runs first; the LLM runs on survivors.
+The read-only React site uses only web/public/digest.json and has six pages: Home, Global AI Tech, Global AI Business, India, AI Impact and Watches. No API key or writing endpoint is in the browser. It refreshes the daily snapshot and does not display older editions as today's news.
 
-### Why GitHub Actions, not a VPS
-The workload is 90 seconds/day. Renting a server for that is absurd. GitHub Actions provides free compute, native cron, and secret management. Zero ops.
+## Deployment
 
-### Why the DB commits itself back
-GitHub Actions runners are ephemeral — fresh machine every run. Without persistence, the agent would re-send the same articles daily. After each run, the workflow commits the updated SQLite file back to the repo. Simple, effective, no external database needed.
+GitHub Pages is configured for a free static prototype. The Pages workflow builds on UI changes and the daily workflow explicitly rebuilds the website after the snapshot changes. No server-side model credentials are deployed to the site.
 
----
+## Daily run
 
-## Stack
+GitHub Actions runs at 03:30 UTC (09:00 IST). GitHub may start scheduled jobs late. The existing repository secrets GROQ_API_KEY, GMAIL_USER, GMAIL_APP_PASSWORD and RECIPIENT_EMAIL are used. The job commits only the public digest and minimal SQLite history. It never publishes social posts.
 
-| Layer | Technology | Why |
-|-------|------------|-----|
-| Runtime | Python 3.11 | Fast to write, rich ecosystem |
-| Fetching | `feedparser` | Battle-tested RSS parsing |
-| Storage | SQLite | Zero-config, ACID, file-based |
-| LLM | Groq (`gpt-oss-120b`) | Free tier, fastest inference available |
-| Email | Gmail SMTP + `smtplib` | Built into Python stdlib |
-| Scheduling | GitHub Actions | Free cron, free compute, zero ops |
-| UI | Streamlit | 80 lines for a full dashboard |
-| Secrets | GitHub Secrets + `.env` | Standard, secure, free |
+## Coverage and limitations
 
----
+News coverage depends on available RSS feeds, public source links, publisher dates and free API quota. Direct X API requests are paid. The free MVP includes credible X links in curated reports and attempts one bounded Groq browser-search discovery per run. Only public statements whose exact X post and author are checked via the public embed endpoint are considered; they are attributed and labelled developing. Coverage is best effort, not a comprehensive live X firehose. Rumors from untrusted accounts are excluded. If a feed is blocked, invalid or undated it is skipped. The free quota, number of stories, source coverage and latency can vary.
 
-## Failure Modes We Handle
+## Tests
 
-| Failure | Mitigation |
-|---------|------------|
-| RSS feed returns 0 entries | Per-source try/except; other feeds continue |
-| Groq rate limit or network error | Exponential backoff, 3 retries per article |
-| LLM returns malformed JSON | `response_format={"type": "json_object"}` + parse guard |
-| Fewer than 10 articles score high | Backfill with score ≥ 4 to guarantee full digest |
-| Gmail auth failure | Sanitize App Password (strip whitespace), fail loudly |
-| SQLite file missing on fresh runner | `os.makedirs()` in `init_db()` |
-| Duplicate articles across feeds | `UNIQUE` constraint on URL |
-| Same article emailed twice | Two pruning windows: articles expire in 2 days, sent-history in 3 |
-| Workflow silently succeeds with 0 articles | `sys.exit(1)` forces the run to show red |
+    python -m unittest discover -s tests -v
 
----
+Frontend:
 
-## Project Structure
+    cd web
+    npm test
+    npm run build
 
-```
-ai-news-agent/
-├── .github/
-│   └── workflows/
-│       └── daily.yml          # GitHub Actions cron
-├── src/
-│   ├── config.py              # Feeds, models, env vars
-│   ├── db.py                  # SQLite init + queries
-│   ├── fetch.py               # RSS fetching + dedup
-│   ├── filter.py              # Keyword gate + LLM scoring
-│   ├── generate.py            # Newsletter HTML generation
-│   └── mailer.py              # SMTP delivery
-├── data/
-│   └── news.db                # SQLite (committed back each run)
-├── app.py                     # Streamlit dashboard
-├── main.py                    # Pipeline entrypoint
-├── requirements.txt
-└── .env                       # Local secrets (never committed)
-```
-
----
-
-## Setup
-
-### Local development
-
-```bash
-git clone https://github.com/Ayush-Pathakk/signal-digest.git
-cd ai-news-agent
-python -m venv info
-info\Scripts\activate  # Windows
-pip install -r requirements.txt
-```
-
-Create `.env`:
-
-```env
-GROQ_API_KEY=your_key
-GMAIL_USER=you@gmail.com
-GMAIL_APP_PASSWORD=your_16_char_app_password
-RECIPIENT_EMAIL=you@gmail.com
-```
-
-Run:
-
-```bash
-python main.py
-```
-
-Dashboard:
-
-```bash
-streamlit run app.py
-```
-
-### Deployment
-
-1. Push repo to GitHub
-2. Add the same four values as **Repository Secrets** (Settings → Secrets and variables → Actions)
-3. Ensure the workflow has `permissions: contents: write` (so the bot can commit the DB back)
-4. Trigger manually: **Actions → Daily Newsletter → Run workflow**
-
-Cron fires daily at `30 3 * * *` (UTC).
-
----
-
-## Metrics
-
-| Metric | Value |
-|--------|-------|
-| Sources | 12 RSS feeds |
-| Articles fetched per run | 100+ |
-| Articles scored per run | ~25 (post-gate) |
-| Articles delivered | 10 |
-| End-to-end runtime | ~90 seconds |
-| Infrastructure cost | **$0/month** |
-| Manual intervention | **None** |
-
----
-
-## What I'd Build Next
-
-- **Feedback loop** — track email opens and link clicks via UTM parameters, feed back into the scoring prompt as few-shot examples
-- **Multi-platform output** — same pipeline, different generation prompts for LinkedIn, X threads, and Reel scripts
-- **Turso migration** — replace the commit-back-DB hack with a hosted SQLite for true multi-writer support
-- **Per-user digests** — let subscribers pick topic weights (funding-heavy, research-heavy, policy-heavy)
-- **Embedding-based dedup** — catch the same story with different headlines using `sentence-transformers`
-
----
-
-## License
-
-MIT
-
----
-
-## Author
-
-**Ayush Pathak**
-[GitHub](https://github.com/Ayush-Pathakk) · [Email](mailto:ayush.teva@gmail.com)
-
-*Built as a college project. Running in production ever since.*
+Only actual source-linked daily editions are published. Tests use clearly synthetic fixtures and never send mail or post externally.

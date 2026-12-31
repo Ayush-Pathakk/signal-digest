@@ -1,42 +1,37 @@
-from groq import Groq
-from src.config import GROQ_API_KEY, GROQ_MODEL
+from html import escape
 
-client = Groq(api_key=GROQ_API_KEY)
+LABELS = {
+    "global_tech": "Global AI Tech",
+    "global_business": "Global AI Business",
+    "india": "Indian AI & Tech",
+    "watches": "Watches",
+}
 
-NEWSLETTER_SYSTEM = """You are a tech insider curating a daily digest for people who follow AI/tech closely.
-
-Rules:
-- Intro: 2-3 sentences. What's the ONE thing everyone's talking about today. Punchy, insider tone.
-- Then a bulleted list of the top 10 articles.
-- Each bullet MUST be: <li><a href="URL">Headline</a> — one-line why-it-matters (max 20 words)</li>
-- Use the EXACT URL provided. Do not shorten, modify, or invent URLs.
-- Tone: smart friend texting you. Dry humor OK. No corporate speak.
-- Output valid HTML only. No markdown, no code fences.
-
-Return ONLY the HTML body."""
-def generate_newsletter(articles):
-    # articles = list of (aid, score, title, summary, source, url, reason)
-    lines = []
-    for i, (aid, score, title, summary, source, url, reason) in enumerate(articles, 1):
-        lines.append(f"{i}. [{score}] {title}\n   Source: {source}\n   Why: {reason}\n   URL: {url}")
-
-    user_msg = "Here are the candidate articles:\n\n" + "\n\n".join(lines) + "\n\nWrite the newsletter."
-
-    try:
-        resp = client.chat.completions.create(
-            model=GROQ_MODEL,
-            messages=[
-                {"role": "system", "content": NEWSLETTER_SYSTEM},
-                {"role": "user", "content": user_msg},
-            ],
-            temperature=0.7,
-            max_tokens=1200,
-            reasoning_effort="low",
+def generate_newsletter(digest):
+    title = f"Signal Digest | {digest.edition}"
+    body = [f"<h1 style='font-family:Georgia;color:#0A4736'>{escape(title)}</h1>",
+            f"<p>{len(digest.stories)} selected stories. No social drafts included.</p>"]
+    if digest.status != "complete":
+        body.append("<p style='color:#9A4121'>Today's edition has fewer than the target or incomplete source coverage. No filler was added.</p>")
+    if not digest.stories:
+        body.append("<p>No stories passed today's editorial checks.</p>")
+    text = [title, f"{len(digest.stories)} selected stories", ""]
+    for i, story in enumerate(digest.stories, 1):
+        label = " | DEVELOPING / UNCONFIRMED" if story.status == "developing" else ""
+        links = " · ".join(
+            f'<a style="color:#0A4736" href="{escape(src.url, quote=True)}">{escape(src.name)}</a>'
+            for src in story.sources
         )
-        raw = resp.choices[0].message.content
-        if not raw:
-            return None
-        return raw.strip()
-    except Exception as e:
-        print(f"[newsletter fail] {type(e).__name__}: {e}")
-        return None
+        body.append(
+            f"<div style='border-top:1px solid #C7A353;padding:12px 0'>"
+            f"<small style='color:#8C442C'>{escape(LABELS[story.category] + label)}</small>"
+            f"<h2 style='font-size:19px;margin:4px 0;color:#3F291E'>{i}. {escape(story.headline)}</h2>"
+            f"<p>{escape(story.summary)}</p><p><strong>Why it matters:</strong> {escape(story.why_it_matters)}</p>"
+            f"<p>{links}</p></div>"
+        )
+        text.extend([f"{i}. [{LABELS[story.category]}{label}] {story.headline}", story.summary,
+                     "Why it matters: " + story.why_it_matters] +
+                    [f"{src.name}: {src.url}" for src in story.sources] + [""])
+    html = ("<!doctype html><html><body style='font-family:Arial;color:#3F291E;background:#E9E4DC'>"
+            "<main style='max-width:680px;margin:auto;padding:24px'>" + "".join(body) + "</main></body></html>")
+    return html, "\n".join(text)

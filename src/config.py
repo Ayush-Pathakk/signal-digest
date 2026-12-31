@@ -1,42 +1,25 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
-import re
 
-def sanitize_key(raw):
-    if not raw:
-        return raw
-    cleaned = re.sub(r"[^\x21-\x7E]", "", raw)  # keep printable ASCII only
-    return cleaned
+ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT / ".env")
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+os.environ["CREWAI_TRACING_ENABLED"] = "false"
+os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
 
-GROQ_API_KEY = sanitize_key(os.getenv("GROQ_API_KEY"))
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+GROQ_SCOUT_MODEL = os.getenv("GROQ_SCOUT_MODEL", "openai/gpt-oss-20b")
+GROQ_EDITOR_MODEL = os.getenv("GROQ_EDITOR_MODEL", "openai/gpt-oss-120b")
+GROQ_MODEL = GROQ_EDITOR_MODEL
+GMAIL_USER = os.getenv("GMAIL_USER", "").strip()
+GMAIL_APP_PASSWORD = "".join(os.getenv("GMAIL_APP_PASSWORD", "").split())
+RECIPIENT_EMAIL = os.getenv("RECIPIENT_EMAIL", "").strip()
 
-load_dotenv()
-
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-print(f"[debug] key_len={len(GROQ_API_KEY) if GROQ_API_KEY else 0}")
-
-DB_PATH = "data/news.db"
-
-RSS_FEEDS = {
-    # Tier 1 — insider chatter + analysis
-    "Techmeme": "https://www.techmeme.com/feed.xml",
-    "Stratechery": "https://stratechery.com/feed/",
-    "Platformer": "https://www.platformer.news/feed",
-    "Import AI": "https://importai.substack.com/feed",
-    "The Rundown AI": "https://www.therundown.ai/feed",
-
-    # Tier 2 — mainstream AI/tech desks
-    "TechCrunch AI": "https://techcrunch.com/category/artificial-intelligence/feed/",
-    "The Verge AI": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-    "Ars Technica": "https://arstechnica.com/feed/",
-    "Wired": "https://www.wired.com/feed/rss",
-    "MIT Tech Review AI": "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
-
-    # Tier 3 — aggregators
-    "Hacker News": "https://hnrss.org/frontpage",
-    "Axios Tech": "https://api.axios.com/feed/technology",
-}
-GROQ_MODEL = "openai/gpt-oss-120b"
-GMAIL_USER = os.getenv("GMAIL_USER")
-GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD")
-RECIPIENT_EMAIL = os.getenv("RECIPIENT_EMAIL")
+DATA_DIR = ROOT / "data"
+DB_PATH = DATA_DIR / "newsroom.db"
+DIGEST_PATH = ROOT / "web" / "public" / "digest.json"
+CATEGORIES = ("global_tech", "global_business", "india", "watches")
+HISTORY_DAYS = 30
+MAX_AGE_HOURS = 72
+MIN_SCORE = 70

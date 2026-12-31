@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "edition": "2026-12-31",
+  "generated_at": "2026-12-31T14:30:09.173133Z",
+  "status": "partial",
+  "stories": [
+    {
+      "id": "8fc32d8966601f43",
+      "headline": "FBI reportedly investigating theft of Google Gemini model code",
+      "summary": "The Verge, citing a Financial Times report, says the FBI is investigating theft of code from recently released Gemini models. The investigation has not been independently confirmed here.",
+      "why_it_matters": "If code from Gemini is compromised, it could expose vulnerabilities in future frontier models and undermine trust in Google’s AI security practices.",
+      "category": "global_tech",
+      "status": "developing",
+      "score": 91,
+      "published_at": "2026-12-30T14:28:47Z",
+      "sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital",
+        "developers"
+      ]
+    },
+    {
+      "id": "f1ae40b8f953705d",
+      "headline": "2026’s biggest power play",
+      "summary": "Meta’s new AI data center in rural Louisiana is projected to consume triple the electricity of New Orleans, prompting Entergy to plan three new gas plants to meet the demand.",
+      "why_it_matters": "The energy footprint of large AI facilities could drive regional infrastructure upgrades and influence policy on sustainable data center operations.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 91,
+      "published_at": "2026-12-31T12:00:00Z",
+      "sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": []
+    },
+    {
+      "id": "1b541ee49c9594c2",
+      "headline": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+      "summary": "TechCrunch examines Nvidia's extensive investments across AI labs and robotics, citing over 100 AI startups backed in recent years.",
+      "why_it_matters": "These investments shape the ecosystem of AI research and deployment, potentially steering the direction of future model architectures and hardware integration.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 83,
+      "published_at": "2026-12-29T16:05:00Z",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital"
+      ]
+    },
+    {
+      "id": "1820fcf1c8e98508",
+      "headline": "India’s Banks are Losing to Hackers in the Race Against Time",
+      "summary": "Analytics India Magazine highlights that Indian banks, while deploying agentic AI for transactions, are increasingly vulnerable to sophisticated hacking attempts.",
+      "why_it_matters": "Regulators and banks will need tighter AI governance and real‑time monitoring to prevent financial loss and maintain consumer trust.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 77,
+      "published_at": "2026-12-31T10:49:30Z",
+      "sources": [
+        {
+          "name": "Analytics India Magazine",
+          "url": "https://analyticsindiamag.com/enterprise-ai/indias-banks-are-losing-to-hackers-in-the-race-against-time",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "india"
+      ]
+    }
+  ]
+}

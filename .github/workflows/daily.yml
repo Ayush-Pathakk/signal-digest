@@ -1,39 +1,76 @@
-name: Daily Newsletter
+name: Signal Digest — Daily Edition
 
 on:
   schedule:
-    - cron: '30 3 * * *'    # 9:00 AM IST
+    - cron: '30 3 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: signal-digest-daily
+  cancel-in-progress: false
+
 jobs:
-  send:
-    runs-on: ubuntu-22.04
+  curate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install deps
+          cache: pip
+      - name: Install dependencies
         run: pip install -r requirements.txt
-
-      - name: Run agent
+      - name: Research, curate and email
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
-        run: python main.py
-
-      - name: Commit DB back
+          OTEL_SDK_DISABLED: 'true'
+        run: python main.py --email
+      - name: Persist public edition and dedup history
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          mkdir -p data
-          git add data/news.db || true
-          git diff --staged --quiet || git commit -m "chore: update db [skip ci]"
-          git push || true
+          git add web/public/digest.json data/newsroom.db
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "chore: publish daily Signal Digest edition"
+          git push
+
+  deploy:
+    if: always() && needs.curate.result != 'cancelled'
+    needs: curate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: signal-digest-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/configure-pages@v5
+      - run: npm ci && npm run build
+        working-directory: web
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+      - name: Deploy public website
+        id: publish
+        uses: actions/deploy-pages@v4
