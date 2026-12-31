@@ -44,16 +44,15 @@ export function Landing({digest,reader,account}){
       <div className="hero-message">
         <p className="hero-eyebrow"><span className="hero-index">EST. MMXXVI</span> AN INDEPENDENT AI NEWSROOM</p>
         <h1>Less noise.<br/>More <em>signal.</em></h1>
-        <p className="hero-deck">A daily view of AI, business and the future of India. For people who build, invest, learn, and love technology.</p>
-        <div className="hero-buttons"><a className="primary-action" href={hasBrief?'#reader':'#onboarding'}>{hasBrief?'Open your briefing':'Build your briefing'} <span aria-hidden="true">↗</span></a><a className="secondary-action" href="#home">Read today’s edition →</a></div>
+        <p className="hero-deck">The daily AI, business and India briefing. Source-linked news, without the noise.</p>
+        <div className="hero-buttons"><a className="primary-action" href="#home">Read today's edition <span aria-hidden="true">→</span></a><a className="secondary-action" href={hasBrief?'#reader':'#onboarding'}>{hasBrief?'My briefing':'Personalize'} <span aria-hidden="true">→</span></a></div>
         <p className="hero-foot">Public access · Source-linked reporting · Updated daily at 9 AM IST</p>
       </div>
       <div className="hero-watch"><WatchDial/><div className="watch-inscription"><span>EVERY SECOND COUNTS.</span><span>THE DAILY SIGNAL</span></div></div>
     </section>
-    <div className="landing-ticker"><span><b>01</b> GLOBAL AI</span><span><b>02</b> INDIA FIRST</span><span><b>03</b> CAREER & CAPITAL</span><span><b>04</b> HOROLOGY</span></div>
+    <section className="preview-desk"><div><p className="kicker">The daily dispatch</p><h2>{digest?formatEdition(digest.edition):'The next edition'}</h2><p>{digest?'Latest editorial headlines.':'The newsroom refreshes daily. Explore the latest available coverage.'}</p><a href="#home" className="archive-link">Explore all beats ↗</a></div><div className="preview-headlines">{editorial.length?editorial.map((s,i)=><a key={s.id} href="#home"><span>{roman(i+1)}</span><div><p className="kicker">{CATEGORIES[s.category]} · {s.status==='developing'?'Developing':'Editorial selection'}</p><strong>{s.headline}</strong></div><b aria-hidden="true">↗</b></a>):<p className="notice">No editorial preview available. Read the complete public edition.</p>}</div></section>
     <section className="product-panels" aria-label="Explore Signal Digest">{panels.map(p=><article key={p.num} className={'product-panel tone-'+p.tone}><span className="panel-numeral" aria-hidden="true">{p.num}</span><h2>{p.title}</h2><p>{p.copy}</p><a href={p.href}>{p.label} <span aria-hidden="true">↗</span></a></article>)}</section>
-    <section className="preview-desk"><div><p className="kicker">The daily dispatch</p><h2>{digest?formatEdition(digest.edition):'The next edition'}</h2><p>{digest?'A sample of the latest editorial headlines.':'The newsroom refreshes daily. Explore the latest available coverage.'}</p><a href="#home" className="archive-link">Explore all beats ↗</a></div><div className="preview-headlines">{editorial.length?editorial.map((s,i)=><a key={s.id} href="#home"><span>{roman(i+1)}</span><div><p className="kicker">{CATEGORIES[s.category]} · {s.status==='developing'?'Developing':'Editorial selection'}</p><strong>{s.headline}</strong></div><b aria-hidden="true">↗</b></a>):<p className="notice">No editorial preview available. Read the complete public edition.</p>}</div></section>
-    <section className="landing-cta"><div><p className="kicker">Your time matters</p><h2>Make every minute count.</h2><p>Set your interests. Read at your pace. Return to what matters.</p></div><a className="primary-action" href={account?.user?'#reader':'#onboarding'}>Start reading ↗</a></section>
+
   </div>;
 }
 

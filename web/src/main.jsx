@@ -1,4 +1,4 @@
-import React,{useCallback,useEffect,useState} from 'react';
+import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {CATEGORIES,ROUTES,dayInIndia,formatEdition,formatTimestamp,normalizeDigest,routeFromHash,storiesForRoute} from './digest.js';
 import './style.css';
@@ -11,6 +11,7 @@ import {useTheme} from './theme.js';
 import {useReader,Onboarding,ReaderDashboard,ReaderActions} from './reader.jsx';
 import {useReaderAuth,AccountPage} from './auth.jsx';
 import './product.css';
+import './compact.css';
 
 function Arrow(){return <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" strokeWidth="1.6"/></svg>}
 function BrandMark(){return <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect width="48" height="48" fill="currentColor" rx="3"/><path d="M8 33h9V15h10v18h13" fill="none" stroke="#E9E4DC" strokeWidth="3.8"/><circle cx="37" cy="15" r="3.5" fill="#C7A353"/></svg>}
@@ -23,16 +24,47 @@ function Story({story,number,lead,impact,archive,reader,setReader}){
     </div>
     <h2 className="story-title">{story.headline}</h2>
     <p className="story-summary">{story.summary}</p>
-    {story.evidence_anchor&&<details className="evidence"><summary>Source evidence excerpt</summary><p>{story.evidence_anchor}</p></details>}
     <div className={'reason '+(impact?'reason-feature':'')}><p className="reason-label">Why it matters</p><p>{story.why_it_matters}</p></div>
-    {story.impact_tags.length>0&&<div className="tags" aria-label="Impact topics">{story.impact_tags.slice(0,6).map((tag,i)=><span key={tag+i}>{tag}</span>)}</div>}
     <ul className="source-list" aria-label="Sources">{story.sources.map((source,i)=><li key={source.url+i}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}<Arrow/></a><span className="source-kind">{source.kind==='primary'?'Original':source.kind==='social'?'Social':source.kind==='reference'?'Reference':'Reporting'}</span></li>)}</ul>
-    {archive&&<a className="archive-link" href={'#story-memory?event='+encodeURIComponent(archive.memory_id)}>Story memory {archive.related_count?'· '+archive.related_count+' earlier related reports':'· View archive'} <Arrow/></a>}
     <ReaderActions story={archive?.memory_id?{...story,memory_id:archive.memory_id}:story} reader={reader} setReader={setReader}/>
     {story.published_at&&<p className="story-time">{story.coverage==='evergreen'?'Reference feature, not breaking news':(story.coverage==='additional'?(story.feature==='funding_watch'?'Latest funding report: ':story.feature==='research_paper'?'Preprint date: ':'Originally published: '):'')+formatTimestamp(story.published_at)}</p>}
+    {(story.evidence_anchor||story.impact_tags.length>0||archive)&&<details className="story-context"><summary>More context</summary>
+      {story.evidence_anchor&&<p className="context-evidence"><strong>Source evidence: </strong>{story.evidence_anchor}</p>}
+      {story.impact_tags.length>0&&<div className="tags" aria-label="Impact topics">{story.impact_tags.slice(0,6).map((tag,i)=><span key={tag+i}>{tag}</span>)}</div>}
+      {archive&&<a className="archive-link" href={'#story-memory?event='+encodeURIComponent(archive.memory_id)}>Story memory {archive.related_count?'· '+archive.related_count+' earlier related reports':'· View archive'} <Arrow/></a>}
+    </details>}
   </article>
 }
 function EmptyState({heading,text,refresh,loading}){return <section className="empty-edition"><span className="empty-index" aria-hidden="true">—</span><div><h2>{heading}</h2><p>{text}</p><button type="button" onClick={refresh} disabled={loading}>Check again <span aria-hidden="true">↻</span></button></div></section>}
+const SHORT_LABELS={home:'Today',reader:'My Briefing','global-tech':'Global AI','global-business':'Business',india:'India',impact:'Impact',watches:'Watches'};
+function Navigation({route,hash,account}){
+  const menu=useRef(null),trigger=useRef(null);
+  const close=()=>{if(menu.current)menu.current.open=false};
+  useEffect(()=>{close()},[hash]);
+  useEffect(()=>{
+    const dismiss=event=>{if(menu.current?.open&&!menu.current.contains(event.target))close()};
+    const escape=event=>{if(event.key==='Escape'&&menu.current?.open){close();trigger.current?.focus()}};
+    document.addEventListener('pointerdown',dismiss);
+    document.addEventListener('keydown',escape);
+    return()=>{document.removeEventListener('pointerdown',dismiss);document.removeEventListener('keydown',escape)};
+  },[]);
+  const link=item=><a key={item.key} href={'#'+item.key} aria-current={item.key===route.key?'page':undefined} onClick={close}>{SHORT_LABELS[item.key]||item.label}</a>;
+  const primary=ROUTES.filter(item=>['home','reader'].includes(item.key));
+  const desks=ROUTES.filter(item=>['global-tech','global-business','india','impact','watches'].includes(item.key));
+  const extras=ROUTES.filter(item=>['story-memory','startup-radar','status'].includes(item.key));
+  return <nav className="compact-nav" aria-label="Sections">
+    <div className="primary-nav">{primary.map(link)}</div>
+    <div className="desktop-desks">{desks.map(link)}</div>
+    <details className="section-menu" ref={menu}>
+      <summary ref={trigger}><span className="menu-icon" aria-hidden="true">&#9776;</span> Sections</summary>
+      <div className="section-menu-panel">
+        <div className="mobile-desks">{desks.map(link)}</div>
+        <div className="menu-group">{extras.map(link)}</div>
+        <div className="menu-group account-links">{account?.user?<><a href="#reader" onClick={close}>My profile</a><button type="button" onClick={async()=>{close();try{await account.signOut();window.location.hash='#landing'}catch{window.location.hash='#login'}}}>Sign out</button></>:<><a href="#login" onClick={close}>Log in</a><a href="#signup" onClick={close}>Sign up</a></>}</div>
+      </div>
+    </details>
+  </nav>;
+}
 function App(){
   const account=useReaderAuth();
   const accountKey=account?.user?.uid||'guest';
@@ -89,14 +121,13 @@ function App(){
   return <>
     <a href="#main-content" className="skip-link" onClick={event=>{event.preventDefault();document.getElementById('main-content')?.focus()}}>Skip to news</a>
     <div className={"page-shell "+(route.page?'landing-shell':'')}>
-      <header className="masthead">
-        <div className="utility-bar"><a href="#landing" className="brand-small"><BrandMark/> INDEPENDENT / INDIA-FIRST</a><span className="edition-date"><span className="status-dot"/> DAILY EDITION · {formatEdition(digest?.edition||today)}</span><div className="utility-actions">
-          <button className="theme-button" type="button" onClick={toggleTheme} aria-pressed={theme==='dark'} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}><span className="theme-dot" aria-hidden="true"/>{theme==='dark'?'Light mode':'Dark mode'}</button>
-          {account?.user?<><a href="#reader">My profile</a><button type="button" onClick={async()=>{try{await account.signOut();window.location.hash='#landing'}catch{window.location.hash='#login'}}}>Sign out</button></>:<><a href="#login">Log in</a><a href="#signup" className="signup-link">Sign up</a></>}
-        </div></div>
-        <a href="#landing" className="wordmark" aria-label="Signal Digest home"><span>Signal</span><span>Digest<span className="masthead-period">.</span></span></a>
-        <div className="strapline"><p>AI. Tech. Business. And the time in between.</p><span>Four beats. One edition.</span></div>
-        <nav aria-label="Sections" className="nav">{ROUTES.filter(item=>!item.hidden).map(item=><a key={item.key} href={'#'+item.key} aria-current={item.key===route.key?'page':undefined} className={item.key===route.key?'active':''}><span>{item.label}</span>{!item.page&&<span className="nav-number">{displayCount(item)}</span>}</a>)}</nav>
+      <header className="masthead compact-masthead">
+        <div className="compact-brand-row">
+          <a href="#landing" className="compact-brand" aria-label="Signal Digest home"><BrandMark/><span>Signal Digest<span className="masthead-period">.</span></span></a>
+          <span className="compact-date">{formatEdition(digest?.edition||today)}</span>
+          <button className="theme-button compact-theme" type="button" onClick={toggleTheme} aria-pressed={theme==='dark'} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}><span className="theme-dot" aria-hidden="true"/><span className="theme-label">{theme==='dark'?'Light':'Dark'}</span></button>
+        </div>
+        <Navigation route={route} hash={hash} account={account}/>
       </header>
       <main id="main-content" tabIndex="-1">
         {route.page?(route.key==='landing'?<Landing digest={digest} reader={reader} account={account}/>:route.key==='privacy'?<Privacy/>:route.key==='onboarding'?<Onboarding key={accountKey} reader={reader} setReader={setReader} onDone={()=>{window.location.hash='#reader'}}/>:route.key==='reader'?<ReaderDashboard key={accountKey} reader={reader} setReader={setReader} digest={digest} memory={intel.memory} archiveCount={intel.index?.story_count} archiveLoading={intel.loading}/>:<AccountPage mode={route.key} account={account} onContinue={()=>{window.location.hash='#onboarding'}} onGuest={guestRoute}/>):<>
@@ -106,7 +137,7 @@ function App(){
         {digest&&digest.edition!==today&&<p className="notice">Showing the latest available edition ({formatEdition(digest.edition)}). {intel.health?.edition===today&&intel.health.status==='failed'?'Today’s refresh failed; the previous edition is retained.':'Today’s 9 AM refresh is pending.'}</p>}{state.issue&&digest&&<p className="notice">Live refresh unavailable. Showing today’s last successfully loaded edition.</p>}
         {state.loading&&!digest?<p className="notice" role="status">Loading today’s edition…</p>:!digest?<EmptyState heading="A new edition is on its way." text="Today’s news will appear once the briefing has been generated. The latest available edition will be shown with its original date." refresh={refresh} loading={state.loading}/>:
         !stories.length?<EmptyState heading={route.key==='home'?'No verified headlines yet.':'Nothing new on this beat.'} text={route.key==='home'?'We publish fewer stories rather than filling the edition with unverified news.':'Check another section for today’s stories, or come back after the next refresh.'} refresh={refresh} loading={state.loading}/>:
-        <div className="story-layout"><div className="story-grid" key={route.key}>{stories.map((story,i)=><Story key={story.id} story={story} number={i+1} lead={i===0} impact={route.key==='impact'} archive={intel.index?.edition===digest?.edition?intel.index.current_stories[story.id]:undefined} reader={reader} setReader={setReader}/>)}</div><aside className="edition-rail" aria-label="Today's sections"><p className="kicker">The edition</p><h2>Explore<br/> the beats.</h2>{ROUTES.filter(item=>item.key!=='home'&&!item.hidden&&!item.page).map(item=><a key={item.key} href={'#'+item.key}><span>{item.label}</span><strong>{displayCount(item)}</strong></a>)}<div className="rail-note"><span className="kicker">Our approach</span><p>Important stories first. Clear sources. Context over noise. Developing reports are explicitly labelled.</p></div></aside></div>}
+        <div className="story-layout"><div className="story-grid" key={route.key}>{stories.map((story,i)=><Story key={story.id} story={story} number={i+1} lead={i===0} impact={route.key==='impact'} archive={intel.index?.edition===digest?.edition?intel.index.current_stories[story.id]:undefined} reader={reader} setReader={setReader}/>)}</div></div>}
         </>}
         </>}
       </main>
