@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from src.config import CATEGORIES
-from src.models import Digest
+from src.coverage import expanded_digest
 from src.fetch import fetch_all
 from src.agents import scout, editor
 from src.filter import merge_stories
@@ -11,7 +11,7 @@ from src.db import recent, was_covered
 
 IST = ZoneInfo("Asia/Kolkata")
 
-def make_flow(conn, now=None, fetcher=fetch_all, scout_fn=scout, editor_fn=editor):
+def make_flow(conn, now=None, fetcher=fetch_all, scout_fn=scout, editor_fn=editor, facts_fn=None):
     from crewai.flow.flow import Flow, start, listen
 
     now = now or datetime.now(timezone.utc)
@@ -40,8 +40,6 @@ def make_flow(conn, now=None, fetcher=fetch_all, scout_fn=scout, editor_fn=edito
         def curate(self, result):
             stories, articles, healthy = result
             selected, editor_ok = editor_fn(stories, articles)
-            status = "empty" if not selected else "complete" if healthy and editor_ok and len(selected) == 15 else "partial"
-            return Digest(edition=edition, generated_at=datetime.now(timezone.utc),
-                          status=status, stories=selected[:15])
+            return expanded_digest(edition, now, selected, articles, previous, healthy and editor_ok, facts_fn=facts_fn)
 
     return NewsroomFlow(tracing=False)

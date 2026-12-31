@@ -117,6 +117,10 @@ with left:
         for story in chosen:
             with st.container(border=True):
                 st.caption(CATEGORY_LABELS[story.category] + " · " + str(round(story.score)) + "/100")
+                if story.coverage == "evergreen":
+                    st.info("Evergreen horology fact, not recent news")
+                elif story.coverage == "additional":
+                    st.caption("Additional coverage — check original publication date")
                 if story.status == "developing":
                     st.warning("Developing — unconfirmed")
                 st.text(story.headline)

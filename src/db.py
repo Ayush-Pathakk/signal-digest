@@ -39,7 +39,7 @@ def save_edition(conn, digest):
         conn.execute("INSERT OR IGNORE INTO editions(edition) VALUES (?)", (digest.edition,))
         conn.execute("DELETE FROM stories WHERE edition = ?", (digest.edition,))
         conn.executemany("INSERT INTO stories VALUES (?, ?, ?, ?, ?)", [
-            (digest.edition, s.id, s.headline, s.status, s.sources[0].url) for s in digest.stories
+            (digest.edition, s.id, s.headline, s.status, s.sources[0].url) for s in digest.email_stories()
         ])
         conn.execute("DELETE FROM stories WHERE edition < ?", (cutoff,))
         conn.execute("DELETE FROM editions WHERE edition < ?", (cutoff,))

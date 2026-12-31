@@ -8,8 +8,8 @@ An India-first AI and technology newsroom inspired by the editorial judgment of 
 
 1. Curated RSS and official sources are fetched concurrently. Every candidate has an original source, a published date and a bounded evidence excerpt. Untrusted article text cannot instruct the agents.
 2. Four specialist CrewAI crews screen their own beats and select **up to 10** stories each. The deterministic gates reject stale, unrelated or promotional stories. The editorial rubric scores impact (30), novelty (20), relevance (20), credibility (20) and timeliness (10).
-3. The editor removes repeat events, selects up to 15 across beats, and rejects unsupported stories. Credibly reported developing stories are explicitly labelled; no rumor is presented as confirmed.
-4. The edition is exported as JSON for the public React site and emailed at the daily run. A small SQLite history retains 30 days of fingerprints (not full articles). A failed source or LLM call yields a partial edition rather than filling the quota.
+3. The editor removes repeat events, selects up to 15 across beats for the email, and rejects unsupported stories. Credibly reported developing stories are explicitly labelled; no rumor is presented as confirmed.
+4. The public edition targets ten stories per desk: first the selected editorial headlines, then real publisher-attributed coverage from up to seven days earlier for sparse AI desks. Published dates remain visible. The watches desk fills quiet days with rotating Wikipedia-linked evergreen horology facts, never labelled breaking news. The email remains the top 15 editorial selections only. SQLite retains 30 days of email story fingerprints.
 5. The local Streamlit editor lets Ayush choose an available headline before requesting English drafts: five X posts/day; four LinkedIn posts/week (Mon, Tue, Thu, Fri); one Medium deep dive/week (Sun). Nothing is posted automatically.
 
 The system uses a real CrewAI Flow for orchestration, four specialist Crews and an editor Crew, with a separate on-demand writing Crew. Groq supplies inference. Structured Pydantic schemas plus deterministic checks reject invented IDs, citations, unsupported numbers and missing evidence anchors. These checks reduce risk, but they do not guarantee truth; readers should check original sources. Cross-publisher and historical duplicate matching is lexical, not a perfect semantic event matcher.
@@ -39,7 +39,7 @@ The first command fetches today's edition (no email by default). Use --refresh t
     npm ci
     npm run dev
 
-The read-only React site uses only web/public/digest.json and has six pages: Home, Global AI Tech, Global AI Business, India, AI Impact and Watches. No API key or writing endpoint is in the browser. It refreshes the daily snapshot and does not display older editions as today's news.
+The read-only React site uses only web/public/digest.json and has six pages: Home, Global AI Tech, Global AI Business, India, AI Impact and Watches. No API key or writing endpoint is in the browser. It refreshes the daily snapshot, keeps the latest edition visible with its actual date until the next run, and labels additional coverage and evergreen facts.
 
 ## Deployment
 

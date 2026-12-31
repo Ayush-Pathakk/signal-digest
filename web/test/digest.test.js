@@ -28,10 +28,12 @@ test('reject invalid schema and unsafe links, remove duplicate IDs, filter by ca
   assert.equal(storiesForRoute(digest.stories,routeFromHash('#watches')).length,0);
   assert.equal(storiesForRoute(digest.stories,routeFromHash('#impact')).length,1);
 });
-test('cap at 15, rank order, preserve developing status, no filler in empty edition',()=>{
+test('retain coverage, rank order, preserve developing status, no filler in empty edition',()=>{
   const list=Array.from({length:20},(_,i)=>({...base,id:'fixture-'+i,score:i,status:i===19?'developing':'confirmed'}));
   const digest=normalizeDigest({schema_version:1,edition:'2026-12-31',status:'complete',stories:list});
-  assert.equal(digest.stories.length,15);
+  assert.equal(digest.stories.length,20);
+  assert.equal(storiesForRoute(digest.stories,routeFromHash('#india')).length,10);
+  assert.equal(storiesForRoute(digest.stories,routeFromHash('#home')).length,15);
   assert.equal(digest.stories[0].score,19);
   assert.equal(digest.stories[0].status,'developing');
   assert.equal(normalizeDigest({schema_version:1,edition:'2026-12-31',stories:[]}).status,'empty');

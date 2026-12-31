@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, field_validator
 from urllib.parse import urlsplit
 
 Category = Literal["global_tech", "global_business", "india", "watches"]
-Kind = Literal["primary", "reporting", "social"]
+Kind = Literal["primary", "reporting", "social", "reference"]
 
 class Source(BaseModel):
     name: str
@@ -56,10 +56,18 @@ class Story(BaseModel):
     published_at: datetime
     sources: list[Source] = Field(min_length=1)
     impact_tags: list[str] = Field(default_factory=list)
+    coverage: Literal["editorial", "additional", "evergreen"] = "editorial"
 
 class Digest(BaseModel):
     schema_version: Literal[1] = 1
     edition: str
     generated_at: datetime
     status: Literal["complete", "partial", "empty"]
-    stories: list[Story] = Field(max_length=15)
+    stories: list[Story] = Field(max_length=45)
+    email_story_ids: list[str] | None = Field(default=None, max_length=15)
+
+    def email_stories(self):
+        if self.email_story_ids is None:
+            return [s for s in self.stories if s.coverage == "editorial"][:15]
+        indexed = {s.id: s for s in self.stories if s.coverage == "editorial"}
+        return [indexed[sid] for sid in dict.fromkeys(self.email_story_ids) if sid in indexed][:15]

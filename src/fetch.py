@@ -104,7 +104,7 @@ def parse_feed(feed, raw, now):
     results = []
     dated = [(article_date(entry), entry) for entry in parsed.entries]
     entries = sorted((pair for pair in dated if pair[0] is not None), key=lambda pair: pair[0], reverse=True)
-    for date, entry in entries[:25]:
+    for date, entry in entries[:50]:
         title, _ = clean_html(entry.get("title"))
         raw_summary = entry.get("summary") or entry.get("description") or ""
         evidence, links = clean_html(raw_summary)

@@ -8,15 +8,16 @@ LABELS = {
 }
 
 def generate_newsletter(digest):
+    stories = digest.email_stories()
     title = f"Signal Digest | {digest.edition}"
     body = [f"<h1 style='font-family:Georgia;color:#0A4736'>{escape(title)}</h1>",
-            f"<p>{len(digest.stories)} selected stories. No social drafts included.</p>"]
+            f"<p>{len(stories)} selected stories. No social drafts included.</p>"]
     if digest.status != "complete":
         body.append("<p style='color:#9A4121'>Today's edition has fewer than the target or incomplete source coverage. No filler was added.</p>")
-    if not digest.stories:
+    if not stories:
         body.append("<p>No stories passed today's editorial checks.</p>")
-    text = [title, f"{len(digest.stories)} selected stories", ""]
-    for i, story in enumerate(digest.stories, 1):
+    text = [title, f"{len(stories)} selected stories", ""]
+    for i, story in enumerate(stories, 1):
         label = " | DEVELOPING / UNCONFIRMED" if story.status == "developing" else ""
         links = " · ".join(
             f'<a style="color:#0A4736" href="{escape(src.url, quote=True)}">{escape(src.name)}</a>'

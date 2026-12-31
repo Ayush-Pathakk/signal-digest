@@ -21,5 +21,5 @@ DB_PATH = DATA_DIR / "newsroom.db"
 DIGEST_PATH = ROOT / "web" / "public" / "digest.json"
 CATEGORIES = ("global_tech", "global_business", "india", "watches")
 HISTORY_DAYS = 30
-MAX_AGE_HOURS = 72
+MAX_AGE_HOURS = 168
 MIN_SCORE = 70

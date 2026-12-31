@@ -9,14 +9,14 @@ function Story({story,number,lead,impact}){
   return <article className={'story '+(lead?'story-lead':'')}>
     <div className="story-top"><span className="story-number" aria-hidden="true">{String(number).padStart(2,'0')}</span>
       <div className="story-meta"><span className="category-name">{CATEGORIES[story.category]}</span>
-        {story.status==='developing'?<span className="status developing">Unconfirmed / developing</span>:<span className="status confirmed">Confirmed</span>}</div>
+        {story.coverage==='evergreen'?<span className="status confirmed">Evergreen fact</span>:story.status==='developing'?<span className="status developing">Unconfirmed / developing</span>:<span className="status confirmed">{story.coverage==='additional'?'Additional coverage':'Confirmed'}</span>}</div>
     </div>
     <h2 className="story-title">{story.headline}</h2>
     <p className="story-summary">{story.summary}</p>
     <div className={'reason '+(impact?'reason-feature':'')}><p className="reason-label">Why it matters</p><p>{story.why_it_matters}</p></div>
     {story.impact_tags.length>0&&<div className="tags" aria-label="Impact topics">{story.impact_tags.slice(0,6).map((tag,i)=><span key={tag+i}>{tag}</span>)}</div>}
-    <ul className="source-list" aria-label="Sources">{story.sources.map((source,i)=><li key={source.url+i}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}<Arrow/></a><span className="source-kind">{source.kind==='primary'?'Original':source.kind==='social'?'Social':'Reporting'}</span></li>)}</ul>
-    {story.published_at&&<p className="story-time">{formatTimestamp(story.published_at)}</p>}
+    <ul className="source-list" aria-label="Sources">{story.sources.map((source,i)=><li key={source.url+i}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}<Arrow/></a><span className="source-kind">{source.kind==='primary'?'Original':source.kind==='social'?'Social':source.kind==='reference'?'Reference':'Reporting'}</span></li>)}</ul>
+    {story.published_at&&<p className="story-time">{story.coverage==='evergreen'?'Reference feature, not breaking news':(story.coverage==='additional'?'Originally published: ':'')+formatTimestamp(story.published_at)}</p>}
   </article>
 }
 function EmptyState({heading,text,refresh,loading}){return <section className="empty-edition"><span className="empty-index" aria-hidden="true">—</span><div><h2>{heading}</h2><p>{text}</p><button type="button" onClick={refresh} disabled={loading}>Check again <span aria-hidden="true">↻</span></button></div></section>}
@@ -42,23 +42,23 @@ function App(){
     return()=>{window.removeEventListener('hashchange',handleHash);document.removeEventListener('visibilitychange',handleVisibility);window.clearInterval(interval)};
   },[refresh]);
   useEffect(()=>{document.title=route.key==='home'?"Signal Digest — Today's Edition":route.label+' — Signal Digest'},[route]);
-  const digest=state.digest?.edition===today?state.digest:null;
+  const digest=state.digest?.edition<=today?state.digest:null;
   const all=digest?.stories||[];
   const stories=storiesForRoute(all,route);
   return <>
     <a href="#main-content" className="skip-link" onClick={event=>{event.preventDefault();document.getElementById('main-content')?.focus()}}>Skip to news</a>
     <div className="page-shell">
       <header className="masthead">
-        <div className="utility-bar"><span className="brand-small"><BrandMark/> INDEPENDENT / INDIA-FIRST</span><span className="edition-date"><span className="status-dot"/> DAILY EDITION · {formatEdition(today)}</span></div>
+        <div className="utility-bar"><span className="brand-small"><BrandMark/> INDEPENDENT / INDIA-FIRST</span><span className="edition-date"><span className="status-dot"/> DAILY EDITION · {formatEdition(digest?.edition||today)}</span></div>
         <a href="#home" className="wordmark" aria-label="Signal Digest home"><span>Signal</span><span>Digest<span className="masthead-period">.</span></span></a>
         <div className="strapline"><p>AI. Tech. Business. And the time in between.</p><span>Four beats. One edition.</span></div>
         <nav aria-label="Sections" className="nav">{ROUTES.map(item=><a key={item.key} href={'#'+item.key} aria-current={item.key===route.key?'page':undefined} className={item.key===route.key?'active':''}><span>{item.label}</span><span className="nav-number">{String(storiesForRoute(all,item).length).padStart(2,'0')}</span></a>)}</nav>
       </header>
       <main id="main-content" tabIndex="-1">
         <section className="edition-heading"><div><p className="kicker">{route.kicker}</p><h1>{route.key==='home'?'Today’s Signal':route.label}</h1><p className="section-description">{route.subtitle}</p></div><div className="edition-stat"><strong>{String(stories.length).padStart(2,'0')}</strong><span>{stories.length===1?'Story':'Stories'}<br/>This edition</span></div></section>
-        <div className="edition-line" aria-live="polite"><span>{digest?'Updated '+formatTimestamp(digest.generated_at):'Daily refresh · 9 AM IST'}</span><span>{state.loading?'Checking edition…':digest?.status==='partial'?'Partial edition · fewer verified stories':digest?.status==='complete'?'Daily selection':'Awaiting edition'}</span></div>
-        {state.issue&&digest&&<p className="notice">Live refresh unavailable. Showing today’s last successfully loaded edition.</p>}
-        {state.loading&&!digest?<p className="notice" role="status">Loading today’s edition…</p>:!digest?<EmptyState heading="A new edition is on its way." text="Today’s news will appear once the briefing has been generated. Previous days are not shown." refresh={refresh} loading={state.loading}/>:
+        <div className="edition-line" aria-live="polite"><span>{digest?'Updated '+formatTimestamp(digest.generated_at):'Daily refresh · 9 AM IST'}</span><span>{state.loading?'Checking edition…':digest?.status==='partial'?'Extended edition · some sources or news unavailable':digest?.status==='complete'?'Daily selection':'Awaiting edition'}</span></div>
+        {digest&&digest.edition!==today&&<p className="notice">Showing the latest available edition ({formatEdition(digest.edition)}). Today's 9 AM refresh is pending.</p>}{state.issue&&digest&&<p className="notice">Live refresh unavailable. Showing today’s last successfully loaded edition.</p>}
+        {state.loading&&!digest?<p className="notice" role="status">Loading today’s edition…</p>:!digest?<EmptyState heading="A new edition is on its way." text="Today’s news will appear once the briefing has been generated. The latest available edition will be shown with its original date." refresh={refresh} loading={state.loading}/>:
         !stories.length?<EmptyState heading={route.key==='home'?'No verified headlines yet.':'Nothing new on this beat.'} text={route.key==='home'?'We publish fewer stories rather than filling the edition with unverified news.':'Check another section for today’s stories, or come back after the next refresh.'} refresh={refresh} loading={state.loading}/>:
         <div className="story-layout"><div className="story-grid">{stories.map((story,i)=><Story key={story.id} story={story} number={i+1} lead={i===0} impact={route.key==='impact'}/>)}</div><aside className="edition-rail" aria-label="Today's sections"><p className="kicker">The edition</p><h2>Explore<br/> the beats.</h2>{ROUTES.filter(item=>item.key!=='home').map(item=><a key={item.key} href={'#'+item.key}><span>{item.label}</span><strong>{storiesForRoute(all,item).length}</strong></a>)}<div className="rail-note"><span className="kicker">Our approach</span><p>Important stories first. Clear sources. Context over noise. Developing reports are explicitly labelled.</p></div></aside></div>}
       </main>

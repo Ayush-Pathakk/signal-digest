@@ -30,6 +30,10 @@ else:
     st.caption(f"{edition['edition']} · {len(edition.get('stories', []))} stories")
     for story in edition.get("stories", []):
         st.subheader(story["headline"])
+        if story.get("coverage") == "evergreen":
+            st.info("Evergreen horology fact — reference, not breaking news")
+        elif story.get("coverage") == "additional":
+            st.caption("Additional coverage; see original source and publication date")
         if story.get("status") == "developing":
             st.warning("Developing / unconfirmed")
         st.write(story["summary"])

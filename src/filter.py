@@ -56,7 +56,7 @@ def credibility(article):
     return {"primary": 20, "reporting": 18, "social": 14}[article.source.kind]
 
 def shortlist(articles, category, now, limit=18):
-    candidates = [a for a in articles if relevant(a, category)]
+    candidates = [a for a in articles if relevant(a, category) and age_hours(a, now) <= 72]
     def key(a):
         text = article_text(a)
         return credibility(a) + time_score(a, now) + min(20, len(set(m.lower() for m in SIGNAL.findall(text))) * 3) + (4 if a.evidence else 0)
@@ -88,7 +88,7 @@ def numeric_tokens(text):
     return set(re.findall(r"\d+(?:[.,]\d+)*", text.replace(",", "")))
 
 def story_from_item(item, article, category, now):
-    if item.id != article.id or not relevant(article, category):
+    if item.id != article.id or not relevant(article, category) or age_hours(article, now) > 72:
         return None
     evidence = article_text(article)
     if normalized(item.anchor) not in normalized(evidence):

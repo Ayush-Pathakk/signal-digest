@@ -34,7 +34,7 @@ export function normalizeDigest(raw) {
     const sources = Array.isArray(story.sources) ? story.sources.flatMap((source) => {
       const url = safeHref(source?.url);
       return url && typeof source.name === 'string' && source.name.trim() &&
-        ['primary','reporting','social'].includes(source.kind)
+        ['primary','reporting','social','reference'].includes(source.kind)
         ? [{ name:source.name,url,kind:source.kind }] : [];
     }) : [];
     if (!sources.length) return [];
@@ -43,17 +43,20 @@ export function normalizeDigest(raw) {
       id:story.id, headline:story.headline, summary:story.summary, why_it_matters:story.why_it_matters,
       category:story.category, status:story.status,
       score:Number.isFinite(story.score) ? Math.max(0, Math.min(100,story.score)) : 0,
-      published_at:story.published_at,sources,
+      published_at:story.published_at,sources,coverage:['editorial','additional','evergreen'].includes(story.coverage)?story.coverage:'editorial',
       impact_tags:Array.isArray(story.impact_tags) ? story.impact_tags.filter(tag=>typeof tag==='string' && tag.trim()) : [],
     }];
-  }).sort((a,b)=>b.score-a.score).slice(0,15);
+  }).sort((a,b)=>b.score-a.score).slice(0,45);
   return {edition:raw.edition,generated_at:typeof raw.generated_at==='string'?raw.generated_at:'',
-    status:stories.length===0?'empty':raw.status==='complete'&&stories.length===Math.min(raw.stories.length,15)?'complete':'partial',stories};
+    status:stories.length===0?'empty':raw.status==='complete'&&stories.length===Math.min(raw.stories.length,45)?'complete':'partial',stories};
 }
 export function storiesForRoute(stories, route) {
-  if (route.key==='home') return stories;
-  if (route.key==='impact') return stories.filter(story=>story.category!=='watches'&&story.impact_tags.length>0);
-  return stories.filter(story=>story.category===route.category);
+  if (route.key==='home') return stories.slice(0,15);
+  if (route.key==='impact') {
+    const ai=stories.filter(story=>story.category!=='watches');
+    return [...ai.filter(story=>story.impact_tags.length),...ai.filter(story=>!story.impact_tags.length)].slice(0,10);
+  }
+  return stories.filter(story=>story.category===route.category).slice(0,10);
 }
 export function formatEdition(isoDate) {
   const date = new Date(isoDate+'T12:00:00+05:30');
