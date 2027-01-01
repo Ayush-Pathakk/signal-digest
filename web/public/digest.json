@@ -1,93 +1,29 @@
 {
   "schema_version": 1,
-  "edition": "2026-12-31",
-  "generated_at": "2026-12-31T15:23:21.511354Z",
+  "edition": "2027-01-01",
+  "generated_at": "2027-01-01T11:44:22.255560Z",
   "status": "partial",
   "stories": [
     {
-      "id": "8fc32d8966601f43",
-      "headline": "FBI reportedly investigating theft of Google Gemini model code",
-      "summary": "The Verge, citing a Financial Times report, says the FBI is investigating theft of code from recently released Gemini models. The investigation has not been independently confirmed here.",
-      "why_it_matters": "If code from Gemini is compromised, it could expose vulnerabilities in future frontier models and undermine trust in Google’s AI security practices.",
-      "category": "global_tech",
-      "status": "developing",
-      "score": 91,
-      "published_at": "2026-12-30T14:28:47Z",
-      "sources": [
-        {
-          "name": "The Verge AI",
-          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-          "kind": "reporting"
-        }
-      ],
-      "impact_tags": [
-        "capital",
-        "developers"
-      ],
-      "coverage": "editorial",
-      "feature": "news"
-    },
-    {
-      "id": "f1ae40b8f953705d",
-      "headline": "2026’s biggest power play",
-      "summary": "Meta’s new AI data center in rural Louisiana is projected to consume triple the electricity of New Orleans, prompting Entergy to plan three new gas plants to meet the demand.",
-      "why_it_matters": "The energy footprint of large AI facilities could drive regional infrastructure upgrades and influence policy on sustainable data center operations.",
-      "category": "global_tech",
-      "status": "confirmed",
-      "score": 91,
-      "published_at": "2026-12-31T12:00:00Z",
-      "sources": [
-        {
-          "name": "The Verge AI",
-          "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
-          "kind": "reporting"
-        }
-      ],
-      "impact_tags": [],
-      "coverage": "editorial",
-      "feature": "news"
-    },
-    {
-      "id": "1b541ee49c9594c2",
-      "headline": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
-      "summary": "TechCrunch examines Nvidia's extensive investments across AI labs and robotics, citing over 100 AI startups backed in recent years.",
-      "why_it_matters": "These investments shape the ecosystem of AI research and deployment, potentially steering the direction of future model architectures and hardware integration.",
+      "id": "8e5c763ac80654f0",
+      "headline": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+      "summary": "CNBC Technology reports: \"The RAISE Act, an AI safety law passed in 2025, went into effect on Friday. Six major AI…\"",
+      "why_it_matters": "A financing or ownership change can alter a company's capacity to invest and compete; it does not confirm new jobs.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 83,
-      "published_at": "2026-12-29T16:05:00Z",
+      "score": 70,
+      "published_at": "2027-01-01T11:00:01Z",
       "sources": [
         {
-          "name": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments",
+          "name": "CNBC Technology",
+          "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
           "kind": "reporting"
         }
       ],
       "impact_tags": [
-        "capital"
+        "policy"
       ],
-      "coverage": "editorial",
-      "feature": "news"
-    },
-    {
-      "id": "1820fcf1c8e98508",
-      "headline": "India’s Banks are Losing to Hackers in the Race Against Time",
-      "summary": "Analytics India Magazine highlights that Indian banks, while deploying agentic AI for transactions, are increasingly vulnerable to sophisticated hacking attempts.",
-      "why_it_matters": "Regulators and banks will need tighter AI governance and real‑time monitoring to prevent financial loss and maintain consumer trust.",
-      "category": "india",
-      "status": "confirmed",
-      "score": 77,
-      "published_at": "2026-12-31T10:49:30Z",
-      "sources": [
-        {
-          "name": "Analytics India Magazine",
-          "url": "https://analyticsindiamag.com/enterprise-ai/indias-banks-are-losing-to-hackers-in-the-race-against-time",
-          "kind": "reporting"
-        }
-      ],
-      "impact_tags": [
-        "india"
-      ],
+      "evidence_anchor": null,
       "coverage": "editorial",
       "feature": "news"
     },
@@ -98,7 +34,7 @@
       "why_it_matters": "Relevant to developers and businesses following technology policy and compliance.",
       "category": "india",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T09:44:14Z",
       "sources": [
         {
@@ -112,6 +48,7 @@
         "developers",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "industry_insight"
     },
@@ -122,7 +59,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "india",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T07:34:05Z",
       "sources": [
         {
@@ -136,6 +73,7 @@
         "industry",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "industry_insight"
     },
@@ -146,7 +84,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "india",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-30T15:30:05Z",
       "sources": [
         {
@@ -159,6 +97,7 @@
         "capital",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
@@ -182,6 +121,7 @@
         "capital",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
@@ -192,7 +132,7 @@
       "why_it_matters": "Adds context about the Indian technology ecosystem and local adoption.",
       "category": "india",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T11:17:20Z",
       "sources": [
         {
@@ -204,6 +144,32 @@
       "impact_tags": [
         "india"
       ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news"
+    },
+    {
+      "id": "31029f44061e7b9e",
+      "headline": "Indian startup funding remains flat at $12.9 Bn in 2026 as AI overtakes fintech, IPOs hit record 21",
+      "summary": "Entrackr writes: \"Indian startups raised $12.9 billion in 2026, largely unchanged from the $13 billion raised in…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-30T05:48:15Z",
+      "sources": [
+        {
+          "name": "Entrackr",
+          "url": "https://entrackr.com/report/annual-funding-report/indian-startup-funding-remains-flat-at-129-bn-in-2026-as-ai-overtakes-fintech-ipos-hit-record-21-12962701",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "jobs",
+        "capital",
+        "india"
+      ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
@@ -214,7 +180,7 @@
       "why_it_matters": "Provides context on how AI and technology affect real industries and operations.",
       "category": "india",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T06:46:35Z",
       "sources": [
         {
@@ -227,6 +193,7 @@
         "industry",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "industry_insight"
     },
@@ -250,6 +217,7 @@
         "developers",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
@@ -260,7 +228,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "india",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T11:12:02Z",
       "sources": [
         {
@@ -273,6 +241,7 @@
         "capital",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
@@ -283,7 +252,7 @@
       "why_it_matters": "Adds context about the Indian technology ecosystem and local adoption.",
       "category": "india",
       "status": "developing",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T10:55:44Z",
       "sources": [
         {
@@ -295,13 +264,14 @@
       "impact_tags": [
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "developing"
     },
     {
-      "id": "65bff38296577b72",
+      "id": "3fda429ddca6541d",
       "headline": "5 recently funded AI startups to explore",
-      "summary": "Vocals: €1.3 million (reported 2026-12-31); Desert Ant Labs: €21M (reported 2026-12-21); XIOS/3: €12M (reported 2026-12-18); Crux: $100M / Series C (reported 2026-12-17); Freebuff: $15M (reported 2026-12-15). Recent published funding announcements (last 30 days).",
+      "summary": "Vocals: €1.3 million (reported 2026-12-31); Crux: $100M / Series C (reported 2026-12-17); Freebuff: $15M (reported 2026-12-15); Antares Nuclear: $935M (reported 2026-12-14); Exa: $500M (reported 2026-12-09). Recent published funding announcements (last 30 days).",
       "why_it_matters": "Funding is a useful lead for researching companies. Check each startup’s official careers page; funding is not evidence of open jobs.",
       "category": "global_business",
       "status": "confirmed",
@@ -314,16 +284,6 @@
           "kind": "reporting"
         },
         {
-          "name": "Desert Ant Labs — Tech.eu",
-          "url": "https://tech.eu/2026/12/21/backed-by-plural-and-relentless-desert-ant-labs-raises-eur21m-to-rethink-the-economics-of-ai",
-          "kind": "reporting"
-        },
-        {
-          "name": "XIOS/3 — Tech.eu",
-          "url": "https://tech.eu/2026/12/18/swedens-xios3-discloses-eur12m-backing-to-make-ai-generated-apps-easier-to-maintain",
-          "kind": "reporting"
-        },
-        {
           "name": "Crux — TechCrunch Fundraising",
           "url": "https://techcrunch.com/2026/12/17/crux-raises-100m-series-c-to-help-finance-energy-for-the-ai-buildout",
           "kind": "reporting"
@@ -332,12 +292,23 @@
           "name": "Freebuff — TechCrunch Fundraising",
           "url": "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools",
           "kind": "reporting"
+        },
+        {
+          "name": "Antares Nuclear — TechCrunch Fundraising",
+          "url": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise",
+          "kind": "reporting"
+        },
+        {
+          "name": "Exa — TechCrunch Fundraising",
+          "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months",
+          "kind": "reporting"
         }
       ],
       "impact_tags": [
         "capital",
         "jobs"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "funding_watch"
     },
@@ -348,7 +319,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T09:45:38Z",
       "sources": [
         {
@@ -361,8 +332,32 @@
         "jobs",
         "capital"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "industry_insight"
+    },
+    {
+      "id": "dff3dab105f1bc8e",
+      "headline": "Nearly 190 new unicorns were minted in 2026 — here they are",
+      "summary": "TechCrunch Startups writes: \"In 2026, AI ignited an investor frenzy, with more startups achieving unicorn status every month…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 67,
+      "published_at": "2026-12-31T16:00:00Z",
+      "sources": [
+        {
+          "name": "TechCrunch Startups",
+          "url": "https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news"
     },
     {
       "id": "3b9aca9d77142141",
@@ -383,28 +378,30 @@
       "impact_tags": [
         "capital"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
     {
-      "id": "c748fa214ab63262",
-      "headline": "Stocks are hit with a double-whammy — plus, our Anthropic investment case",
-      "summary": "CNBC Technology writes: \"Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time…\"",
-      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "id": "53da9f5061c1f472",
+      "headline": "What to know before giving personal AI agents access to your data or money",
+      "summary": "CNBC Technology writes: \"Personal AI agents are making consumers' and workers' lives easier — even as AI experts…\"",
+      "why_it_matters": "Relevant to people following changes in technology work and skills.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 65,
-      "published_at": "2026-12-28T20:02:19Z",
+      "score": 67,
+      "published_at": "2026-12-31T17:00:01Z",
       "sources": [
         {
           "name": "CNBC Technology",
-          "url": "https://www.cnbc.com/investingclub/2026/12/28/stocks-are-hit-with-a-double-whammy-plus-our-anthropic-investment-case.html",
+          "url": "https://www.cnbc.com/2026/12/31/personal-ai-agents-privacy-financial-risks.html",
           "kind": "reporting"
         }
       ],
       "impact_tags": [
-        "capital"
+        "jobs"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
@@ -429,6 +426,7 @@
         "industry",
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "developing"
     },
@@ -439,7 +437,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-29T16:16:00Z",
       "sources": [
         {
@@ -451,21 +449,22 @@
       "impact_tags": [
         "capital"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
     {
       "id": "74533c66aa4ec120",
       "headline": "AI will get cheaper to use, and pricier to build, in 2027",
-      "summary": "TechCrunch AI writes: \"AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing…\"",
+      "summary": "TechCrunch Enterprise writes: \"AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing…\"",
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-29T15:45:00Z",
       "sources": [
         {
-          "name": "TechCrunch AI",
+          "name": "TechCrunch Enterprise",
           "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027",
           "kind": "reporting"
         }
@@ -473,6 +472,7 @@
       "impact_tags": [
         "capital"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
@@ -495,94 +495,76 @@
       "impact_tags": [
         "policy"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
     {
-      "id": "20ef8f16fc8bf761",
-      "headline": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-      "summary": "TechCrunch AI writes: \"As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives…\"",
-      "why_it_matters": "Adds business context for people following AI companies and their markets.",
-      "category": "global_business",
-      "status": "confirmed",
-      "score": 65,
-      "published_at": "2026-12-28T20:33:01Z",
-      "sources": [
-        {
-          "name": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
-          "kind": "reporting"
-        }
-      ],
-      "impact_tags": [
-        "industry"
-      ],
-      "coverage": "additional",
-      "feature": "news"
-    },
-    {
-      "id": "7b483bdafd98081d",
-      "headline": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
-      "summary": "Authors’ contribution (abstract excerpt): \"We present AnthroVLA, a humanoid loco-manipulation system aimed at human-like WBI\" Preprint; results are the authors’ claims, not independently verified.",
-      "why_it_matters": "A research lead for vision, multimodal or embodied-AI engineers.",
-      "category": "global_tech",
-      "status": "confirmed",
-      "score": 66,
-      "published_at": "2026-12-30T18:59:49Z",
-      "sources": [
-        {
-          "name": "arXiv research paper",
-          "url": "https://arxiv.org/abs/2612.49157v1",
-          "kind": "primary"
-        }
-      ],
-      "impact_tags": [
-        "developers"
-      ],
-      "coverage": "additional",
-      "feature": "research_paper"
-    },
-    {
-      "id": "cabc6be09713edff",
-      "headline": "In-context calibration enables universal motor decoding across individuals, tasks and species",
-      "summary": "Authors’ contribution (abstract excerpt): \"Here we introduce PANEA, a motor decoder that generalizes to novel brains across species without fine-tuning\" Preprint; results are the authors’ claims, not independently verified.",
-      "why_it_matters": "A paper to inspect for evaluation methodology and reliability claims.",
-      "category": "global_tech",
-      "status": "confirmed",
-      "score": 66,
-      "published_at": "2026-12-30T18:59:37Z",
-      "sources": [
-        {
-          "name": "arXiv research paper",
-          "url": "https://arxiv.org/abs/2612.49156v1",
-          "kind": "primary"
-        }
-      ],
-      "impact_tags": [
-        "developers"
-      ],
-      "coverage": "additional",
-      "feature": "research_paper"
-    },
-    {
-      "id": "4adf3315a242b774",
-      "headline": "Weight-Space 3D Object Localization on Real-World NeRFs",
-      "summary": "Authors’ contribution (abstract excerpt): \"We extend weight-space learning to 3D object localization in real-world scenes\" Preprint; results are the authors’ claims, not independently verified.",
+      "id": "8668617a40376286",
+      "headline": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
+      "summary": "Authors’ contribution (abstract excerpt): \"We develop a class of convolutional neural network quantum states (NQSs) that map each configuration of an interacting…\" Preprint; results are the authors’ claims, not independently verified.",
       "why_it_matters": "A paper to read when comparing model architecture and training choices.",
       "category": "global_tech",
       "status": "confirmed",
       "score": 66,
-      "published_at": "2026-12-30T18:58:13Z",
+      "published_at": "2026-12-31T18:50:58Z",
       "sources": [
         {
           "name": "arXiv research paper",
-          "url": "https://arxiv.org/abs/2612.49149v1",
+          "url": "https://arxiv.org/abs/2612.51148v1",
           "kind": "primary"
         }
       ],
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "research_paper"
+    },
+    {
+      "id": "aa5bcc94a12377c5",
+      "headline": "Peacodec: Automatic Compressor Discovery with AI",
+      "summary": "Authors’ contribution (abstract excerpt): \"We present Peacodec, an open-source tool with which AI agents automatically discover compressors\" Preprint; results are the authors’ claims, not independently verified.",
+      "why_it_matters": "A research lead for engineers designing or evaluating agent systems.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-31T18:08:57Z",
+      "sources": [
+        {
+          "name": "arXiv research paper",
+          "url": "https://arxiv.org/abs/2612.51042v1",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "research_paper"
+    },
+    {
+      "id": "bfbedfd4384a117b",
+      "headline": "When Does Merging by Language Help? Translated Copies in Multilingual Retrieval Evaluation",
+      "summary": "Authors’ contribution (abstract excerpt): \"Dense multilingual retrievers often prefer documents in the language of the query, and corrections for this bias are…\" Preprint; results are the authors’ claims, not independently verified.",
+      "why_it_matters": "A paper to inspect for evaluation methodology and reliability claims.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-31T17:55:43Z",
+      "sources": [
+        {
+          "name": "arXiv research paper",
+          "url": "https://arxiv.org/abs/2612.51008v1",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "research_paper"
     },
@@ -593,7 +575,7 @@
       "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
       "category": "global_tech",
       "status": "confirmed",
-      "score": 57,
+      "score": 56,
       "published_at": "2026-12-21T00:00:00Z",
       "sources": [
         {
@@ -605,6 +587,7 @@
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "architecture"
     },
@@ -615,7 +598,7 @@
       "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
       "category": "global_tech",
       "status": "confirmed",
-      "score": 54,
+      "score": 53,
       "published_at": "2026-12-18T00:00:00Z",
       "sources": [
         {
@@ -627,6 +610,7 @@
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "architecture"
     },
@@ -649,6 +633,7 @@
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
@@ -671,6 +656,7 @@
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
@@ -681,7 +667,7 @@
       "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
       "category": "global_tech",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T11:00:48Z",
       "sources": [
         {
@@ -693,214 +679,268 @@
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
     {
-      "id": "4148d9f2404682b3",
-      "headline": "Introducing: The Ultramarine Beluga",
-      "summary": "Fratello writes: \"A brand called Ultramarine that does not make a dive watch… Maybe stranger things have…\"",
-      "why_it_matters": "A source for enthusiasts following watch design, craftsmanship and industry developments.",
-      "category": "watches",
+      "id": "53c01cd0dc2baef2",
+      "headline": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+      "summary": "Wired writes: \"If you think targeted advertising is bad—wait until you see what happens when you ask…\"",
+      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
+      "category": "global_tech",
       "status": "confirmed",
       "score": 65,
-      "published_at": "2026-12-29T08:00:19Z",
+      "published_at": "2026-12-30T11:00:00Z",
       "sources": [
         {
-          "name": "Fratello",
-          "url": "https://www.fratellowatches.com/introducing-the-ultramarine-beluga",
+          "name": "Wired",
+          "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy",
           "kind": "reporting"
         }
       ],
-      "impact_tags": [],
+      "impact_tags": [
+        "developers"
+      ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news"
     },
     {
-      "id": "watch-fact:coaxial",
-      "headline": "A mechanical escapement designed to slide less",
-      "summary": "George Daniels's coaxial escapement substantially reduces sliding friction at the surfaces transferring energy to the regulating mechanism.",
-      "why_it_matters": "Reducing friction is an engineering strategy for improving long-term timekeeping performance.",
+      "id": "376c6c9453f30ec9",
+      "headline": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "summary": "GitHub Blog writes: \"The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of…\"",
+      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-29T16:00:00Z",
+      "sources": [
+        {
+          "name": "GitHub Blog",
+          "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news"
+    },
+    {
+      "id": "watch-fact:marine-chronometer",
+      "headline": "Accurate time once helped sailors locate themselves",
+      "summary": "A marine chronometer kept reference time aboard a ship so navigators could compare it with local time obtained from celestial observations and calculate longitude.",
+      "why_it_matters": "Portable precision timekeeping was once an essential navigation technology.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2026-12-31T15:23:21.511354Z",
+      "published_at": "2027-01-01T11:44:22.255560Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Coaxial_escapement",
+          "url": "https://en.wikipedia.org/wiki/Marine_chronometer",
           "kind": "reference"
         }
       ],
       "impact_tags": [],
+      "evidence_anchor": null,
       "coverage": "evergreen",
       "feature": "news"
     },
     {
-      "id": "watch-fact:skeleton",
-      "headline": "A dial that exposes its own machinery",
-      "summary": "A skeleton watch opens part of the dial or case structure so the wearer can see the mechanical movement at work.",
-      "why_it_matters": "The movement itself becomes part of the visual design.",
+      "id": "watch-fact:casio-calendar",
+      "headline": "An affordable digital icon with a calendar quirk",
+      "summary": "Casio's F-91W, introduced in June 1989, has a calendar that does not store the year, so it cannot automatically account for leap days.",
+      "why_it_matters": "Even a simple, iconic digital watch has an intriguing design trade-off.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2026-12-31T15:23:21.511354Z",
+      "published_at": "2027-01-01T11:44:22.255560Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Skeleton_watch",
+          "url": "https://en.wikipedia.org/wiki/Casio_F-91W",
           "kind": "reference"
         }
       ],
       "impact_tags": [],
+      "evidence_anchor": null,
       "coverage": "evergreen",
       "feature": "news"
     },
     {
-      "id": "watch-fact:power-reserve",
-      "headline": "The mechanical equivalent of a battery gauge",
-      "summary": "A power-reserve indicator reveals how much winding remains in the mainspring and helps estimate when a mechanical watch needs winding again.",
-      "why_it_matters": "It makes the watch's internal energy store visible to the wearer.",
+      "id": "watch-fact:pulsar-led",
+      "headline": "Early digital watches did not keep the screen lit",
+      "summary": "Hamilton's Pulsar Time Computer, introduced in 1972, used a red LED display that lit when the wearer pressed a button to conserve battery power.",
+      "why_it_matters": "The user interface of early electronics was shaped by the limits of portable power.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2026-12-31T15:23:21.511354Z",
+      "published_at": "2027-01-01T11:44:22.255560Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Power_reserve_indicator",
+          "url": "https://en.wikipedia.org/wiki/Pulsar_%28watch%29",
           "kind": "reference"
         }
       ],
       "impact_tags": [],
+      "evidence_anchor": null,
       "coverage": "evergreen",
       "feature": "news"
     },
     {
-      "id": "watch-fact:quartz-frequency",
-      "headline": "Why a quartz watch often vibrates at 32,768 Hz",
-      "summary": "A common quartz resonator frequency is 32,768 Hz, which equals 2 to the power of 15. Electronic divider stages can reduce it to one pulse per second.",
-      "why_it_matters": "Digital frequency division turns a fast crystal vibration into a useful seconds signal.",
+      "id": "watch-fact:hmt-citizen",
+      "headline": "An Indian watchmaking milestone with a Japanese connection",
+      "summary": "HMT established its Bengaluru watch factory with Citizen Watch of Japan in 1961. Its first batch of hand-wound wristwatches was released by Prime Minister Jawaharlal Nehru.",
+      "why_it_matters": "The story illustrates the role of international manufacturing collaborations in India's watchmaking heritage.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2026-12-31T15:23:21.511354Z",
+      "published_at": "2027-01-01T11:44:22.255560Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Quartz_clock",
+          "url": "https://en.wikipedia.org/wiki/HMT_%28company%29",
           "kind": "reference"
         }
       ],
       "impact_tags": [],
+      "evidence_anchor": null,
       "coverage": "evergreen",
       "feature": "news"
     },
     {
-      "id": "watch-fact:mystery-watch",
-      "headline": "Hands that seem to float without a movement",
-      "summary": "A mystery watch can use a transparent toothed wheel to transfer motion to hands that appear disconnected from the mechanism.",
-      "why_it_matters": "The apparent illusion comes from clever mechanical design rather than magic.",
+      "id": "watch-fact:tourbillon",
+      "headline": "A tiny rotating cage inside a mechanical watch",
+      "summary": "A tourbillon turns the balance and escapement together, originally to counter positional errors in the timekeeping mechanism.",
+      "why_it_matters": "It is a miniature mechanical response to the problem of gravity and balance.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2026-12-31T15:23:21.511354Z",
+      "published_at": "2027-01-01T11:44:22.255560Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Mystery_watch",
+          "url": "https://en.wikipedia.org/wiki/Tourbillon",
           "kind": "reference"
         }
       ],
       "impact_tags": [],
+      "evidence_anchor": null,
       "coverage": "evergreen",
       "feature": "news"
     },
     {
-      "id": "watch-fact:balance-spring",
-      "headline": "The little spring that made portable timekeeping practical",
-      "summary": "Adding a balance spring gave early balance wheels a natural oscillation frequency, making their pace less sensitive to changing driving force.",
-      "why_it_matters": "A small vibrating system was central to making portable mechanical watches more accurate.",
+      "id": "watch-fact:minute-repeater",
+      "headline": "A watch that tells the time by sound",
+      "summary": "A minute repeater sounds the hours, quarter-hours and remaining minutes with distinct tones.",
+      "why_it_matters": "Its owner can read the time without seeing the dial.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2026-12-31T15:23:21.511354Z",
+      "published_at": "2027-01-01T11:44:22.255560Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Balance_wheel",
+          "url": "https://en.wikipedia.org/wiki/Repeater_%28horology%29",
           "kind": "reference"
         }
       ],
       "impact_tags": [],
+      "evidence_anchor": null,
       "coverage": "evergreen",
       "feature": "news"
     },
     {
-      "id": "watch-fact:apollo-speedmaster",
-      "headline": "The first wristwatch worn on the lunar surface",
-      "summary": "During Apollo 11, Neil Armstrong left his Omega Speedmaster inside the lunar module as a backup; Buzz Aldrin wore his when walking on the Moon.",
-      "why_it_matters": "The Speedmaster became closely associated with space exploration through actual astronaut use.",
+      "id": "watch-fact:perpetual-calendar",
+      "headline": "A calendar that knows about February",
+      "summary": "A perpetual-calendar movement accounts for month lengths and leap years rather than treating every month as equally long.",
+      "why_it_matters": "The calendar is a remarkable example of encoding a repeating rule in gears.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2026-12-31T15:23:21.511354Z",
+      "published_at": "2027-01-01T11:44:22.255560Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Omega_Speedmaster",
+          "url": "https://en.wikipedia.org/wiki/Perpetual_calendar",
           "kind": "reference"
         }
       ],
       "impact_tags": [],
+      "evidence_anchor": null,
       "coverage": "evergreen",
       "feature": "news"
     },
     {
-      "id": "watch-fact:diving-bezel",
-      "headline": "Why the traditional dive-watch bezel turns one way",
-      "summary": "The unidirectional bezel on traditional diving watches is designed so accidental movement increases rather than decreases the apparent elapsed time.",
-      "why_it_matters": "Its asymmetric mechanism is a practical example of a fail-safe design choice.",
+      "id": "watch-fact:equation-of-time",
+      "headline": "Why sundials and watches sometimes disagree",
+      "summary": "A sundial tracks the real Sun, whereas a uniformly running clock measures mean solar time. Their difference is called the equation of time.",
+      "why_it_matters": "Some astronomical watch complications display this changing gap.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2026-12-31T15:23:21.511354Z",
+      "published_at": "2027-01-01T11:44:22.255560Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Diving_watch",
+          "url": "https://en.wikipedia.org/wiki/Equation_of_time",
           "kind": "reference"
         }
       ],
       "impact_tags": [],
+      "evidence_anchor": null,
       "coverage": "evergreen",
       "feature": "news"
     },
     {
-      "id": "watch-fact:tachymeter",
-      "headline": "A watch bezel can calculate a rate",
-      "summary": "A tachymeter scale converts elapsed seconds into a rate per hour when paired with a chronograph, for example the average speed over a known distance.",
-      "why_it_matters": "A mechanical dial can serve as a simple analog calculator.",
+      "id": "watch-fact:patek-easter",
+      "headline": "A pocket watch with the date of Easter",
+      "summary": "Patek Philippe's 1989 Calibre 89 pocket watch includes Easter's date, a sidereal-time display and a celestial chart among its complications.",
+      "why_it_matters": "A mechanical timepiece can encode astronomical and calendar calculations, not just hours.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2026-12-31T15:23:21.511354Z",
+      "published_at": "2027-01-01T11:44:22.255560Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Tachymeter_%28watch%29",
+          "url": "https://en.wikipedia.org/wiki/Complication_%28horology%29",
           "kind": "reference"
         }
       ],
       "impact_tags": [],
+      "evidence_anchor": null,
+      "coverage": "evergreen",
+      "feature": "news"
+    },
+    {
+      "id": "watch-fact:chronograph",
+      "headline": "A watch can run a separate stopwatch",
+      "summary": "A chronograph measures elapsed time while the normal hour and minute display continues to tell the time.",
+      "why_it_matters": "Those extra pushers and subdials are timing controls rather than decoration.",
+      "category": "watches",
+      "status": "confirmed",
+      "score": 50,
+      "published_at": "2027-01-01T11:44:22.255560Z",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Chronograph",
+          "kind": "reference"
+        }
+      ],
+      "impact_tags": [],
+      "evidence_anchor": null,
       "coverage": "evergreen",
       "feature": "news"
     }
   ],
   "email_story_ids": [
-    "8fc32d8966601f43",
-    "f1ae40b8f953705d",
-    "1b541ee49c9594c2",
-    "1820fcf1c8e98508"
+    "8e5c763ac80654f0"
   ]
 }

@@ -1,49 +1,449 @@
 {
   "schema_version": 1,
-  "edition": "2026-12-31",
-  "mode": "baseline",
-  "started_at": "2026-12-31T15:59:24.219403+00:00",
-  "feeds": {},
-  "models": [],
-  "scouts": {},
-  "stages": {},
+  "edition": "2027-01-01",
+  "mode": "fresh",
+  "started_at": "2027-01-01T11:44:22.259770+00:00",
+  "feeds": {
+    "Hugging Face": {
+      "ok": true,
+      "records": 26,
+      "entries": 100,
+      "attempts": 1,
+      "seconds": 0.21,
+      "error": null
+    },
+    "Google AI": {
+      "ok": true,
+      "records": 20,
+      "entries": 20,
+      "attempts": 1,
+      "seconds": 0.59,
+      "error": null
+    },
+    "arXiv research papers": {
+      "ok": true,
+      "records": 35,
+      "entries": 35,
+      "attempts": 1,
+      "seconds": 0.73,
+      "error": null
+    },
+    "NVIDIA Blog": {
+      "ok": true,
+      "records": 10,
+      "entries": 18,
+      "attempts": 1,
+      "seconds": 0.75,
+      "error": null
+    },
+    "Google DeepMind": {
+      "ok": true,
+      "records": 12,
+      "entries": 100,
+      "attempts": 1,
+      "seconds": 0.8,
+      "error": null
+    },
+    "Microsoft Blog": {
+      "ok": true,
+      "records": 1,
+      "entries": 10,
+      "attempts": 1,
+      "seconds": 0.81,
+      "error": null
+    },
+    "OpenAI News": {
+      "ok": true,
+      "records": 50,
+      "entries": 1492,
+      "attempts": 1,
+      "seconds": 1.04,
+      "error": null
+    },
+    "TechCrunch Enterprise": {
+      "ok": true,
+      "records": 9,
+      "entries": 20,
+      "attempts": 1,
+      "seconds": 0.26,
+      "error": null
+    },
+    "TechCrunch AI": {
+      "ok": true,
+      "records": 20,
+      "entries": 20,
+      "attempts": 1,
+      "seconds": 0.3,
+      "error": null
+    },
+    "MIT Technology Review AI": {
+      "ok": true,
+      "records": 10,
+      "entries": 10,
+      "attempts": 1,
+      "seconds": 0.45,
+      "error": null
+    },
+    "GitHub Blog": {
+      "ok": true,
+      "records": 10,
+      "entries": 10,
+      "attempts": 1,
+      "seconds": 0.63,
+      "error": null
+    },
+    "TechCrunch Startups": {
+      "ok": true,
+      "records": 20,
+      "entries": 20,
+      "attempts": 1,
+      "seconds": 0.2,
+      "error": null
+    },
+    "TechCrunch Fundraising": {
+      "ok": true,
+      "records": 20,
+      "entries": 20,
+      "attempts": 1,
+      "seconds": 0.19,
+      "error": null
+    },
+    "Crunchbase News": {
+      "ok": true,
+      "records": 10,
+      "entries": 10,
+      "attempts": 1,
+      "seconds": 0.31,
+      "error": null
+    },
+    "TechCrunch Venture": {
+      "ok": true,
+      "records": 14,
+      "entries": 20,
+      "attempts": 1,
+      "seconds": 0.13,
+      "error": null
+    },
+    "EU-Startups": {
+      "ok": true,
+      "records": 10,
+      "entries": 10,
+      "attempts": 1,
+      "seconds": 0.33,
+      "error": null
+    },
+    "The Verge AI": {
+      "ok": true,
+      "records": 10,
+      "entries": 10,
+      "attempts": 1,
+      "seconds": 0.14,
+      "error": null
+    },
+    "Wired": {
+      "ok": true,
+      "records": 50,
+      "entries": 50,
+      "attempts": 1,
+      "seconds": 0.18,
+      "error": null
+    },
+    "CNBC Technology": {
+      "ok": true,
+      "records": 30,
+      "entries": 30,
+      "attempts": 1,
+      "seconds": 0.2,
+      "error": null
+    },
+    "Ars Technica": {
+      "ok": true,
+      "records": 20,
+      "entries": 20,
+      "attempts": 1,
+      "seconds": 0.38,
+      "error": null
+    },
+    "Tech.eu": {
+      "ok": false,
+      "records": 0,
+      "entries": 0,
+      "attempts": 1,
+      "seconds": 0.48,
+      "error": "HTTP_403"
+    },
+    "Inc42": {
+      "ok": true,
+      "records": 24,
+      "entries": 24,
+      "attempts": 1,
+      "seconds": 0.3,
+      "error": null
+    },
+    "Economic Times Tech": {
+      "ok": true,
+      "records": 50,
+      "entries": 50,
+      "attempts": 1,
+      "seconds": 0.22,
+      "error": null
+    },
+    "MediaNama": {
+      "ok": true,
+      "records": 10,
+      "entries": 10,
+      "attempts": 1,
+      "seconds": 0.27,
+      "error": null
+    },
+    "Entrackr": {
+      "ok": true,
+      "records": 50,
+      "entries": 50,
+      "attempts": 1,
+      "seconds": 0.41,
+      "error": null
+    },
+    "Mint Technology": {
+      "ok": true,
+      "records": 35,
+      "entries": 35,
+      "attempts": 1,
+      "seconds": 0.32,
+      "error": null
+    },
+    "Business Standard Technology": {
+      "ok": true,
+      "records": 35,
+      "entries": 35,
+      "attempts": 1,
+      "seconds": 0.28,
+      "error": null
+    },
+    "Moneycontrol Technology": {
+      "ok": true,
+      "records": 0,
+      "entries": 2,
+      "attempts": 1,
+      "seconds": 0.39,
+      "error": null
+    },
+    "Hodinkee": {
+      "ok": false,
+      "records": 0,
+      "entries": 0,
+      "attempts": 1,
+      "seconds": 0.22,
+      "error": "empty_or_invalid_feed"
+    },
+    "Fratello": {
+      "ok": true,
+      "records": 10,
+      "entries": 10,
+      "attempts": 1,
+      "seconds": 0.76,
+      "error": null
+    },
+    "Analytics India Magazine": {
+      "ok": true,
+      "records": 50,
+      "entries": 50,
+      "attempts": 1,
+      "seconds": 1.35,
+      "error": null
+    },
+    "Worn & Wound": {
+      "ok": true,
+      "records": 10,
+      "entries": 10,
+      "attempts": 1,
+      "seconds": 0.4,
+      "error": null
+    },
+    "Monochrome Watches": {
+      "ok": true,
+      "records": 10,
+      "entries": 10,
+      "attempts": 1,
+      "seconds": 0.86,
+      "error": null
+    },
+    "WatchTime": {
+      "ok": false,
+      "records": 0,
+      "entries": 0,
+      "attempts": 1,
+      "seconds": 0.21,
+      "error": "HTTP_404"
+    },
+    "aBlogtoWatch": {
+      "ok": true,
+      "records": 30,
+      "entries": 30,
+      "attempts": 1,
+      "seconds": 0.91,
+      "error": null
+    },
+    "Time+Tide": {
+      "ok": true,
+      "records": 30,
+      "entries": 30,
+      "attempts": 1,
+      "seconds": 1.15,
+      "error": null
+    },
+    "VentureBeat AI": {
+      "ok": false,
+      "records": 0,
+      "entries": 0,
+      "attempts": 2,
+      "seconds": 2.37,
+      "error": "HTTP_429"
+    }
+  },
+  "models": [
+    {
+      "name": "X discovery",
+      "model": "openai/gpt-oss-20b",
+      "ok": true,
+      "seconds": 1.63
+    },
+    {
+      "name": "Horology correspondent",
+      "model": "openai/gpt-oss-20b",
+      "ok": true,
+      "attempt": 1,
+      "seconds": 1.32
+    },
+    {
+      "name": "Global AI business correspondent",
+      "model": "openai/gpt-oss-120b",
+      "ok": false,
+      "attempt": 1,
+      "seconds": 9.33
+    },
+    {
+      "name": "Global AI technology correspondent",
+      "model": "openai/gpt-oss-20b",
+      "ok": true,
+      "attempt": 1,
+      "seconds": 62.78
+    },
+    {
+      "name": "India AI and technology correspondent",
+      "model": "openai/gpt-oss-120b",
+      "ok": true,
+      "attempt": 1,
+      "seconds": 65.41
+    },
+    {
+      "name": "Global AI business correspondent",
+      "model": "openai/gpt-oss-120b",
+      "ok": false,
+      "attempt": 2,
+      "seconds": 117.3
+    },
+    {
+      "name": "Editor-in-chief",
+      "model": "openai/gpt-oss-120b",
+      "ok": true,
+      "attempt": 1,
+      "seconds": 56.73
+    }
+  ],
+  "scouts": {
+    "watches": {
+      "candidates": 2,
+      "accepted": 0,
+      "rejected": 0,
+      "fallback": false
+    },
+    "global_tech": {
+      "candidates": 14,
+      "accepted": 2,
+      "rejected": 8,
+      "fallback": false
+    },
+    "india": {
+      "candidates": 14,
+      "accepted": 0,
+      "rejected": 9,
+      "fallback": false
+    },
+    "global_business": {
+      "candidates": 14,
+      "accepted": 2,
+      "rejected": null,
+      "fallback": true
+    }
+  },
+  "stages": {
+    "social_usage": {
+      "tokens": 2403
+    },
+    "social": {
+      "ok": true,
+      "verified_posts": 0
+    },
+    "collect": {
+      "seconds": 5.27,
+      "records": 720,
+      "available": 33,
+      "total": 37
+    },
+    "usage:Horology correspondent": {
+      "tokens": 1236,
+      "requests": 1
+    },
+    "usage:Global AI technology correspondent": {
+      "tokens": 3743,
+      "requests": 1
+    },
+    "usage:India AI and technology correspondent": {
+      "tokens": 10166,
+      "requests": 2
+    },
+    "scout": {
+      "seconds": 126.68,
+      "candidates": 4,
+      "fresh": 2,
+      "healthy": false
+    },
+    "usage:Editor-in-chief": {
+      "tokens": 774,
+      "requests": 1
+    },
+    "curate": {
+      "seconds": 56.89,
+      "selected": 1,
+      "published": 40,
+      "editor_ok": true
+    },
+    "publish": {
+      "seconds": 0.03,
+      "archived": 39,
+      "startups": 9,
+      "quality_gate": "passed"
+    }
+  },
   "delivery": "not_attempted",
-  "status": "baseline",
-  "finished_at": "2026-12-31T15:59:24.219403+00:00",
-  "duration_seconds": 0.0,
+  "status": "degraded",
+  "finished_at": "2027-01-01T11:47:31.985658+00:00",
+  "duration_seconds": 189.73,
   "issues": [],
-  "published_edition": "2026-12-31",
+  "published_edition": "2027-01-01",
   "stories": 40,
-  "editorial": 4,
-  "developing": 3,
-  "evergreen": 9,
+  "editorial": 1,
+  "developing": 2,
+  "evergreen": 10,
   "desks": {
-    "global_tech": 10,
     "global_business": 10,
     "india": 10,
+    "global_tech": 10,
     "watches": 10
   },
-  "source_count": 0,
-  "available_sources": 0,
-  "model_calls": 0,
-  "model_failures": 0,
-  "qa": {
-    "type": "isolated_no_email_dry_run",
-    "available_sources": 31,
-    "source_count": 37,
-    "source_records": 687,
-    "stories": 40,
-    "editorial": 2,
-    "model_calls": 6,
-    "model_failures": 1,
-    "duration_seconds": 149.52,
-    "publication_gate": "passed",
-    "email_sent": false,
-    "published": false,
-    "subsequently_fixed_feeds": [
-      "Microsoft Blog",
-      "GitHub Blog",
-      "Entrackr"
-    ]
-  }
+  "source_count": 37,
+  "available_sources": 33,
+  "model_calls": 7,
+  "model_failures": 2
 }

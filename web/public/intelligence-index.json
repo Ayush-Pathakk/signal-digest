@@ -1,15 +1,35 @@
 {
   "schema_version": 1,
-  "edition": "2026-12-31",
-  "story_count": 30,
-  "company_count": 8,
+  "edition": "2027-01-01",
+  "story_count": 39,
+  "company_count": 9,
   "current_stories": {
-    "3ca8a2e1de6c4310": {
-      "memory_id": "3ca8a2e1de6c4310",
+    "8e5c763ac80654f0": {
+      "memory_id": "8e5c763ac80654f0",
+      "related_count": 5
+    },
+    "8668617a40376286": {
+      "memory_id": "8668617a40376286",
       "related_count": 0
     },
-    "f1ae40b8f953705d": {
-      "memory_id": "f1ae40b8f953705d",
+    "aa5bcc94a12377c5": {
+      "memory_id": "aa5bcc94a12377c5",
+      "related_count": 0
+    },
+    "bfbedfd4384a117b": {
+      "memory_id": "bfbedfd4384a117b",
+      "related_count": 0
+    },
+    "53da9f5061c1f472": {
+      "memory_id": "53da9f5061c1f472",
+      "related_count": 0
+    },
+    "dff3dab105f1bc8e": {
+      "memory_id": "dff3dab105f1bc8e",
+      "related_count": 0
+    },
+    "3ca8a2e1de6c4310": {
+      "memory_id": "3ca8a2e1de6c4310",
       "related_count": 0
     },
     "f69afa14c0c8b72e": {
@@ -20,10 +40,6 @@
       "memory_id": "5647219813fdab82",
       "related_count": 0
     },
-    "1820fcf1c8e98508": {
-      "memory_id": "1820fcf1c8e98508",
-      "related_count": 0
-    },
     "f4a9fb72b2434912": {
       "memory_id": "f4a9fb72b2434912",
       "related_count": 0
@@ -32,25 +48,9 @@
       "memory_id": "7d1b4d440241db58",
       "related_count": 0
     },
-    "7b483bdafd98081d": {
-      "memory_id": "7b483bdafd98081d",
-      "related_count": 0
-    },
-    "cabc6be09713edff": {
-      "memory_id": "cabc6be09713edff",
-      "related_count": 0
-    },
-    "4adf3315a242b774": {
-      "memory_id": "4adf3315a242b774",
-      "related_count": 0
-    },
     "bbd061724b4e206e": {
       "memory_id": "bbd061724b4e206e",
       "related_count": 0
-    },
-    "8fc32d8966601f43": {
-      "memory_id": "8fc32d8966601f43",
-      "related_count": 1
     },
     "d59403fd4f355a26": {
       "memory_id": "d59403fd4f355a26",
@@ -72,6 +72,10 @@
       "memory_id": "883136570bdb24c8",
       "related_count": 0
     },
+    "53c01cd0dc2baef2": {
+      "memory_id": "53c01cd0dc2baef2",
+      "related_count": 0
+    },
     "5e42339741c5b935": {
       "memory_id": "5e42339741c5b935",
       "related_count": 0
@@ -80,12 +84,16 @@
       "memory_id": "4bbe4c4ca5048533",
       "related_count": 0
     },
+    "31029f44061e7b9e": {
+      "memory_id": "31029f44061e7b9e",
+      "related_count": 0
+    },
     "f2395eec1de057a7": {
       "memory_id": "f2395eec1de057a7",
       "related_count": 1
     },
-    "1b541ee49c9594c2": {
-      "memory_id": "1b541ee49c9594c2",
+    "376c6c9453f30ec9": {
+      "memory_id": "376c6c9453f30ec9",
       "related_count": 0
     },
     "74533c66aa4ec120": {
@@ -102,18 +110,6 @@
     },
     "4ba18e54e15e3f2b": {
       "memory_id": "4ba18e54e15e3f2b",
-      "related_count": 0
-    },
-    "4148d9f2404682b3": {
-      "memory_id": "4148d9f2404682b3",
-      "related_count": 0
-    },
-    "20ef8f16fc8bf761": {
-      "memory_id": "20ef8f16fc8bf761",
-      "related_count": 0
-    },
-    "c748fa214ab63262": {
-      "memory_id": "c748fa214ab63262",
       "related_count": 0
     },
     "7bcfd617ed679f32": {

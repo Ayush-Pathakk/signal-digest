@@ -1,11 +1,240 @@
 {
   "schema_version": 1,
   "first_edition": "2026-12-31",
-  "last_edition": "2026-12-31",
+  "last_edition": "2027-01-01",
   "editions": [
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
   ],
   "stories": [
+    {
+      "id": "8e5c763ac80654f0",
+      "headline": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+      "summary": "CNBC Technology reports: \"The RAISE Act, an AI safety law passed in 2025, went into effect on Friday. Six major AI…\"",
+      "why_it_matters": "A financing or ownership change can alter a company's capacity to invest and compete; it does not confirm new jobs.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 70,
+      "published_at": "2027-01-01T11:00:01Z",
+      "sources": [
+        {
+          "name": "CNBC Technology",
+          "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "policy"
+      ],
+      "evidence_anchor": null,
+      "coverage": "editorial",
+      "feature": "news",
+      "memory_id": "8e5c763ac80654f0",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "story_ids": [
+        "8e5c763ac80654f0"
+      ],
+      "revisions": [],
+      "entities": [
+        "Anthropic",
+        "Google",
+        "Meta",
+        "OpenAI"
+      ],
+      "related": [
+        {
+          "id": "8fc32d8966601f43",
+          "entities": [
+            "Google"
+          ]
+        },
+        {
+          "id": "883136570bdb24c8",
+          "entities": [
+            "Google"
+          ]
+        },
+        {
+          "id": "f2395eec1de057a7",
+          "entities": [
+            "Anthropic"
+          ]
+        },
+        {
+          "id": "20ef8f16fc8bf761",
+          "entities": [
+            "OpenAI"
+          ]
+        },
+        {
+          "id": "c748fa214ab63262",
+          "entities": [
+            "Anthropic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8668617a40376286",
+      "headline": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
+      "summary": "Authors’ contribution (abstract excerpt): \"We develop a class of convolutional neural network quantum states (NQSs) that map each configuration of an interacting…\" Preprint; results are the authors’ claims, not independently verified.",
+      "why_it_matters": "A paper to read when comparing model architecture and training choices.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-31T18:50:58Z",
+      "sources": [
+        {
+          "name": "arXiv research paper",
+          "url": "https://arxiv.org/abs/2612.51148v1",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "research_paper",
+      "memory_id": "8668617a40376286",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "story_ids": [
+        "8668617a40376286"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "aa5bcc94a12377c5",
+      "headline": "Peacodec: Automatic Compressor Discovery with AI",
+      "summary": "Authors’ contribution (abstract excerpt): \"We present Peacodec, an open-source tool with which AI agents automatically discover compressors\" Preprint; results are the authors’ claims, not independently verified.",
+      "why_it_matters": "A research lead for engineers designing or evaluating agent systems.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-31T18:08:57Z",
+      "sources": [
+        {
+          "name": "arXiv research paper",
+          "url": "https://arxiv.org/abs/2612.51042v1",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "research_paper",
+      "memory_id": "aa5bcc94a12377c5",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "story_ids": [
+        "aa5bcc94a12377c5"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "bfbedfd4384a117b",
+      "headline": "When Does Merging by Language Help? Translated Copies in Multilingual Retrieval Evaluation",
+      "summary": "Authors’ contribution (abstract excerpt): \"Dense multilingual retrievers often prefer documents in the language of the query, and corrections for this bias are…\" Preprint; results are the authors’ claims, not independently verified.",
+      "why_it_matters": "A paper to inspect for evaluation methodology and reliability claims.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 66,
+      "published_at": "2026-12-31T17:55:43Z",
+      "sources": [
+        {
+          "name": "arXiv research paper",
+          "url": "https://arxiv.org/abs/2612.51008v1",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "research_paper",
+      "memory_id": "bfbedfd4384a117b",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "story_ids": [
+        "bfbedfd4384a117b"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "53da9f5061c1f472",
+      "headline": "What to know before giving personal AI agents access to your data or money",
+      "summary": "CNBC Technology writes: \"Personal AI agents are making consumers' and workers' lives easier — even as AI experts…\"",
+      "why_it_matters": "Relevant to people following changes in technology work and skills.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 67,
+      "published_at": "2026-12-31T17:00:01Z",
+      "sources": [
+        {
+          "name": "CNBC Technology",
+          "url": "https://www.cnbc.com/2026/12/31/personal-ai-agents-privacy-financial-risks.html",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "jobs"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "53da9f5061c1f472",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "story_ids": [
+        "53da9f5061c1f472"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
+      "id": "dff3dab105f1bc8e",
+      "headline": "Nearly 190 new unicorns were minted in 2026 — here they are",
+      "summary": "TechCrunch Startups writes: \"In 2026, AI ignited an investor frenzy, with more startups achieving unicorn status every month…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 67,
+      "published_at": "2026-12-31T16:00:00Z",
+      "sources": [
+        {
+          "name": "TechCrunch Startups",
+          "url": "https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "dff3dab105f1bc8e",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "story_ids": [
+        "dff3dab105f1bc8e"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
     {
       "id": "3ca8a2e1de6c4310",
       "headline": "AI Didn’t Just Shake Indian IT Stocks in 2026—It Broke Its Business Model",
@@ -26,14 +255,15 @@
         "developers",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "3ca8a2e1de6c4310",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "3ca8a2e1de6c4310"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -74,7 +304,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "india",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T11:12:02Z",
       "sources": [
         {
@@ -87,14 +317,15 @@
         "capital",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "f69afa14c0c8b72e",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "f69afa14c0c8b72e"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -106,7 +337,7 @@
       "why_it_matters": "Adds context about the Indian technology ecosystem and local adoption.",
       "category": "india",
       "status": "developing",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T10:55:44Z",
       "sources": [
         {
@@ -118,14 +349,15 @@
       "impact_tags": [
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "developing",
       "memory_id": "5647219813fdab82",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "5647219813fdab82"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [
         "Infosys"
@@ -170,7 +402,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T09:45:38Z",
       "sources": [
         {
@@ -183,14 +415,15 @@
         "jobs",
         "capital"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "industry_insight",
       "memory_id": "f4a9fb72b2434912",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "f4a9fb72b2434912"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -202,7 +435,7 @@
       "why_it_matters": "Provides context on how AI and technology affect real industries and operations.",
       "category": "india",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T06:46:35Z",
       "sources": [
         {
@@ -215,14 +448,15 @@
         "industry",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "industry_insight",
       "memory_id": "7d1b4d440241db58",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "7d1b4d440241db58"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -327,7 +561,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "india",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-30T15:30:05Z",
       "sources": [
         {
@@ -340,14 +574,15 @@
         "capital",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "bbd061724b4e206e",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "bbd061724b4e206e"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -415,14 +650,15 @@
         "industry",
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "developing",
       "memory_id": "d59403fd4f355a26",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "d59403fd4f355a26"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [
         "Nvidia"
@@ -456,14 +692,15 @@
         "capital",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "f3cebdb580d3a84e",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "f3cebdb580d3a84e"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -487,14 +724,15 @@
       "impact_tags": [
         "capital"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "3b9aca9d77142141",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "3b9aca9d77142141"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -506,7 +744,7 @@
       "why_it_matters": "Adds context about the Indian technology ecosystem and local adoption.",
       "category": "india",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T11:17:20Z",
       "sources": [
         {
@@ -518,14 +756,15 @@
       "impact_tags": [
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "f957208c20da4f83",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "f957208c20da4f83"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -537,7 +776,7 @@
       "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
       "category": "global_tech",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T11:00:48Z",
       "sources": [
         {
@@ -549,18 +788,51 @@
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "883136570bdb24c8",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "883136570bdb24c8"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [
         "Google"
       ],
+      "related": []
+    },
+    {
+      "id": "53c01cd0dc2baef2",
+      "headline": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+      "summary": "Wired writes: \"If you think targeted advertising is bad—wait until you see what happens when you ask…\"",
+      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-30T11:00:00Z",
+      "sources": [
+        {
+          "name": "Wired",
+          "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "53c01cd0dc2baef2",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "story_ids": [
+        "53c01cd0dc2baef2"
+      ],
+      "revisions": [],
+      "entities": [],
       "related": []
     },
     {
@@ -570,7 +842,7 @@
       "why_it_matters": "Relevant to developers and businesses following technology policy and compliance.",
       "category": "india",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T09:44:14Z",
       "sources": [
         {
@@ -584,14 +856,15 @@
         "developers",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "industry_insight",
       "memory_id": "5e42339741c5b935",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "5e42339741c5b935"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [
         "MeitY"
@@ -605,7 +878,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "india",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T07:34:05Z",
       "sources": [
         {
@@ -619,18 +892,53 @@
         "industry",
         "india"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "industry_insight",
       "memory_id": "4bbe4c4ca5048533",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "4bbe4c4ca5048533"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [
         "RBI"
       ],
+      "related": []
+    },
+    {
+      "id": "31029f44061e7b9e",
+      "headline": "Indian startup funding remains flat at $12.9 Bn in 2026 as AI overtakes fintech, IPOs hit record 21",
+      "summary": "Entrackr writes: \"Indian startups raised $12.9 billion in 2026, largely unchanged from the $13 billion raised in…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-30T05:48:15Z",
+      "sources": [
+        {
+          "name": "Entrackr",
+          "url": "https://entrackr.com/report/annual-funding-report/indian-startup-funding-remains-flat-at-129-bn-in-2026-as-ai-overtakes-fintech-ipos-hit-record-21-12962701",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "jobs",
+        "capital",
+        "india"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "31029f44061e7b9e",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "story_ids": [
+        "31029f44061e7b9e"
+      ],
+      "revisions": [],
+      "entities": [],
       "related": []
     },
     {
@@ -640,7 +948,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-29T16:16:00Z",
       "sources": [
         {
@@ -652,14 +960,15 @@
       "impact_tags": [
         "capital"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "f2395eec1de057a7",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "f2395eec1de057a7"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [
         "Alphabet",
@@ -709,17 +1018,49 @@
       "related": []
     },
     {
+      "id": "376c6c9453f30ec9",
+      "headline": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "summary": "GitHub Blog writes: \"The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of…\"",
+      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 65,
+      "published_at": "2026-12-29T16:00:00Z",
+      "sources": [
+        {
+          "name": "GitHub Blog",
+          "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong",
+          "kind": "primary"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news",
+      "memory_id": "376c6c9453f30ec9",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "story_ids": [
+        "376c6c9453f30ec9"
+      ],
+      "revisions": [],
+      "entities": [],
+      "related": []
+    },
+    {
       "id": "74533c66aa4ec120",
       "headline": "AI will get cheaper to use, and pricier to build, in 2027",
-      "summary": "TechCrunch AI writes: \"AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing…\"",
+      "summary": "TechCrunch Enterprise writes: \"AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing…\"",
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-29T15:45:00Z",
       "sources": [
         {
-          "name": "TechCrunch AI",
+          "name": "TechCrunch Enterprise",
           "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027",
           "kind": "reporting"
         }
@@ -727,14 +1068,15 @@
       "impact_tags": [
         "capital"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "74533c66aa4ec120",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "74533c66aa4ec120"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -758,14 +1100,15 @@
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "e69ef195ac7c9208",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "e69ef195ac7c9208"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -789,14 +1132,15 @@
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "cfa353ab78cfbcc4",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "cfa353ab78cfbcc4"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -820,14 +1164,15 @@
       "impact_tags": [
         "policy"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "news",
       "memory_id": "4ba18e54e15e3f2b",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "4ba18e54e15e3f2b"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [],
       "related": []
@@ -934,7 +1279,7 @@
       "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
       "category": "global_tech",
       "status": "confirmed",
-      "score": 57,
+      "score": 56,
       "published_at": "2026-12-21T00:00:00Z",
       "sources": [
         {
@@ -946,14 +1291,15 @@
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "architecture",
       "memory_id": "7bcfd617ed679f32",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "7bcfd617ed679f32"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [
         "GPT"
@@ -967,7 +1313,7 @@
       "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
       "category": "global_tech",
       "status": "confirmed",
-      "score": 54,
+      "score": 53,
       "published_at": "2026-12-18T00:00:00Z",
       "sources": [
         {
@@ -979,14 +1325,15 @@
       "impact_tags": [
         "developers"
       ],
+      "evidence_anchor": null,
       "coverage": "additional",
       "feature": "architecture",
       "memory_id": "30bc467cf00aa228",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
       "story_ids": [
         "30bc467cf00aa228"
       ],
+      "first_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "revisions": [],
       "entities": [
         "Etched"
