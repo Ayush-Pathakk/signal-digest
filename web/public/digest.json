@@ -1,29 +1,121 @@
 {
   "schema_version": 1,
-  "edition": "2027-01-01",
-  "generated_at": "2027-01-01T11:44:22.255560Z",
+  "edition": "2027-01-02",
+  "generated_at": "2027-01-02T10:45:14.747961Z",
   "status": "partial",
   "stories": [
     {
-      "id": "8e5c763ac80654f0",
-      "headline": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
-      "summary": "CNBC Technology reports: \"The RAISE Act, an AI safety law passed in 2025, went into effect on Friday. Six major AI…\"",
-      "why_it_matters": "New York's AI safety law could change regulatory requirements for covered AI companies and their developers.",
-      "category": "global_business",
+      "id": "739a2bee42024203",
+      "headline": "Meet the new tech laws of 2027",
+      "summary": "New AI and social media regulations enacted in 2027 aim to curb mental‑health risks, limit algorithmic feeds for children, and mandate transparency on deepfakes.",
+      "why_it_matters": "These laws could reshape how AI companies design user interfaces and data pipelines, affecting compliance costs and product features worldwide.",
+      "category": "global_tech",
       "status": "confirmed",
-      "score": 70,
-      "published_at": "2027-01-01T11:00:01Z",
+      "score": 86,
+      "published_at": "2027-01-01T13:00:00Z",
       "sources": [
         {
-          "name": "CNBC Technology",
-          "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
           "kind": "reporting"
         }
       ],
       "impact_tags": [
-        "policy"
+        "developers"
       ],
-      "evidence_anchor": null,
+      "evidence_anchor": "new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes,",
+      "coverage": "editorial",
+      "feature": "news"
+    },
+    {
+      "id": "2e1d2af3602328b6",
+      "headline": "Physical AI’s big year came with warning signs of a possible slowdown",
+      "summary": "Robots and drones performed wartime missions in Ukraine and delivered Amazon packages in 2026, marking a surge in physical AI deployments.",
+      "why_it_matters": "Widespread adoption of autonomous systems raises operational, ethical, and regulatory challenges that could shape future AI safety standards.",
+      "category": "global_tech",
+      "status": "confirmed",
+      "score": 81,
+      "published_at": "2027-01-01T12:00:59Z",
+      "sources": [
+        {
+          "name": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "developers"
+      ],
+      "evidence_anchor": "robots and drones became far more commonplace through unprecedented deployments in 2026—and that does not",
+      "coverage": "editorial",
+      "feature": "news"
+    },
+    {
+      "id": "3e6dba86e17140dd",
+      "headline": "Indian alternative to WhatsApp and Telegram could emerge in 2027: Ashwini Vaishnaw",
+      "summary": "Union Minister Ashwini Vaishnaw said India may develop a sovereign alternative to WhatsApp and Telegram in 2027, emphasizing the need for domestic AI and cloud infrastructure to reduce reliance on foreign platforms.",
+      "why_it_matters": "Signals a policy push for homegrown messaging ecosystems, opening opportunities for Indian AI startups to build secure, locally hosted communication tools.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 83,
+      "published_at": "2027-01-02T07:57:40Z",
+      "sources": [
+        {
+          "name": "Economic Times Tech",
+          "url": "https://economictimes.indiatimes.com/tech/technology/indian-alternative-to-whatsapp-and-telegram-could-emerge-in-2027-ashwini-vaishnaw/articleshow/137242756.cms",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "india"
+      ],
+      "evidence_anchor": "Indian alternative to WhatsApp and Telegram could emerge in 2027: Ashwini Vaishnaw",
+      "coverage": "editorial",
+      "feature": "news"
+    },
+    {
+      "id": "5ab1e3d3a4da13e3",
+      "headline": "AI-driven cyber threats, DPDP compliance deadline to accelerate Indias cybersecurity spending in 2027",
+      "summary": "Reported by Mint Technology: The upcoming May 2027 DPDP compliance deadline and rising AI‑driven cyber threats are expected to boost Indian cybersecurity spending, creating new market opportunities for domestic security firms. (Developing; not independently confirmed.)",
+      "why_it_matters": "Accelerates growth for Indian cybersecurity vendors and may drive investment into AI‑based threat detection solutions tailored to local regulations.",
+      "category": "india",
+      "status": "developing",
+      "score": 78,
+      "published_at": "2027-01-01T15:37:41Z",
+      "sources": [
+        {
+          "name": "Mint Technology",
+          "url": "https://www.livemint.com/technology/aidriven-cyber-threats-dpdp-compliance-deadline-to-accelerate-indias-cybersecurity-spending-in-2027-11798817861618.html",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "india"
+      ],
+      "evidence_anchor": "AI-driven cyber threats, DPDP compliance deadline to accelerate Indias cybersecurity spending in 2027",
+      "coverage": "editorial",
+      "feature": "news"
+    },
+    {
+      "id": "110075ad635cac2c",
+      "headline": "Bengaluru Residents Want Potholes Fixed. Their AI Agents are Calling BBMP",
+      "summary": "Bengaluru residents are using AI assistants to automatically file civic complaints about potholes, garbage and streetlights, directly contacting the BBMP through conversational agents.",
+      "why_it_matters": "Demonstrates grassroots adoption of generative AI for civic engagement, potentially prompting municipal bodies to integrate AI channels for faster issue resolution.",
+      "category": "india",
+      "status": "confirmed",
+      "score": 72,
+      "published_at": "2027-01-02T08:43:47Z",
+      "sources": [
+        {
+          "name": "Analytics India Magazine",
+          "url": "https://analyticsindiamag.com/ai-features/bengaluru-residents-want-potholes-fixed-their-ai-agents-are-calling-bbmp",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "india"
+      ],
+      "evidence_anchor": "From garbage collection to potholes and broken streetlights, some Bengaluru residents are turning to AI",
       "coverage": "editorial",
       "feature": "news"
     },
@@ -34,7 +126,7 @@
       "why_it_matters": "Relevant to developers and businesses following technology policy and compliance.",
       "category": "india",
       "status": "confirmed",
-      "score": 65,
+      "score": 64,
       "published_at": "2026-12-30T09:44:14Z",
       "sources": [
         {
@@ -59,7 +151,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "india",
       "status": "confirmed",
-      "score": 65,
+      "score": 64,
       "published_at": "2026-12-30T07:34:05Z",
       "sources": [
         {
@@ -84,7 +176,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "india",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T15:30:05Z",
       "sources": [
         {
@@ -108,7 +200,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "india",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T12:14:18Z",
       "sources": [
         {
@@ -149,38 +241,13 @@
       "feature": "news"
     },
     {
-      "id": "31029f44061e7b9e",
-      "headline": "Indian startup funding remains flat at $12.9 Bn in 2026 as AI overtakes fintech, IPOs hit record 21",
-      "summary": "Entrackr writes: \"Indian startups raised $12.9 billion in 2026, largely unchanged from the $13 billion raised in…\"",
-      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
-      "category": "india",
-      "status": "confirmed",
-      "score": 65,
-      "published_at": "2026-12-30T05:48:15Z",
-      "sources": [
-        {
-          "name": "Entrackr",
-          "url": "https://entrackr.com/report/annual-funding-report/indian-startup-funding-remains-flat-at-129-bn-in-2026-as-ai-overtakes-fintech-ipos-hit-record-21-12962701",
-          "kind": "reporting"
-        }
-      ],
-      "impact_tags": [
-        "jobs",
-        "capital",
-        "india"
-      ],
-      "evidence_anchor": null,
-      "coverage": "additional",
-      "feature": "news"
-    },
-    {
       "id": "7d1b4d440241db58",
       "headline": "AI to reshape Indias tech, GCC landscape in 2027 as focus shifts from experimentation to business outcomes: Industry leaders",
       "summary": "Mint Technology writes: \"Artificial intelligence (AI) is expected to reshape India's technology industry and global capability centre (GCC)…\"",
       "why_it_matters": "Provides context on how AI and technology affect real industries and operations.",
       "category": "india",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-31T06:46:35Z",
       "sources": [
         {
@@ -204,7 +271,7 @@
       "why_it_matters": "Adds context about the Indian technology ecosystem and local adoption.",
       "category": "india",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T13:00:00Z",
       "sources": [
         {
@@ -222,56 +289,9 @@
       "feature": "news"
     },
     {
-      "id": "f69afa14c0c8b72e",
-      "headline": "2026 In 10 Charts: The Year AI Took Over Everything",
-      "summary": "Inc42 writes: \"Back in 2021, an Indian startup needed little more than an app, users and a…\"",
-      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
-      "category": "india",
-      "status": "confirmed",
-      "score": 66,
-      "published_at": "2026-12-31T11:12:02Z",
-      "sources": [
-        {
-          "name": "Inc42",
-          "url": "https://inc42.com/features/2026-in-10-charts-the-year-ai-took-over-everything",
-          "kind": "reporting"
-        }
-      ],
-      "impact_tags": [
-        "capital",
-        "india"
-      ],
-      "evidence_anchor": null,
-      "coverage": "additional",
-      "feature": "news"
-    },
-    {
-      "id": "5647219813fdab82",
-      "headline": "Infosys' Cybersecurity Business Could Reach $1.5 Bn as AI Risks Grow",
-      "summary": "Analytics India Magazine writes: \"Infosys is using AI agents and security tools to protect clients as its cybersecurity business…\" This is a developing report or projection.",
-      "why_it_matters": "Adds context about the Indian technology ecosystem and local adoption.",
-      "category": "india",
-      "status": "developing",
-      "score": 66,
-      "published_at": "2026-12-31T10:55:44Z",
-      "sources": [
-        {
-          "name": "Analytics India Magazine",
-          "url": "https://analyticsindiamag.com/ai-news/infosys-cybersecurity-business-could-reach-15-billion-as-ai-risks-grow",
-          "kind": "reporting"
-        }
-      ],
-      "impact_tags": [
-        "india"
-      ],
-      "evidence_anchor": null,
-      "coverage": "additional",
-      "feature": "developing"
-    },
-    {
-      "id": "3fda429ddca6541d",
-      "headline": "4 recently funded AI startups to explore",
-      "summary": "Vocals: €1.3 million (reported 2026-12-31); Crux: $100M / Series C (reported 2026-12-17); Freebuff: $15M (reported 2026-12-15); Exa: $500M (reported 2026-12-09). Recent published funding announcements (last 30 days). Correction: a cumulative total was removed because it was not a single funding round.",
+      "id": "a2154a0b1a9ed294",
+      "headline": "5 recently funded AI startups to explore",
+      "summary": "Vocals: €1.3 million (reported 2026-12-31); Crux: $100M / Series C (reported 2026-12-17); Freebuff: $15M (reported 2026-12-15); Exa: $500M (reported 2026-12-09); Mecka: $126M (reported 2026-12-08). Recent published funding announcements (last 30 days).",
       "why_it_matters": "Funding is a useful lead for researching companies. Check each startup’s official careers page; funding is not evidence of open jobs.",
       "category": "global_business",
       "status": "confirmed",
@@ -297,6 +317,11 @@
           "name": "Exa — TechCrunch Fundraising",
           "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months",
           "kind": "reporting"
+        },
+        {
+          "name": "Mecka — TechCrunch Fundraising",
+          "url": "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round",
+          "kind": "reporting"
         }
       ],
       "impact_tags": [
@@ -314,7 +339,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-31T09:45:38Z",
       "sources": [
         {
@@ -338,7 +363,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T16:00:00Z",
       "sources": [
         {
@@ -361,7 +386,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T12:00:35Z",
       "sources": [
         {
@@ -384,7 +409,7 @@
       "why_it_matters": "Relevant to people following changes in technology work and skills.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 67,
+      "score": 66,
       "published_at": "2026-12-31T17:00:01Z",
       "sources": [
         {
@@ -407,7 +432,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "developing",
-      "score": 66,
+      "score": 65,
       "published_at": "2026-12-30T13:00:00Z",
       "sources": [
         {
@@ -426,13 +451,36 @@
       "feature": "developing"
     },
     {
+      "id": "c748fa214ab63262",
+      "headline": "Stocks are hit with a double-whammy — plus, our Anthropic investment case",
+      "summary": "CNBC Technology writes: \"Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time…\"",
+      "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
+      "category": "global_business",
+      "status": "confirmed",
+      "score": 63,
+      "published_at": "2026-12-28T20:02:19Z",
+      "sources": [
+        {
+          "name": "CNBC Technology",
+          "url": "https://www.cnbc.com/investingclub/2026/12/28/stocks-are-hit-with-a-double-whammy-plus-our-anthropic-investment-case.html",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [
+        "capital"
+      ],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news"
+    },
+    {
       "id": "f2395eec1de057a7",
       "headline": "Cyber stocks are up on Alphabet's AI breach — plus, our next moves on Anthropic, SpaceX",
       "summary": "CNBC Technology writes: \"The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.\"",
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 65,
+      "score": 64,
       "published_at": "2026-12-29T16:16:00Z",
       "sources": [
         {
@@ -455,7 +503,7 @@
       "why_it_matters": "Relevant to founders and investors tracking AI financing, companies and market competition.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 65,
+      "score": 64,
       "published_at": "2026-12-29T15:45:00Z",
       "sources": [
         {
@@ -472,23 +520,23 @@
       "feature": "news"
     },
     {
-      "id": "4ba18e54e15e3f2b",
-      "headline": "A guide to Congress’ big plans for Big Tech",
-      "summary": "The Verge AI writes: \"Democrats talked a big game in the 2026 midterm elections about Big Tech and AI…\"",
-      "why_it_matters": "Relevant to developers and businesses following technology policy and compliance.",
+      "id": "20ef8f16fc8bf761",
+      "headline": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+      "summary": "TechCrunch AI writes: \"As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives…\"",
+      "why_it_matters": "Adds business context for people following AI companies and their markets.",
       "category": "global_business",
       "status": "confirmed",
-      "score": 65,
-      "published_at": "2026-12-29T13:00:00Z",
+      "score": 63,
+      "published_at": "2026-12-28T20:33:01Z",
       "sources": [
         {
-          "name": "The Verge AI",
-          "url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
           "kind": "reporting"
         }
       ],
       "impact_tags": [
-        "policy"
+        "industry"
       ],
       "evidence_anchor": null,
       "coverage": "additional",
@@ -570,7 +618,7 @@
       "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
       "category": "global_tech",
       "status": "confirmed",
-      "score": 56,
+      "score": 55,
       "published_at": "2026-12-21T00:00:00Z",
       "sources": [
         {
@@ -593,7 +641,7 @@
       "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
       "category": "global_tech",
       "status": "confirmed",
-      "score": 53,
+      "score": 52,
       "published_at": "2026-12-18T00:00:00Z",
       "sources": [
         {
@@ -608,52 +656,6 @@
       "evidence_anchor": null,
       "coverage": "additional",
       "feature": "architecture"
-    },
-    {
-      "id": "cfa353ab78cfbcc4",
-      "headline": "60 of our biggest announcements in 2026",
-      "summary": "Google AI writes: \"Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product…\"",
-      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
-      "category": "global_tech",
-      "status": "confirmed",
-      "score": 65,
-      "published_at": "2026-12-29T15:00:00Z",
-      "sources": [
-        {
-          "name": "Google AI",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
-          "kind": "primary"
-        }
-      ],
-      "impact_tags": [
-        "developers"
-      ],
-      "evidence_anchor": null,
-      "coverage": "additional",
-      "feature": "news"
-    },
-    {
-      "id": "e69ef195ac7c9208",
-      "headline": "The latest AI news we announced in December 2026",
-      "summary": "Google AI writes: \"Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3…\"",
-      "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
-      "category": "global_tech",
-      "status": "confirmed",
-      "score": 65,
-      "published_at": "2026-12-29T15:00:00Z",
-      "sources": [
-        {
-          "name": "Google AI",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
-          "kind": "primary"
-        }
-      ],
-      "impact_tags": [
-        "developers"
-      ],
-      "evidence_anchor": null,
-      "coverage": "additional",
-      "feature": "news"
     },
     {
       "id": "883136570bdb24c8",
@@ -679,18 +681,18 @@
       "feature": "news"
     },
     {
-      "id": "53c01cd0dc2baef2",
-      "headline": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
-      "summary": "Wired writes: \"If you think targeted advertising is bad—wait until you see what happens when you ask…\"",
+      "id": "34c9f6034f0eee03",
+      "headline": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "summary": "TechCrunch AI writes: \"From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look…\"",
       "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
       "category": "global_tech",
       "status": "confirmed",
-      "score": 65,
-      "published_at": "2026-12-30T11:00:00Z",
+      "score": 66,
+      "published_at": "2026-12-31T18:30:00Z",
       "sources": [
         {
-          "name": "Wired",
-          "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy",
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it",
           "kind": "reporting"
         }
       ],
@@ -702,19 +704,19 @@
       "feature": "news"
     },
     {
-      "id": "376c6c9453f30ec9",
-      "headline": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
-      "summary": "GitHub Blog writes: \"The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of…\"",
+      "id": "0663f045dc6f9026",
+      "headline": "The year AI hacked it all",
+      "summary": "The Verge AI writes: \"2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run…\"",
       "why_it_matters": "Adds technical context for developers following AI systems and innovations.",
       "category": "global_tech",
       "status": "confirmed",
       "score": 65,
-      "published_at": "2026-12-29T16:00:00Z",
+      "published_at": "2026-12-30T12:00:00Z",
       "sources": [
         {
-          "name": "GitHub Blog",
-          "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong",
-          "kind": "primary"
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+          "kind": "reporting"
         }
       ],
       "impact_tags": [
@@ -725,18 +727,60 @@
       "feature": "news"
     },
     {
-      "id": "watch-fact:marine-chronometer",
-      "headline": "Accurate time once helped sailors locate themselves",
-      "summary": "A marine chronometer kept reference time aboard a ship so navigators could compare it with local time obtained from celestial observations and calculate longitude.",
-      "why_it_matters": "Portable precision timekeeping was once an essential navigation technology.",
+      "id": "4dcff349730cdf9c",
+      "headline": "Just Because – The Watches We’d Actually Buy: MONOCHROME Team’s Favourite Releases of 2026",
+      "summary": "Monochrome Watches writes: \"One year: over 1,370 articles published, and, give or take, about 800-900 new watches covered…\"",
+      "why_it_matters": "A source for enthusiasts following watch design, craftsmanship and industry developments.",
+      "category": "watches",
+      "status": "confirmed",
+      "score": 67,
+      "published_at": "2027-01-01T15:00:01Z",
+      "sources": [
+        {
+          "name": "Monochrome Watches",
+          "url": "https://monochrome-watches.com/just-because-the-watches-wed-actually-buy-monochrome-teams-favourite-releases-of-2026",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news"
+    },
+    {
+      "id": "356c86d60fc6c4eb",
+      "headline": "Hands-On With The New Kuoe Funade 90-014 Collection",
+      "summary": "Fratello writes: \"Kuoe Kyoto was founded in 2020 by Kenji Uchimura. Since then, the brand has built…\"",
+      "why_it_matters": "A source for enthusiasts following watch design, craftsmanship and industry developments.",
+      "category": "watches",
+      "status": "confirmed",
+      "score": 67,
+      "published_at": "2027-01-01T14:30:13Z",
+      "sources": [
+        {
+          "name": "Fratello",
+          "url": "https://www.fratellowatches.com/hands-on-new-kuoe-funade-90-014-collection",
+          "kind": "reporting"
+        }
+      ],
+      "impact_tags": [],
+      "evidence_anchor": null,
+      "coverage": "additional",
+      "feature": "news"
+    },
+    {
+      "id": "watch-fact:chronometer",
+      "headline": "A chronometer is not a chronograph",
+      "summary": "A certified chronometer has a movement tested against established timekeeping accuracy criteria; the designation does not refer to a stopwatch.",
+      "why_it_matters": "Two watches may look alike, yet the chronometer label tells you something about tested precision.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2027-01-01T11:44:22.255560Z",
+      "published_at": "2027-01-02T10:45:14.747961Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Marine_chronometer",
+          "url": "https://en.wikipedia.org/wiki/Chronometer_watch",
           "kind": "reference"
         }
       ],
@@ -746,18 +790,18 @@
       "feature": "news"
     },
     {
-      "id": "watch-fact:casio-calendar",
-      "headline": "An affordable digital icon with a calendar quirk",
-      "summary": "Casio's F-91W, introduced in June 1989, has a calendar that does not store the year, so it cannot automatically account for leap days.",
-      "why_it_matters": "Even a simple, iconic digital watch has an intriguing design trade-off.",
+      "id": "watch-fact:spring-drive",
+      "headline": "A spring-powered watch with a continuously sweeping hand",
+      "summary": "Seiko's Spring Drive uses a wound mainspring for energy but regulates a rotating wheel using a quartz reference and electromagnetic braking instead of a conventional balance.",
+      "why_it_matters": "It combines mechanical energy storage with electronic speed regulation in an unusual hybrid.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2027-01-01T11:44:22.255560Z",
+      "published_at": "2027-01-02T10:45:14.747961Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Casio_F-91W",
+          "url": "https://en.wikipedia.org/wiki/Spring_Drive",
           "kind": "reference"
         }
       ],
@@ -767,18 +811,18 @@
       "feature": "news"
     },
     {
-      "id": "watch-fact:pulsar-led",
-      "headline": "Early digital watches did not keep the screen lit",
-      "summary": "Hamilton's Pulsar Time Computer, introduced in 1972, used a red LED display that lit when the wearer pressed a button to conserve battery power.",
-      "why_it_matters": "The user interface of early electronics was shaped by the limits of portable power.",
+      "id": "watch-fact:accutron",
+      "headline": "The electronic watch that hummed instead of ticked",
+      "summary": "Bulova's Accutron, introduced in 1960, regulated time using a vibrating tuning fork rather than a conventional balance wheel, producing a faint audible hum.",
+      "why_it_matters": "A distinctive sound reveals a very different approach to regulating a watch.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2027-01-01T11:44:22.255560Z",
+      "published_at": "2027-01-02T10:45:14.747961Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Pulsar_%28watch%29",
+          "url": "https://en.wikipedia.org/wiki/Bulova",
           "kind": "reference"
         }
       ],
@@ -788,18 +832,18 @@
       "feature": "news"
     },
     {
-      "id": "watch-fact:hmt-citizen",
-      "headline": "An Indian watchmaking milestone with a Japanese connection",
-      "summary": "HMT established its Bengaluru watch factory with Citizen Watch of Japan in 1961. Its first batch of hand-wound wristwatches was released by Prime Minister Jawaharlal Nehru.",
-      "why_it_matters": "The story illustrates the role of international manufacturing collaborations in India's watchmaking heritage.",
+      "id": "watch-fact:peripheral-winding",
+      "headline": "An automatic watch can wind from the edge",
+      "summary": "Carl F. Bucherer developed a winding system with a rotating tungsten weight around the movement's perimeter rather than a conventional central rotor.",
+      "why_it_matters": "This changes how the winding mechanism fits inside the case and leaves more of the movement visible.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2027-01-01T11:44:22.255560Z",
+      "published_at": "2027-01-02T10:45:14.747961Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/HMT_%28company%29",
+          "url": "https://en.wikipedia.org/wiki/Automatic_watch",
           "kind": "reference"
         }
       ],
@@ -809,18 +853,18 @@
       "feature": "news"
     },
     {
-      "id": "watch-fact:tourbillon",
-      "headline": "A tiny rotating cage inside a mechanical watch",
-      "summary": "A tourbillon turns the balance and escapement together, originally to counter positional errors in the timekeeping mechanism.",
-      "why_it_matters": "It is a miniature mechanical response to the problem of gravity and balance.",
+      "id": "watch-fact:coaxial",
+      "headline": "A mechanical escapement designed to slide less",
+      "summary": "George Daniels's coaxial escapement substantially reduces sliding friction at the surfaces transferring energy to the regulating mechanism.",
+      "why_it_matters": "Reducing friction is an engineering strategy for improving long-term timekeeping performance.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2027-01-01T11:44:22.255560Z",
+      "published_at": "2027-01-02T10:45:14.747961Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Tourbillon",
+          "url": "https://en.wikipedia.org/wiki/Coaxial_escapement",
           "kind": "reference"
         }
       ],
@@ -830,18 +874,18 @@
       "feature": "news"
     },
     {
-      "id": "watch-fact:minute-repeater",
-      "headline": "A watch that tells the time by sound",
-      "summary": "A minute repeater sounds the hours, quarter-hours and remaining minutes with distinct tones.",
-      "why_it_matters": "Its owner can read the time without seeing the dial.",
+      "id": "watch-fact:skeleton",
+      "headline": "A dial that exposes its own machinery",
+      "summary": "A skeleton watch opens part of the dial or case structure so the wearer can see the mechanical movement at work.",
+      "why_it_matters": "The movement itself becomes part of the visual design.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2027-01-01T11:44:22.255560Z",
+      "published_at": "2027-01-02T10:45:14.747961Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Repeater_%28horology%29",
+          "url": "https://en.wikipedia.org/wiki/Skeleton_watch",
           "kind": "reference"
         }
       ],
@@ -851,18 +895,18 @@
       "feature": "news"
     },
     {
-      "id": "watch-fact:perpetual-calendar",
-      "headline": "A calendar that knows about February",
-      "summary": "A perpetual-calendar movement accounts for month lengths and leap years rather than treating every month as equally long.",
-      "why_it_matters": "The calendar is a remarkable example of encoding a repeating rule in gears.",
+      "id": "watch-fact:power-reserve",
+      "headline": "The mechanical equivalent of a battery gauge",
+      "summary": "A power-reserve indicator reveals how much winding remains in the mainspring and helps estimate when a mechanical watch needs winding again.",
+      "why_it_matters": "It makes the watch's internal energy store visible to the wearer.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2027-01-01T11:44:22.255560Z",
+      "published_at": "2027-01-02T10:45:14.747961Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Perpetual_calendar",
+          "url": "https://en.wikipedia.org/wiki/Power_reserve_indicator",
           "kind": "reference"
         }
       ],
@@ -872,60 +916,18 @@
       "feature": "news"
     },
     {
-      "id": "watch-fact:equation-of-time",
-      "headline": "Why sundials and watches sometimes disagree",
-      "summary": "A sundial tracks the real Sun, whereas a uniformly running clock measures mean solar time. Their difference is called the equation of time.",
-      "why_it_matters": "Some astronomical watch complications display this changing gap.",
+      "id": "watch-fact:quartz-frequency",
+      "headline": "Why a quartz watch often vibrates at 32,768 Hz",
+      "summary": "A common quartz resonator frequency is 32,768 Hz, which equals 2 to the power of 15. Electronic divider stages can reduce it to one pulse per second.",
+      "why_it_matters": "Digital frequency division turns a fast crystal vibration into a useful seconds signal.",
       "category": "watches",
       "status": "confirmed",
       "score": 50,
-      "published_at": "2027-01-01T11:44:22.255560Z",
+      "published_at": "2027-01-02T10:45:14.747961Z",
       "sources": [
         {
           "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Equation_of_time",
-          "kind": "reference"
-        }
-      ],
-      "impact_tags": [],
-      "evidence_anchor": null,
-      "coverage": "evergreen",
-      "feature": "news"
-    },
-    {
-      "id": "watch-fact:patek-easter",
-      "headline": "A pocket watch with the date of Easter",
-      "summary": "Patek Philippe's 1989 Calibre 89 pocket watch includes Easter's date, a sidereal-time display and a celestial chart among its complications.",
-      "why_it_matters": "A mechanical timepiece can encode astronomical and calendar calculations, not just hours.",
-      "category": "watches",
-      "status": "confirmed",
-      "score": 50,
-      "published_at": "2027-01-01T11:44:22.255560Z",
-      "sources": [
-        {
-          "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Complication_%28horology%29",
-          "kind": "reference"
-        }
-      ],
-      "impact_tags": [],
-      "evidence_anchor": null,
-      "coverage": "evergreen",
-      "feature": "news"
-    },
-    {
-      "id": "watch-fact:chronograph",
-      "headline": "A watch can run a separate stopwatch",
-      "summary": "A chronograph measures elapsed time while the normal hour and minute display continues to tell the time.",
-      "why_it_matters": "Those extra pushers and subdials are timing controls rather than decoration.",
-      "category": "watches",
-      "status": "confirmed",
-      "score": 50,
-      "published_at": "2027-01-01T11:44:22.255560Z",
-      "sources": [
-        {
-          "name": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Chronograph",
+          "url": "https://en.wikipedia.org/wiki/Quartz_clock",
           "kind": "reference"
         }
       ],
@@ -936,6 +938,10 @@
     }
   ],
   "email_story_ids": [
-    "8e5c763ac80654f0"
+    "739a2bee42024203",
+    "2e1d2af3602328b6",
+    "3e6dba86e17140dd",
+    "5ab1e3d3a4da13e3",
+    "110075ad635cac2c"
   ]
 }

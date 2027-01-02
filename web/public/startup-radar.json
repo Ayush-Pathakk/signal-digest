@@ -7,7 +7,7 @@
       "name": "Vocals",
       "region": "global",
       "first_seen": "2026-12-31",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "hiring_status": "not_verified",
       "events": [
         {
@@ -85,7 +85,7 @@
       "name": "Crux",
       "region": "global",
       "first_seen": "2026-12-31",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "hiring_status": "not_verified",
       "events": [
         {
@@ -111,7 +111,7 @@
       "name": "Freebuff",
       "region": "global",
       "first_seen": "2026-12-31",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "hiring_status": "not_verified",
       "events": [
         {
@@ -137,7 +137,7 @@
       "name": "Exa",
       "region": "global",
       "first_seen": "2026-12-31",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "hiring_status": "not_verified",
       "events": [
         {
@@ -163,7 +163,7 @@
       "name": "Mecka",
       "region": "global",
       "first_seen": "2026-12-31",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "hiring_status": "not_verified",
       "events": [
         {
@@ -189,7 +189,7 @@
       "name": "Baseten",
       "region": "global",
       "first_seen": "2026-12-31",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "hiring_status": "not_verified",
       "events": [
         {
@@ -211,6 +211,6 @@
       ]
     }
   ],
-  "updated_at": "2027-01-01T11:44:22.255560+00:00",
+  "updated_at": "2027-01-02T10:45:14.747961+00:00",
   "disclaimer": "Funding is a discovery lead, not proof of hiring. Check official company careers pages."
 }
