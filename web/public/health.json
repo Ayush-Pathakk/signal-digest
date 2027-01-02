@@ -430,7 +430,7 @@
       "quality_gate": "passed"
     }
   },
-  "delivery": "not_attempted",
+  "delivery": "reserved",
   "status": "degraded",
   "finished_at": "2027-01-02T10:47:27.270606+00:00",
   "duration_seconds": 132.52,
@@ -449,5 +449,6 @@
   "source_count": 37,
   "available_sources": 33,
   "model_calls": 7,
-  "model_failures": 1
+  "model_failures": 1,
+  "delivery_updated_at": "2027-01-02T10:47:29.140982+00:00"
 }
