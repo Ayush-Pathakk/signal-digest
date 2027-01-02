@@ -79,6 +79,15 @@ def funding_candidate(a,now):
     hit=FUNDING.search(title)
     if not hit or INCOMPLETE.search(title) or RUMOR.search(title) or is_paper(a) or re.search(r"\b(?:and listen|mega.raise|after its last|for late.stage startups|for early.stage startups|investors raise|founders raise|veterans raise)\b",title,re.I):
         return None
+    # A total across a period or several rounds is not a single funding event.
+    remainder = title[hit.end():].strip()
+    amount_prefix = AMOUNT.match(remainder)
+    tail = remainder[amount_prefix.end():].strip(" ,") if amount_prefix else remainder
+    if re.match(r"(?:in (?:less than |under |just |the last |the past )?\d+\s*(?:months?|years?|weeks?|days?)|"
+                r"in 20\d{2}\b|to date|in total|total raised|total funding|cumulative funding|"
+                r"over (?:the |its )?(?:past |last )?\d+\s*(?:months?|years?|weeks?)|"
+                r"across (?:multiple|several|two|three|\d+) rounds)\b", tail, re.I):
+        return None
     text=article_text(a)
     if not AI.search(title+" "+a.evidence[:180]) or not BUSINESS_CONTEXT.search(text):
         return None

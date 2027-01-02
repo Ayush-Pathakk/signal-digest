@@ -171,7 +171,9 @@ def verified_fallback(candidates, category, now):
         text = article_text(a)
         if category == "watches":
             why = "This is a product or industry development for people tracking watch releases and design."
-        elif re.search(r"\b(?:funding|raises?|raised|investment|valuation|acqui\w*)\b", text, re.I):
+        elif re.search(r"\b(?:regulat\w*|policy|ban|lawsuit|antitrust|law)\b", a.title, re.I):
+            why = "The development could change the rules or constraints under which AI businesses and developers operate."
+        elif re.search(r"\b(?:funding|raises?|raised|investment|valuation|acqui\w*)\b", a.title, re.I):
             why = "A financing or ownership change can alter a company's capacity to invest and compete; it does not confirm new jobs."
         elif re.search(r"\b(?:regulat\w*|policy|ban|lawsuit|antitrust)\b", text, re.I):
             why = "The development could change the rules or constraints under which AI businesses and developers operate."

@@ -3,6 +3,7 @@ from datetime import datetime,timezone,timedelta
 from src.models import Article,Source
 from src.slow_day import research_features,funding_candidate,funding_watchlist
 from src.coverage import expanded_digest,source_card
+from src.filter import verified_fallback
 
 NOW=datetime(2026,12,31,12,tzinfo=timezone.utc)
 def article(id,title,evidence,category="global_business",kind="reporting",source="TechCrunch Fundraising",url=None,age=12):
@@ -32,6 +33,23 @@ class SlowDayTests(unittest.TestCase):
         self.assertEqual(len(watch.sources),5)
         self.assertIn("not evidence of open jobs",watch.why_it_matters)
         self.assertEqual(watch.feature,"funding_watch")
+
+    def test_cumulative_funding_never_becomes_a_watchlist_round(self):
+        aggregate=article("cumulative","Antares Nuclear has raised $935M in less than 5 months as AI demand rises","Two financing rounds contributed to this total.")
+        good=article("round","Alpha raises $465M in Series D for AI infrastructure","Alpha announced a new financing round.")
+        self.assertIsNone(funding_candidate(aggregate,NOW))
+        watch=funding_watchlist([aggregate,good],NOW)
+        self.assertIn("$465M",watch.summary)
+        self.assertNotIn("$935M",watch.summary)
+        self.assertEqual(len(watch.sources),1)
+
+    def test_policy_fallback_does_not_misread_raise_act_as_funding(self):
+        a=article("policy","AI companies will be regulated under New York's RAISE Act",
+                  "The RAISE Act regulates AI companies and sets new reporting requirements in New York.")
+        items=verified_fallback([a],"global_business",NOW)
+        self.assertEqual(len(items),1)
+        self.assertIn("rules or constraints",items[0].why_it_matters)
+        self.assertNotIn("financing",items[0].why_it_matters)
 
     def test_slow_day_features_not_email(self):
         a=article("a","Agent routing architecture","We introduce a new AI architecture for routing tools to agents and evaluate the approach.",category="global_tech",kind="primary",source="arXiv",url="https://arxiv.org/abs/2612.12345")

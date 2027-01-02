@@ -133,32 +133,6 @@
       ]
     },
     {
-      "id": "7d51aadb432a3648c780",
-      "name": "Antares Nuclear",
-      "region": "global",
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
-      "hiring_status": "not_verified",
-      "events": [
-        {
-          "id": "67674e31e1fee30dc6b4",
-          "kind": "funding",
-          "reported_on": "2026-12-14",
-          "headline": "Antares Nuclear: $935M",
-          "amount": "$935M",
-          "round": null,
-          "sources": [
-            {
-              "name": "Antares Nuclear — TechCrunch Fundraising",
-              "url": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise",
-              "kind": "reporting"
-            }
-          ],
-          "region": "global"
-        }
-      ]
-    },
-    {
       "id": "4968d0cf3b24d26d1d37",
       "name": "Exa",
       "region": "global",

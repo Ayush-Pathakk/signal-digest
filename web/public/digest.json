@@ -8,7 +8,7 @@
       "id": "8e5c763ac80654f0",
       "headline": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
       "summary": "CNBC Technology reports: \"The RAISE Act, an AI safety law passed in 2025, went into effect on Friday. Six major AI…\"",
-      "why_it_matters": "A financing or ownership change can alter a company's capacity to invest and compete; it does not confirm new jobs.",
+      "why_it_matters": "New York's AI safety law could change regulatory requirements for covered AI companies and their developers.",
       "category": "global_business",
       "status": "confirmed",
       "score": 70,
@@ -270,8 +270,8 @@
     },
     {
       "id": "3fda429ddca6541d",
-      "headline": "5 recently funded AI startups to explore",
-      "summary": "Vocals: €1.3 million (reported 2026-12-31); Crux: $100M / Series C (reported 2026-12-17); Freebuff: $15M (reported 2026-12-15); Antares Nuclear: $935M (reported 2026-12-14); Exa: $500M (reported 2026-12-09). Recent published funding announcements (last 30 days).",
+      "headline": "4 recently funded AI startups to explore",
+      "summary": "Vocals: €1.3 million (reported 2026-12-31); Crux: $100M / Series C (reported 2026-12-17); Freebuff: $15M (reported 2026-12-15); Exa: $500M (reported 2026-12-09). Recent published funding announcements (last 30 days). Correction: a cumulative total was removed because it was not a single funding round.",
       "why_it_matters": "Funding is a useful lead for researching companies. Check each startup’s official careers page; funding is not evidence of open jobs.",
       "category": "global_business",
       "status": "confirmed",
@@ -291,11 +291,6 @@
         {
           "name": "Freebuff — TechCrunch Fundraising",
           "url": "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools",
-          "kind": "reporting"
-        },
-        {
-          "name": "Antares Nuclear — TechCrunch Fundraising",
-          "url": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise",
           "kind": "reporting"
         },
         {

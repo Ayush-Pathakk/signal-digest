@@ -30,7 +30,6 @@ AGGREGATE = re.compile(
 )
 INCUMBENTS = {"google", "alphabet", "microsoft", "meta", "amazon", "apple", "nvidia", "intel", "ibm",
               "samsung", "tcs", "infosys", "reliance", "jio", "oracle", "salesforce", "adobe"}
-MARKER = re.compile(r"^(.+?):\s*(.*?)\s*\(reported (\d{4}-\d{2}-\d{2})\)$")
 
 
 def _digest_key(value):
@@ -133,13 +132,6 @@ def _raw_candidate(article, now):
     if not verb or not _valid_name(name):
         return None
     remainder = title[verb.end():].strip()
-    # A cumulative capital figure is not a new funding round.
-    amount_prefix = AMOUNT.match(remainder)
-    amount_tail = remainder[amount_prefix.end():].strip(" ,") if amount_prefix else remainder
-    if re.match(r"(?:in (?:less than |just |the last |the past )?\d+\s*(?:months?|years?|weeks?|days?)|"
-                 r"to date|over (?:the |its )?(?:past |last )?\d+\s*(?:months?|years?|weeks?)|"
-                 r"total raised|total funding|cumulative funding|across multiple rounds)\b", amount_tail, re.I):
-        return None
     if re.search(r"\b(?:for|into|to launch|to establish)\s+(?:an?\s+|the\s+|its\s+)?(?:(?:seed|venture|investment|venture capital|private equity|new)\s+)?fund\b", remainder, re.I):
         return None
     if re.match(r"(?:a\s+)?(?:concerns?|questions?|awareness|the stakes|valuation|its valuation|prices?|fears?)\b", remainder, re.I):
@@ -169,31 +161,6 @@ def _raw_candidate(article, now):
     )
     event = _event(name, article.published_at.date().isoformat(), title, info, article.source, region)
     return (name, event) if event else None
-
-
-def _watch_candidates(story):
-    if story.status != "confirmed" or story.feature != "funding_watch":
-        return
-    body = story.summary.split(". Recent published funding announcements", 1)[0]
-    # Source names are bound to the structured list by exact company label.
-    sources = {re.split(r"\s+[-\u2013\u2014]\s+", s.name, maxsplit=1)[0].strip().casefold(): s
-               for s in story.sources if re.search(r"\s+[-\u2013\u2014]\s+", s.name) and _public_source(s)}
-    for segment in body.split("; "):
-        hit = MARKER.fullmatch(segment.strip())
-        if not hit:
-            continue
-        name, info, reported_on = hit.groups()
-        source = sources.get(name.casefold())
-        if not source or not _valid_name(name):
-            continue
-        try:
-            date.fromisoformat(reported_on)
-        except ValueError:
-            continue
-        region = "india" if story.category == "india" else "global"
-        event = _event(name, reported_on, f"{name}: {info}", info, source, region)
-        if event:
-            yield name, event
 
 
 def _story_candidate(story, now):
@@ -263,7 +230,7 @@ def update_startup_radar(digest, path, articles=()):
     companies = {_name_key(company["name"]): company for company in archive["companies"]}
     candidates = []
     for story in digest.stories:
-        candidates.extend(_watch_candidates(story) or ())
+        # Composite watchlists are display summaries, not original event evidence.
         candidate = _story_candidate(story, digest.generated_at)
         if candidate:
             candidates.append(candidate)

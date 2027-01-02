@@ -34,43 +34,19 @@ class StartupRadarTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.path = Path(self.temp.name) / "startup-radar.json"
 
-    def test_current_digest_five_exact_source_backed_company_records(self):
-        path = Path(__file__).resolve().parents[1] / "web" / "public" / "digest.json"
-        current = Digest.model_validate_json(path.read_text(encoding="utf-8"))
-        # This test is also useful on a fresh checkout, after the daily digest changes.
-        # Check the historical seed when present; otherwise watchlist behavior is
-        # covered by the fully specified synthetic fixture below.
-        if current.edition != "2026-12-31":
-            self.skipTest("Historical starting snapshot no longer current")
-        radar = update_startup_radar(current, self.path)
-        by_name = {row["name"]: row for row in radar["companies"]}
-        for name, amount, source_host in [
-            ("Vocals", "\u20ac1.3 million", "eu-startups.com"),
-            ("Desert Ant Labs", "\u20ac21M", "tech.eu"),
-            ("XIOS/3", "\u20ac12M", "tech.eu"),
-            ("Crux", "$100M", "techcrunch.com"),
-            ("Freebuff", "$15M", "techcrunch.com"),
-        ]:
-            self.assertEqual(by_name[name]["events"][0]["amount"], amount)
-            self.assertIn(source_host, by_name[name]["events"][0]["sources"][0]["url"])
-        self.assertEqual(by_name["Crux"]["events"][0]["round"], "Series C")
-        self.assertNotIn("Indian AI", by_name)
-        self.assertTrue(all(row["hiring_status"] == "not_verified" for row in radar["companies"]))
-
-    def test_watchlist_requires_matched_company_source_and_valid_reported_date(self):
-        sources = [
-            Source(name="Alpha \u2014 Source A", url="https://example.org/alpha", kind="reporting"),
-            Source(name="Beta - Source B", url="https://example.org/beta", kind="reporting"),
-            Source(name="Delta \u2013 Source D", url="https://example.org/delta", kind="reporting"),
-            Source(name="Gamma - Source C", url="https://example.org/gamma", kind="social"),
-        ]
-        card = watch("Alpha: $10M / Seed (reported 2026-12-30); Beta: \u20ac20M (reported 2026-99-99); "
-                     "Delta: \u20ac30M (reported 2026-12-28); Gamma: $1M (reported 2026-12-29); "
-                     "Unmatched: $100M (reported 2026-12-31). Recent published funding announcements.", sources)
-        radar = update_startup_radar(digest([card]), self.path)
-        self.assertEqual({c["name"] for c in radar["companies"]}, {"Alpha", "Delta"})
-        self.assertIn("not proof of hiring", radar["disclaimer"])
-        self.assertEqual(json.loads(self.path.read_text(encoding="utf-8")), radar)
+    def test_composite_watchlist_cannot_create_events_without_raw_evidence(self):
+        source=Source(name="Antares Nuclear — Source A",url="https://example.org/antares",kind="reporting")
+        card=watch("Antares Nuclear: $935M (reported 2026-12-14). Recent published funding announcements.",[source])
+        raw=article("Antares Nuclear has raised $935M in less than 5 months as AI demand rises","antares",
+                    evidence="AI power demand and two financing rounds.")
+        self.assertEqual(update_startup_radar(digest([card]),self.path,[raw])["companies"],[])
+        self.assertEqual(update_startup_radar(digest([card]),self.path)["companies"],[])
+        direct=article("Alpha raises $465M in Series D for AI infrastructure","series-d")
+        radar=update_startup_radar(digest([card]),self.path,[raw,direct])
+        self.assertEqual(len(radar["companies"]),1)
+        event=radar["companies"][0]["events"][0]
+        self.assertEqual((event["amount"],event["round"]),("$465M","Series D"))
+        self.assertEqual(update_startup_radar(digest([card]),self.path)["companies"],radar["companies"])
 
     def test_raw_candidates_reject_uncertain_aggregate_incumbent_valuation_and_social(self):
         items = [
